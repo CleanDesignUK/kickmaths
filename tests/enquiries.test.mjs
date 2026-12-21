@@ -43,3 +43,12 @@ test('coaching builds from sharing and tens to partitioning, remainders and cont
   assert.match(lesson(q).check,/seats/);
  }
 });
+test('decimal coaching uses the precision displayed, including thousandths',()=>{
+ for(const q of questionPool('decimalFrac5')){
+  const places=q.expression.split('.')[1].length;
+  const last=lesson(q,{year:5}).steps.at(-1);
+  assert.ok(last.endsWith('/'+10**places));
+  const [num,den]=last.split(' = ')[1].split('/').map(Number);
+  assert.equal(num/den,Number(q.expression));
+ }
+});

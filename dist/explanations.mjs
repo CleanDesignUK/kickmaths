@@ -25,6 +25,16 @@ export function explainQuantity(q,year){
    groups.map(g=>g[0]).join(' + ')+' = '+groups.map(g=>g[1]).join(' + ')+(groups.length>1?' = '+ans:'')
   ]);
  }
+ if(id==='decimalFrac5'){
+  const digits=e.split('.')[1],den=10**digits.length;
+  const place=['tenths','hundredths','thousandths'][digits.length-1];
+  const num=Number(digits);
+  return result('Name the last decimal place',[
+   `The last digit is in the ${place} column. One whole has ${den} such parts.`,
+   `Read the digits after the point together. ${num} ${num===1?'part':'parts'} out of ${den}.`,
+   `${e} = ${num}/${den}`
+  ],'Equivalent fractions work too.');
+ }
  if(id==='fracDecimal6'){
   const [top,bottom]=e.split('/').map(Number);
   const base=[10,100,1000].find(n=>n%bottom===0);
@@ -49,7 +59,7 @@ export function explainQuantity(q,year){
  }
  if(id==='miles6'){
   const n=parseInt(e,10);
-  return result('Scale the distance',['5 miles is about 8 kilometres.',`${n} ÷ 5 = ${n/5} groups of 5 miles.`,`${n/5} × 8 = ${ans}, so the distance is about ${ans} km.`]);
+  return result('Scale the distance',['5 miles is about 8 kilometres.',`${n} ÷ 5 = ${units(n/5,"group")} of 5 miles.`,`${n/5} × 8 = ${ans}, so the distance is about ${ans} km.`]);
  }
  if(id==='decimalPower6'||id==='powers5'){
   const [amount,operation,factor]=e.split(' '),places=Math.log10(+factor);

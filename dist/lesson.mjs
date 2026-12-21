@@ -107,7 +107,7 @@ export function lesson(q,p={}){
    const quotient=Math.floor(a/b),r=a%b,tens=quotient-quotient%10,ones=quotient%10;
    return model('Make groups by place value',[
     ...(tens?[`${tens} groups take ${tens} × ${b} = ${tens*b}. That leaves ${a-tens*b}.`]:[]),
-    `${a-tens*b} gives ${ones} groups of ${b} with ${r} left.`,
+    `${a-tens*b} gives ${ones} ${ones===1?"group":"groups"} of ${b} with ${r} left.`,
     `In total there are ${quotient} full groups${r?' and '+r+' left over':''}.`
    ],`${quotient} × ${b} + ${r} = ${a}`,workedMarkup(q));
   }
@@ -188,17 +188,17 @@ export function lesson(q,p={}){
  if(['mixedMul5','fracMul5'].includes(id)){
   const whole=nums.length===4?a:0,num=whole?b:a,den=whole?c:b,times=nums.at(-1),total=whole*den+num;
   return model('Count copies of the same part',[
-   ...(whole?[`${whole} wholes contain ${whole} × ${den} = ${whole*den} parts. Add ${num} more to get ${total}/${den}.`]:[]),
-   `Make ${times} groups of ${total} parts. ${times} × ${total} = ${times*total}.`,
+   ...(whole?[`${whole===1?"One whole contains":whole+" wholes contain"} ${whole} × ${den} = ${whole*den} parts. Add ${num} more to get ${total}/${den}.`]:[]),
+   `Make ${times} groups of ${total} ${total===1?"part":"parts"}. ${times} × ${total} = ${times*total}.`,
    `Each part is still 1/${den}. That gives ${times*total}/${den}.`,...reduction(times*total,den)
   ]);
  }
  if(id==='mixed5'){
   if(q.format==='mixed'){
    const whole=Math.floor(a/b),left=a%b;
-   return model('Make whole groups',[`Each whole takes ${b} parts.`,`${a} ÷ ${b} gives ${whole} whole groups with ${left} parts left.`,`Keep the leftover parts as ${left}/${b}. The mixed number is ${ans}.`],`${whole} × ${b} + ${left} = ${a}`);
+   return model('Make whole groups',[`Each whole takes ${b} parts.`,`${a} ÷ ${b} gives ${whole} ${whole===1?"whole":"wholes"} with ${left} ${left===1?"part":"parts"} left.`,`Write the rest as ${left}/${b}. The mixed number is ${ans}.`],`${whole} × ${b} + ${left} = ${a}`);
   }
-  return model('Turn the wholes into parts',[`Each whole is ${c}/${c}. The ${a} wholes give ${a*c} parts.`,`Include the remaining ${b} parts. ${a*c} + ${b} = ${a*c+b}.`,`Write one fraction, ${a*c+b}/${c}.`,...reduction(a*c+b,c)]);
+  return model('Turn the wholes into parts',[`Each whole is ${c}/${c}. ${a===1?"One whole gives":a+" wholes give"} ${a*c} parts.`,`Include ${b} more ${b===1?"part":"parts"}. ${a*c} + ${b} = ${a*c+b}.`,`Write one fraction, ${a*c+b}/${c}.`,...reduction(a*c+b,c)]);
  }
  if(['duration2','duration3','time4','timetable5'].includes(id)){
   const time=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');

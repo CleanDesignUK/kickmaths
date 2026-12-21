@@ -28,7 +28,8 @@ cue('mixed5','A whole contains as many parts as the denominator. Group the parts
 cue('fracMul5 mixedMul5','Think of repeated groups. Count how many of the same-sized parts there are in total.');
 cue('fracMul6','Picture a fraction of a fraction. Shade one fraction across a grid and the other down it. Look for the overlap.');
 cue('fracDiv6','Split each part into smaller equal pieces. What happens to the number of pieces in one whole?');
-cue('decimal4 decimalFrac5 fracDecimal6','Can you rename the parts as tenths or hundredths? A fraction bar also means division.');
+cue('decimalFrac5','Find the place of the last digit. Are you counting tenths, hundredths or thousandths?');
+cue('decimal4 fracDecimal6','Can you rename the parts as tenths or hundredths? A fraction bar also means division.');
 cue('decimalMeasure4 money2 money3 money4 measure6','Write both amounts in pence. Count up from the price to the amount paid. Check the unit requested.');
 cue('thousandths5 decimalPlace6','Move right from the decimal point through tenths, hundredths and thousandths. Name the value of the place.');
 cue('decimalCalc5','Line up the decimal points. Fill any empty decimal places with zeros before calculating.');
