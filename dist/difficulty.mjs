@@ -1,5 +1,5 @@
-import {questionPool,selectQuestion,DAY} from './engine.mjs?v=8.4.0';
-import {writtenTask} from './written-work.mjs?v=8.4.0';
+import {questionPool,selectQuestion,DAY} from './engine.mjs?v=8.5.0';
+import {writtenTask} from './written-work.mjs?v=8.5.0';
 
 export const METHOD_LADDERS=[
  ['colAdd0','colAdd1','colAdd2','colAdd3','colAdd4'],
@@ -36,6 +36,9 @@ export function questionDemand(q){
   return digits(a)*100+exchanges*15+(q.op==='−'&&/0/.test(String(a))?25:0)+(a+b)/10**digits(a);
  }
  if(task)return digits(a)*100+digits(b)*40+Math.log10(Math.abs(a)+1)*5+b+(task.needsRemainder?20:0);
+ if(q.skillId==='objects1')return q.answer;
+ if(q.skillId==='roman4'||q.skillId==='roman5')return q.expression.length+(/IV|IX|XL|XC|CD|CM/.test(q.expression)?3:0)+q.answer/1000;
+ if(q.op==='place'||q.visual?.type==='placeBoard')return Math.log10(q.power||q.visual.power)+Number(q.answer===0)*.5;
  const numbers=String(q.expression||'').match(/\d+(?:\.\d+)?/g)?.map(Number)||[a,b];
  return numbers.reduce((n,v)=>n+Math.log10(Math.abs(v)+1),0)+numbers.length;
 }
@@ -51,6 +54,15 @@ export function practicePool(p,id,now,seen=[]){
  const covered=variant=>new Set(recent.filter(r=>good(r)&&lookup.has(r.key)&&methodVariant(lookup.get(r.key))===variant).map(r=>r.key)).size>=Math.min(3,pool.filter(q=>methodVariant(q)===variant).length);
  const last=recent.at(-1),previous=lookup.get(last?.key);
  let variant=previous&&!good(last)?methodVariant(previous):groups.find(v=>!covered(v))||groups[recent.length%groups.length];
+ if(pool[0]?.visual?.type==='placeBoard'&&recent.length){
+  const lastPower=previous?.visual?.power;
+  const shown=pool.filter(q=>q.visual.power!==lastPower&&q.answer!==0&&!seen.includes(q.key));
+  if(shown.length){
+   const score=q=>recent.filter(r=>lookup.get(r.key)?.visual.power===q.visual.power).length;
+   const min=Math.min(...shown.map(score));
+   return shown.filter(q=>score(q)===min);
+  }
+ }
  let choices=pool.filter(q=>methodVariant(q)===variant).sort((a,b)=>questionDemand(a)-questionDemand(b));
  const answers=recent.filter(r=>lookup.has(r.key)&&methodVariant(lookup.get(r.key))===variant).slice(-8);
  const successes=new Set(answers.filter(good).map(r=>r.key)).size;

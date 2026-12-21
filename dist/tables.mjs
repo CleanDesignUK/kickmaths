@@ -1,5 +1,5 @@
-import {questionPool,selectQuestion,factSecure,skillById} from './engine.mjs?v=8.4.0';
-import {TABLE_TARGETS} from './primary.mjs?v=8.4.0';
+import {questionPool,selectQuestion,factSecure,skillById} from './engine.mjs?v=8.5.0';
+import {TABLE_TARGETS} from './primary.mjs?v=8.5.0';
 
 export const focusTables=year=>TABLE_TARGETS[year]||TABLE_TARGETS[1];
 export function tableEvidence(profile,table,now=Date.now()){
@@ -26,6 +26,8 @@ export function tableQuestion(profile,ids,seen=[],now=Date.now(),rng=Math.random
  if(introduced.size>=3){const known=pool.filter(q=>profile.facts[q.key]);if(known.length)pool=known;}
  if(allow)pool=pool.filter(allow);
  if(!pool.length)return null;
+ const unused=pool.filter(q=>!seen.includes(q.key));
+ if(unused.length)pool=unused;
  const base=selectQuestion(profile,ids,seen,now,rng,pool),f=profile.facts[base.key];
  if(mode==='auto'&&ids.every(id=>skillById(id)?.kind==='div'))mode='divide';
  let format=mode==='mixed'?['multiply','divide','missing'][Math.floor(rng()*3)]:mode;

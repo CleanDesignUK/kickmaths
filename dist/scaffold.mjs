@@ -1,5 +1,5 @@
-import {esc,mathText} from './visuals.mjs?v=8.4.0';
-import {welsh,stepFor} from './wales.mjs?v=8.4.0';
+import {esc,mathText} from './visuals.mjs?v=8.5.0';
+import {welsh,stepFor} from './wales.mjs?v=8.5.0';
 
 // A first prompt must work without reading the answer or the worked solution.
 // Leave the meaningful calculation or decision to the pupil.
@@ -90,9 +90,13 @@ export function promptFor(q,p={}){
  }
  if(op==='+'||op==='−'||/^(mental|add20|sub20)/.test(id)){
   const add=op==='+'||e.includes('+'),a=q.a??Number(e.replaceAll(',','').split(' ')[0]);
+  const b=q.b??Number(e.replaceAll(',','').split(' ')[2]);
+  if(b===0)return 'Think about adding nothing or taking nothing away. Does the starting amount change?';
+  if(early&&a<=20&&!(add?a<10&&a+b>=10:a>10&&a-b<=10))return add?'Start at the first number. Count on one step for each extra counter.':'Start at the first number. Count back one step for each counter you remove.';
   if(early&&a<=20)return add?'Start on the first number. Count on. Can you stop at ten on the way?':'Start on the first number. Count back. Can you stop at ten on the way?';
   return 'Split the second number into its place values. Change one place at a time, starting with the largest part.';
  }
+ if(/^count[34]$/.test(id)&&!e.includes('?'))return 'Which place changes by one? Check whether the question asks for more or less.';
  if(op==='missing−')return 'How far is it from the smaller number to the starting number? Count up to find the missing part.';
  if(op==='bond'||op==='missing+')return 'The two parts make one whole. Which part do you know? Count on from that part to the whole.';
  if(op==='place')return 'Start at the ones on the right. What is one unit worth in the green digit’s column?';
@@ -136,6 +140,12 @@ export function firstStep(q,p={}){
   const flip=Array.from(q.key).reduce((n,c)=>n+c.charCodeAt(0),0)%2;
   return {ask,choices:flip?[wrong,right]:[right,wrong],correct:flip,why,model};
  };
+ if(id==='roman4'||id==='roman5'){
+  const pair=e.match(/IV|IX|XL|XC|CD|CM/);
+  if(pair)return make(`Look at ${pair[0]}. The smaller symbol comes first. What do you do?`,'Subtract','Add','Subtract the smaller value from the larger one. Treat the pair as one amount.');
+  if(e.length>1)return make('No smaller symbol comes immediately before a larger one. How do you combine the values?','Add','Subtract','Read from left to right and keep a running total.');
+ }
+ if(q.visual?.type==='numberline')return make('What tells you the size of each step?','Count the gaps','Count all the marks','The first mark is where you start. Each gap takes you one step further.');
  if(q.key.startsWith('column')){
   const a=q.a%10,b=q.b%10;
   if(op==='−')return a<b?

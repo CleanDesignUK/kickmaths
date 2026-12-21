@@ -1,11 +1,11 @@
-import {avatarSVG} from './avatar.mjs?v=8.4.0';
-import {teachingYear} from './teaching-order.mjs?v=8.4.0';
-import {schoolPlan,ukDay} from './school.mjs?v=8.4.0';
-import {welsh,stepFor} from './wales.mjs?v=8.4.0';
-import {skillById,DAY,questionPool} from './engine.mjs?v=8.4.0';
-import {methodEntry} from './difficulty.mjs?v=8.4.0';
-import {recentDifficulty,resolvePrerequisite} from './adaptive.mjs?v=8.4.0';
-import {esc,icon} from './visuals.mjs?v=8.4.0';
+import {avatarSVG} from './avatar.mjs?v=8.5.0';
+import {teachingYear} from './teaching-order.mjs?v=8.5.0';
+import {schoolPlan,ukDay} from './school.mjs?v=8.5.0';
+import {welsh,stepFor} from './wales.mjs?v=8.5.0';
+import {skillById,DAY,questionPool} from './engine.mjs?v=8.5.0';
+import {methodEntry} from './difficulty.mjs?v=8.5.0';
+import {recentDifficulty,resolvePrerequisite} from './adaptive.mjs?v=8.5.0';
+import {esc,icon} from './visuals.mjs?v=8.5.0';
 
 const clean=r=>r.correct&&!r.assisted&&!r.unknown;
 const route=p=>welsh(p)?'w'+stepFor(p):'e'+p.year;

@@ -1,10 +1,11 @@
-import {esc,mathText} from './visuals.mjs?v=8.4.0';
-import {workedMarkup} from './experience.mjs?v=8.4.0';
-import {explain} from './engine.mjs?v=8.4.0';
-import {writtenTask} from './written-work.mjs?v=8.4.0';
-import {columnMethod} from './column-method.mjs?v=8.4.0';
-import {teachingYear} from './teaching-order.mjs?v=8.4.0';
-import {welsh,stepFor} from './wales.mjs?v=8.4.0';
+import {explainQuantity} from "./explanations.mjs?v=8.5.0";
+import {esc,mathText} from './visuals.mjs?v=8.5.0';
+import {workedMarkup} from './experience.mjs?v=8.5.0';
+import {explain} from './engine.mjs?v=8.5.0';
+import {writtenTask} from './written-work.mjs?v=8.5.0';
+import {columnMethod} from './column-method.mjs?v=8.5.0';
+import {teachingYear} from './teaching-order.mjs?v=8.5.0';
+import {welsh,stepFor} from './wales.mjs?v=8.5.0';
 
 const fmt=n=>n.toLocaleString('en-GB',{maximumFractionDigits:6});
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
@@ -37,6 +38,7 @@ function smallSum(a,b,op,answer,year){
 function partition(a,b,op,answer){
  const add=op==='+', gap=add?10-a%10:a%10;
  if(b>0&&b<10){
+  if(a<10&&answer<=10)return model(add?'Count on':'Count back',[`Start at ${a} and count ${add?'on':'back'} ${b} ${b===1?'step':'steps'}.`,`${a} ${op} ${b} = ${answer}`],`${answer} ${add?'−':'+'} ${b} = ${a}`);
   const check=`${fmt(answer)} ${add?'−':'+'} ${b} = ${fmt(a)}`;
   if(gap>0&&gap<b){
    const mid=add?a+gap:a-gap;
@@ -56,6 +58,7 @@ function partition(a,b,op,answer){
 }
 export function lesson(q,p={}){
  const id=q.skillId,year=welsh(p)?[0,1,3,5][stepFor(p)]:p.year||teachingYear(id)||1;
+ const quantity=explainQuantity(q,year);if(quantity)return quantity;
  const expr=String(q.expression||'').replaceAll(',',''),ans=q.answer;
  const nums=(expr.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
  const [a,b,c]=nums;
@@ -193,7 +196,7 @@ export function lesson(q,p={}){
  if(id==='equation6')return model('Undo the operations in reverse',[`Subtract ${b} from both sides.`,`${a} × x = ${c} − ${b} = ${c-b}`,`Divide both sides by ${a}. x = ${c-b} ÷ ${a} = ${ans}`],`${a} × ${ans} + ${b} = ${c}`);
  if(id==='share6'||id==='ratio6'){
   const share=id==='share6',red=share?b:a,blue=share?c:b,parts=red+blue,unit=share?a/parts:c/red;
-  return model('Find the value of one part',[share?`${red} + ${blue} = ${parts} equal parts.`:`${red} red parts are worth ${c}.`,`One part is ${share?a:c} ÷ ${share?parts:red} = ${unit}.`,`${share?red:blue} × ${unit} = ${ans}.`],`${red*unit} + ${blue*unit} = ${parts*unit}`,strip(parts,red,unit));
+  return model('Find the value of one part',[share?`${red} + ${blue} = ${parts} equal parts.`:`${red} red ${red===1?'part is':'parts are'} worth ${c}.`,`One part is ${share?a:c} ÷ ${share?parts:red} = ${unit}.`,`${share?red:blue} × ${unit} = ${ans}.`],`${red*unit} + ${blue*unit} = ${parts*unit}`,strip(parts,red,unit));
  }
  if(id==='contextDiv5'||id==='remainder6'&&q.prompt.includes('boxes')){
   const quotient=Math.floor(a/b),remainder=a%b;
@@ -203,7 +206,7 @@ export function lesson(q,p={}){
  if(id==='decimalCalc5')return model('Line up the decimal points',['Write both amounts in hundredths.',...q.hint,`Divide the result by 100 to give ${Number(ans).toFixed(2)}.`]);
  if(expr.includes('% of')&&Number.isInteger(a)&&b){
   const f=gcd(a,100),d=100/f,n=a/f;
-  return model('Use an equivalent fraction',[`${a}% = ${a}/100 = ${n}/${d}`,`One part is ${b} ÷ ${d} = ${fmt(b/d)}.`,`Take ${n} parts. ${fmt(b/d)} × ${n} = ${ans}.`],'',strip(d,n));
+  return model('Use an equivalent fraction',[`${a}% = ${a}/100 = ${n}/${d}`,`One part is ${b} ÷ ${d} = ${fmt(b/d)}.`,`Take ${n} ${n===1?'part':'parts'}. ${fmt(b/d)} × ${n} = ${ans}.`],'',strip(d,n));
  }
  if(/^round[456]$/.test(id)&&!expr.includes('.')){
   const unit=Number(q.prompt.replace(/\D/g,''));
