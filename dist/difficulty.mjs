@@ -1,5 +1,5 @@
-import {questionPool,selectQuestion,DAY} from './engine.mjs?v=8.2.1';
-import {writtenTask} from './written-work.mjs?v=8.2.1';
+import {questionPool,selectQuestion,DAY} from './engine.mjs?v=8.3.0';
+import {writtenTask} from './written-work.mjs?v=8.3.0';
 
 export const METHOD_LADDERS=[
  ['colAdd0','colAdd1','colAdd2','colAdd3','colAdd4'],
@@ -66,8 +66,15 @@ export function practicePool(p,id,now,seen=[]){
   const floor=Math.min(band.length-4,Math.floor(choices.length*(successes>=5?.55:.3)));
   band=band.slice(floor);
  }
- const fresh=band.filter(q=>!seen.slice(-3).includes(q.key));
- return fresh.length?fresh:band;
+ const fresh=band.filter(q=>!seen.includes(q.key));
+ const unused=fresh.filter(q=>!(p.facts[q.key]?.lastAt>now-DAY));
+ if(unused.length)return unused;
+ if(fresh.length)return fresh;
+ const alternative=choices.filter(q=>!seen.includes(q.key)&&(!previous||good(last)||questionDemand(q)<=questionDemand(previous)));
+ if(alternative.length)return alternative;
+ // At the bottom of a band, prefer a neighbouring example to repeating the answer just shown.
+ const neighbours=choices.filter(q=>!seen.includes(q.key)).slice(0,3);
+ return neighbours.length?neighbours:band;
 }
 export const practiceQuestion=(p,id,seen,now,rng)=>selectQuestion(p,[id],seen,now,rng,practicePool(p,id,now,seen));
 

@@ -88,3 +88,46 @@
 .arcade .family-overview>p{margin:12px 0 0}
 @media(max-width:850px){.arcade .family-grid{grid-template-columns:1fr}}
 .arcade .quick-score{margin-top:10px;font-size:18px;font-weight:800}
+
+/* Supported attempts keep the original task and input on screen. */
+.arcade #question-host .coach-cue{display:grid;gap:7px;text-align:left;margin:12px auto;padding:14px;max-width:510px;color:#18384e;background:#edf7ff;border:1px solid #9fbed6;border-left:5px solid #2766a7;border-radius:12px;overflow-wrap:anywhere}
+.arcade #question-host .coach-cue:focus-visible{outline:2px solid #2766a7;outline-offset:2px}
+.arcade #question-host .coach-cue h3,.arcade #question-host .coach-cue p,.arcade #question-host .coach-cue small{font-family:inherit;letter-spacing:normal;text-transform:none;color:#16364f;margin:0;line-height:1.4;font-size:16px}
+.arcade #question-host .coach-cue h3{color:#175584;font-size:18px}
+.arcade #question-host .coach-cue small{font-size:14px}
+.arcade .cue-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.arcade .cue-options button,.arcade .cue-review summary{font:inherit;font-size:16px;font-weight:700;border:1px solid #7a9db6;padding:9px;border-radius:10px;background:white;color:#113959;cursor:pointer;min-height:46px;white-space:normal;overflow-wrap:anywhere}
+.arcade .cue-options button:disabled{opacity:1;cursor:auto}
+.arcade .cue-options button.good{color:#135035;background:#dcf6e6;border-color:#218057}
+.arcade .cue-options button.good::before{content:'✓ '}
+.arcade .cue-frame{display:grid;grid-template-columns:repeat(5,1fr);width:150px;max-width:100%;border:1px solid #34536c}
+.arcade .cue-frame i{display:grid;aspect-ratio:1;border:1px solid #34536c;place-items:center}
+.arcade .cue-frame .filled::before{content:'';width:70%;aspect-ratio:1;background:#1063a6;border-radius:50%}
+@media(max-width:520px){.arcade #question-host .coach-cue{padding:9px;gap:5px}.arcade .cue-frame{width:115px}.arcade .cue-options button{padding:5px;font-size:15px}}
+.arcade .coach-evidence{margin:14px 0 0;padding:14px;border-radius:14px;background:white}
+.arcade .coach-evidence h3{font-size:20px}
+.arcade .coach-evidence ul{display:grid;gap:8px;padding:0;margin:12px 0 0;list-style:none}
+.arcade .coach-evidence li{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:12px;padding-top:8px;border-top:1px solid #d0deed;font-size:16px;line-height:1.4}
+@media(max-width:620px){.arcade .coach-evidence li{grid-template-columns:1fr;gap:4px}}
+.arcade .coach-cue .cue-reveal{background:#fff;color:#154d76;border:1px solid #5785aa;font:inherit;font-size:15px;font-weight:750;min-height:44px;border-radius:9px;cursor:pointer}
+.arcade .paired-bars{width:min(100%,380px);margin:14px auto;display:grid;gap:10px}
+.arcade .paired-bars>div{display:grid;align-items:center;grid-template-columns:54px minmax(0,1fr);gap:6px}
+.arcade .paired-bars .fraction-rail{margin:0;width:100%;min-width:0}
+.arcade .paired-bars .fraction-rail span{min-width:0;padding:0}
+.arcade .time-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:12px auto;font-size:15px}
+.arcade .time-jumps b{background:#e5f3d3;border-radius:6px;padding:6px;color:#183a22}
+.arcade .reason-start{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;background:#eaf0fc;border-radius:16px;padding:18px;text-align:left;color:#152e48}
+.arcade .reason-start>div{flex:1 1 230px}
+.arcade .reason-start b{font-size:20px;color:#152e48}
+.arcade .reason-start p,.arcade .reason-task p{font-size:16px;line-height:1.5;margin:6px 0;color:#213e57}
+.arcade .reason-start button{white-space:normal;min-height:48px}
+.arcade .reason-task{padding-top:10px;text-align:left;overflow-wrap:anywhere}
+.arcade .reason-task .eyebrow{padding-right:30px;line-height:1.5}
+.arcade .reason-task #dialog-title{font-size:clamp(22px,4vw,32px);margin:14px 0;line-height:1.12}
+.arcade .reason-task .reason-question{font-size:19px;font-weight:700;line-height:1.45;margin-bottom:15px}
+.arcade .reason-options{display:grid;gap:12px;margin:18px 0 4px}
+.arcade .reason-options button{background:#edf4ff;color:#163456;font:inherit;font-weight:700;font-size:17px;line-height:1.4;text-align:left;border-radius:12px;border:2px solid #91b2d9;padding:15px;min-height:52px;cursor:pointer}
+.arcade .reason-options button:hover{background:#d9ebff}
+.arcade .reason-options button:focus-visible{outline:3px solid #245795;outline-offset:3px}
+.arcade .reason-solution{background:#eaf6df;border-left:4px solid #427828;border-radius:12px;padding:14px;margin:16px 0;color:#163c2c}
+.arcade .reason-task .btn{margin-top:14px}

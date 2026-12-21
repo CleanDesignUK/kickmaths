@@ -1,4 +1,4 @@
-import {PRIMARY_SKILLS,makePrimaryPool,yearIds} from './primary.mjs?v=8.2.1';
+import {PRIMARY_SKILLS,makePrimaryPool,yearIds} from './primary.mjs?v=8.3.0';
 // Topic families mapped to the England Year 3 and Year 5 programmes of study.
 // Each family has several reproducible question variants; this is not an exhaustive exam bank.
 const topic=(id,title,year,domain,requires=[],priority=60)=>({id,title,year,domain,category:domain,requires,priority,extra:true,kind:'curriculum',icon:({number:'blocks',calculation:'plus',multiplication:'times',fractions:'bond',measure:'clock',geometry:'shape',statistics:'chart'})[domain]||'ball',color:'mint'});
@@ -119,6 +119,27 @@ export function parseNumber(value){
  m=s.match(/^(-?\d+)\/(\d+)$/);if(m)return +m[2]===0?NaN:+m[1]/+m[2];
  return /^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)?Number(s):NaN;
 }
+function rationalParts(input){
+ const m=String(input).trim().replace(/−/g,'-').match(/^(-?)(?:(\d{1,12})\s+)?(\d{1,12})(?:\s*\/\s*(\d{1,12}))?$/);
+ if(!m||m[2]&&!m[4])return null;
+ const d=BigInt(m[4]||1),top=BigInt(m[3]);
+ if(!d||m[2]&&top>=d)return null;
+ return {n:(BigInt(m[2]||0)*d+top)*(m[1]?-1n:1n),d,mixed:!!m[2],fraction:!!m[4]};
+}
+// Validate the form without revealing whether the value is correct.
+export function fractionFormMessage(q,value){
+ const r=rationalParts(value);
+ if(!r)return 'Check the whole number, numerator and denominator.';
+ if(q.skillId==='simplify6'){
+  if(r.mixed||!r.fraction)return 'Use a single fraction in its simplest form.';
+  if(gcd(Number(r.n),Number(r.d))>1)return 'Both numbers still share a factor. Divide the top and bottom by the same factor and try again.';
+ }
+ if(q.skillId==='mixed5'){
+  if(q.format==='mixed'&&(!r.mixed||r.n<=r.d))return 'Use a whole number and a fraction smaller than one.';
+  if(q.format==='fraction'&&(r.mixed||!r.fraction||r.n<r.d))return 'Write one improper fraction. Change the wholes into parts first.';
+ }
+ return '';
+}
 export function answerMatches(q,value){
  if(q.format==='drawing')return value===true;
  if(q.format==='clock'){const parts=Array.isArray(value)?value:String(value).split(':');return parts.length===2&&parts.every(n=>String(n).trim()!==''&&Number.isInteger(Number(n)))&&Number(parts[0])>=1&&Number(parts[0])<=12&&Number(parts[1])>=0&&Number(parts[1])<60&&Number(parts[0])%12===q.answer[0]%12&&Number(parts[1])===q.answer[1];}
@@ -130,7 +151,11 @@ export function answerMatches(q,value){
   return normalise(value)===normalise(q.answer);
  }
  if(q.format==='choice')return String(value).trim().toLowerCase()===String(q.answer).trim().toLowerCase();
- if(['fraction','mixed'].includes(q.format)&&String(q.answer).includes('/')&&!String(value).includes('/'))return false;
+ if(['fraction','mixed'].includes(q.format)){
+  const actual=rationalParts(value),expected=rationalParts(q.answer);
+  if(!actual||!expected||expected.fraction&&!actual.fraction||fractionFormMessage(q,value))return false;
+  return actual.n*expected.d===expected.n*actual.d;
+ }
  const given=parseNumber(value),expected=parseNumber(q.answer);return Number.isFinite(given)&&Number.isFinite(expected)&&Math.abs(given-expected)<(q.format==='angle'?.6:1e-7);
 }
 export function validDrawing(points,sides){

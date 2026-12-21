@@ -1,10 +1,10 @@
-import {esc,mathText} from './visuals.mjs?v=8.2.1';
-import {workedMarkup} from './experience.mjs?v=8.2.1';
-import {explain} from './engine.mjs?v=8.2.1';
-import {writtenTask} from './written-work.mjs?v=8.2.1';
-import {columnMethod} from './column-method.mjs?v=8.2.1';
-import {teachingYear} from './teaching-order.mjs?v=8.2.1';
-import {welsh,stepFor} from './wales.mjs?v=8.2.1';
+import {esc,mathText} from './visuals.mjs?v=8.3.0';
+import {workedMarkup} from './experience.mjs?v=8.3.0';
+import {explain} from './engine.mjs?v=8.3.0';
+import {writtenTask} from './written-work.mjs?v=8.3.0';
+import {columnMethod} from './column-method.mjs?v=8.3.0';
+import {teachingYear} from './teaching-order.mjs?v=8.3.0';
+import {welsh,stepFor} from './wales.mjs?v=8.3.0';
 
 const fmt=n=>n.toLocaleString('en-GB',{maximumFractionDigits:6});
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
@@ -12,6 +12,10 @@ const model=(title,steps,check='',visual='')=>({title,steps,check,visual});
 function strip(parts,filled,label=''){
  if(!Number.isInteger(parts)||parts<1||parts>36||filled>parts)return '';
  return `<div class="fraction-rail" role="img" aria-label="${filled} of ${parts} equal parts shaded">${Array.from({length:parts},(_,i)=>`<span class="${i<filled?'filled':''}">${esc(label)}</span>`).join('')}</div>`;
+}
+function pairedBars(a,b,c,d){
+ if(Math.max(b,d)>36||a>b||c>d)return '';
+ return `<div class="paired-bars">${[[a,b],[c,d]].map(([n,m])=>`<div><b>${n}/${m}</b>${strip(m,n)}</div>`).join('')}</div>`;
 }
 function reduction(n,d){
  const factor=gcd(n,d);
@@ -120,8 +124,71 @@ export function lesson(q,p={}){
  }
  if(/^fracEq[345]$/.test(id)&&expr.includes('?/')&&b&&c){
   const scale=c/b;
-  return model('Change the size of the parts',[`Each of the ${b} parts splits into ${scale} smaller parts.`,`${b} × ${scale} = ${c}`,`Multiply the top by the same number. ${a} × ${scale} = ${ans}.`],`${a}/${b} = ${ans}/${c}`,strip(b,a)+strip(c,+ans));
+  return model('Change the size of the parts',[`Each of the ${b} parts splits into ${scale} smaller parts.`,`${b} × ${scale} = ${c}`,`Multiply the top by the same number. ${a} × ${scale} = ${ans}.`],`${a}/${b} = ${ans}/${c}`,pairedBars(a,b,+ans,c));
  }
+ if(id==='simplify6'){
+  const f=gcd(a,b),num=a/f,den=b/f;
+  return model('Group equal pieces together',[
+   `Both ${a} and ${b} divide by ${f}. Group the pieces in ${f}s.`,
+   `Top number: ${a} ÷ ${f} = ${num}. Bottom number: ${b} ÷ ${f} = ${den}.`,
+   `${a}/${b} = ${num}/${den}. The shaded amount stays the same.`
+  ],`Multiply both numbers by ${f} to get back to ${a}/${b}.`,pairedBars(a,b,num,den));
+ }
+ if(id==='fraction1'||id==='fracRead3'||id==='frac2'&&q.visual?.type==='fraction'){
+  const {n,d}=q.visual;
+  return model('Count equal parts',[`The whole has ${d} equal parts. Write ${d} underneath.`,`${n} ${n===1?'part is':'parts are'} shaded. Write ${n} on top.`,`${n}/${d} of the whole is shaded.`,...reduction(n,d)],'',strip(d,n));
+ }
+ if(id==='fracEq2'&&expr.includes('='))return model('Cover the same amount',['Each half splits into two equal pieces.','Two quarters cover exactly one half.','1/2 = 2/4.'],'',pairedBars(1,2,2,4));
+ if(['fracOrder3','fracOrder5','fracOrder6'].includes(id)){
+  const d=nums[3],common=b*d/gcd(b,d),left=a*common/b,right=c*common/d;
+  if(id==='fracOrder3'&&a===c&&a===1){
+   return model('Use two equal wholes',[`Cut one whole into ${b} equal parts and the other into ${d}.`,b===d?'The pieces are the same size.':'More pieces in the same whole means each piece is smaller.',`1/${b} ${ans} 1/${d}`],'',pairedBars(1,b,1,d));
+  }
+  return model('Compare the same size pieces',[`Use ${common} equal parts in each whole.`,`${a}/${b} = ${left}/${common} and ${c}/${d} = ${right}/${common}.`,`${left} ${ans} ${right}, so ${a}/${b} ${ans} ${c}/${d}.`],'',pairedBars(a,b,c,d));
+ }
+ if(['mixedMul5','fracMul5'].includes(id)){
+  const whole=nums.length===4?a:0,num=whole?b:a,den=whole?c:b,times=nums.at(-1),total=whole*den+num;
+  return model('Count copies of the same part',[
+   ...(whole?[`${whole} wholes contain ${whole} × ${den} = ${whole*den} parts. Add ${num} more to get ${total}/${den}.`]:[]),
+   `Make ${times} groups of ${total} parts. ${times} × ${total} = ${times*total}.`,
+   `Each part is still 1/${den}. That gives ${times*total}/${den}.`,...reduction(times*total,den)
+  ]);
+ }
+ if(id==='mixed5'){
+  if(q.format==='mixed'){
+   const whole=Math.floor(a/b),left=a%b;
+   return model('Make whole groups',[`Each whole takes ${b} parts.`,`${a} ÷ ${b} gives ${whole} whole groups with ${left} parts left.`,`Keep the leftover parts as ${left}/${b}. The mixed number is ${ans}.`],`${whole} × ${b} + ${left} = ${a}`);
+  }
+  return model('Turn the wholes into parts',[`Each whole is ${c}/${c}. The ${a} wholes give ${a*c} parts.`,`Include the remaining ${b} parts. ${a*c} + ${b} = ${a*c+b}.`,`Write one fraction, ${a*c+b}/${c}.`,...reduction(a*c+b,c)]);
+ }
+ if(['duration2','duration3','time4','timetable5'].includes(id)){
+  const time=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+  const [start,end]=id==='timetable5'?expr.split(' → ').map(label=>q.visual.times[q.visual.labels.indexOf(label)]):[a*60+b,c*60+nums[3]];
+  if(Number.isFinite(start)&&end>start&&end-start===Number(ans)){
+   const points=[start];
+   for(let n=(Math.floor(start/60)+1)*60;n<end;n+=60)points.push(n);
+   points.push(end);
+   const hops=points.slice(1).map((n,i)=>n-points[i]);
+   return model('Count on in minutes',hops.map((n,i)=>`From ${time(points[i])} to ${time(points[i+1])} is ${n} minutes.`).concat(hops.length>1?[`${hops.join(' + ')} = ${ans} minutes.`]:[]),`Start at ${time(start)}. Add ${ans} minutes to reach ${time(end)}.`,
+    `<div class="time-jumps">${points.map((n,i)=>`${i?`<span>+${hops[i-1]} min →</span>`:''}<b>${time(n)}</b>`).join('')}</div>`);
+  }
+ }
+ if(id==='prime5'||id==='factors6'&&q.prompt.includes('prime')){
+  const factors=Array.from({length:Math.floor(Math.sqrt(a))},(_,i)=>i+1).filter(n=>a%n===0);
+  return model('Find factor pairs',[`The pairs for ${a} are ${factors.map(n=>n+' × '+a/n).join(', ')}.`,a===1?'One has only one positive factor, so it is not prime.':factors.length===1?`Only 1 and ${a} divide exactly. There are two different factors, so ${a} is prime.`:`${factors[1]} also divides ${a}. There are more than two factors, so ${a} is not prime.`]);
+ }
+ if(['commonMultiples5','factors6','factors5'].includes(id)&&expr.includes(' and ')){
+  const hcf=/factor/i.test(q.prompt);
+  const list=n=>hcf?Array.from({length:n},(_,i)=>i+1).filter(i=>n%i===0):Array.from({length:ans/n},(_,i)=>n*(i+1));
+  const term=hcf?'Factors':'Multiples';
+  return model(hcf?'Find the largest shared factor':'Find the first shared multiple',[`${term} of ${a}: ${list(a).join(', ')}.`,`${term} of ${b}: ${list(b).join(', ')}.`,`The ${hcf?'largest factor':'first positive multiple'} in both lists is ${ans}.`]);
+ }
+ if(['money4','decimalMeasure4','measure6'].includes(id)){
+  const paid=Math.round(a*100),price=Math.round(b*100),change=paid-price;
+  return model('Subtract in pence',[`£${a.toFixed(2)} = ${paid}p. £${b.toFixed(2)} = ${price}p.`,`${paid}p − ${price}p = ${change}p.`,`Convert back to pounds. ${change}p = £${(change/100).toFixed(2)}.`],`${price}p + ${change}p = ${paid}p`);
+ }
+ if(id==='percent6'&&q.prompt==='Find the whole')return model('Build back to 100%',[`${a}% represents ${b}, so 1% represents ${b} ÷ ${a} = ${b/a}.`,`100% is ${b/a} × 100 = ${ans}.`],`${a}/100 × ${ans} = ${b}`);
+ if(id==='percent6'&&q.prompt==='What percentage?')return model('How many groups of 1%?',[`The whole is ${b}. One per cent is ${b} ÷ 100 = ${b/100}.`,`${a} ÷ ${b/100} = ${ans}, so ${a} is ${ans}% of ${b}.`],`${ans} × ${b/100} = ${a}`);
  if(id==='order6')return model('Choose the first operation',[expr.includes('(')?'Calculate inside brackets first.':'Multiply or divide before adding or subtracting.',...q.hint]);
  if(id==='equation6')return model('Undo the operations in reverse',[`Subtract ${b} from both sides.`,`${a} × x = ${c} − ${b} = ${c-b}`,`Divide both sides by ${a}. x = ${c-b} ÷ ${a} = ${ans}`],`${a} × ${ans} + ${b} = ${c}`);
  if(id==='share6'||id==='ratio6'){

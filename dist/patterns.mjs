@@ -1,5 +1,14 @@
 // Classify observable responses only. Never infer attention, intent or a diagnosis.
 export const tips={
+ precedence:'Check the brackets. Without brackets, multiply before you add. With brackets, start inside them.',
+ triangle:'Base times perpendicular height gives the parallelogram. Two matching triangles fit inside it.',
+ ratio:'Use the same multiplier for both parts of a ratio. Adding the same amount to both can change their relative size.',
+ percentage:'A percentage of the whole is only a part. Find 1% first, then build up to 100%.',
+ mean:'You have the total. Share it equally between all of the scores.',
+ unit:'There are 100 pence in £1. Look at the unit requested before entering the change.',
+ minutes:'An hour has 60 minutes. Count up to the next hour, then on to the finish.',
+ scale:'The top and bottom must both be multiplied by the same factor. Adding the same number to both changes the size.',
+ opposite:'Subtract the added number from both sides, then divide both sides by the multiplier.',
  exchange:'Exchange one ten for ten ones. Subtract the bottom digit from the top digit in each column.',
  carry:'Make a new ten when the ones total ten or more. Include it in the tens column.',
  place:'Read the column first. For example, a 4 in the hundreds column is worth 400.',
@@ -11,7 +20,20 @@ export const tips={
 };
 export function responsePattern(q,value){
  const v=String(value??'').trim(),n=Number(v),a=q.a,b=q.b;
- if(!v||v===String(q.answer))return;
+ if(!v||v===String(q.answer)||Number.isFinite(n)&&n===Number(q.answer))return;
+ if(Number.isFinite(n)&&q.expression){
+  const [x,y,z,end]=q.expression.replaceAll(',','').match(/\d+(?:\.\d+)?/g)?.map(Number)||[];
+  if(q.skillId==='order6'&&n===(q.expression.includes('(')?x+y*z:(x+y)*z))return 'precedence';
+  if(q.skillId==='area6'&&q.visual?.triangle&&n===x*y)return 'triangle';
+  if(q.skillId==='ratio6'&&n===z+y-x)return 'ratio';
+  if(q.skillId==='equation6'&&n===z-y)return 'opposite';
+  if(q.skillId==='percent6'&&q.prompt==='Find the whole'&&n===y*x/100)return 'percentage';
+  if(q.skillId==='mean6'&&n===Number(q.answer)*4)return 'mean';
+  if(['money4','decimalMeasure4','measure6'].includes(q.skillId)&&n===Math.round(Number(q.answer)*100))return 'unit';
+  if(['duration2','duration3','time4'].includes(q.skillId)&&n===(z-x)*100+end-y)return 'minutes';
+  if(/^fracEq[345]$/.test(q.skillId)&&n===x+z-y)return 'scale';
+  if(q.visual?.type==='placeBoard'&&q.visual.power>1&&n===Number(q.answer)/q.visual.power)return 'place';
+ }
  if(q.op==='−'&&a>=10&&a>=b&&a%10<b%10){
   const top=String(a),bottom=String(b).padStart(top.length,'0');
   if(n===Number([...top].map((x,i)=>Math.abs(x-bottom[i])).join('')))return 'exchange';
