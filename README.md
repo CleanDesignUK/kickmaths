@@ -3,6 +3,8 @@
 Train Your Brain. Win the Game.
 
 [Coaching, reasoning and evidence](docs/PEDAGOGY.md)
+[36 pupil and parent scenarios](docs/USER-STORIES.md)
+
 
 Primary maths game and curriculum website for UK families and schools. The Year 1–6 map follows England’s National Curriculum. Copied from CleanDesignUK/primary-uk-maths with its complete commit history preserved; the original repository is unchanged.
 

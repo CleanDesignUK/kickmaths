@@ -1,4 +1,4 @@
-import {PRIMARY_SKILLS,makePrimaryPool,yearIds} from './primary.mjs?v=8.3.0';
+import {PRIMARY_SKILLS,makePrimaryPool,yearIds} from './primary.mjs?v=8.4.0';
 // Topic families mapped to the England Year 3 and Year 5 programmes of study.
 // Each family has several reproducible question variants; this is not an exhaustive exam bank.
 const topic=(id,title,year,domain,requires=[],priority=60)=>({id,title,year,domain,category:domain,requires,priority,extra:true,kind:'curriculum',icon:({number:'blocks',calculation:'plus',multiplication:'times',fractions:'bond',measure:'clock',geometry:'shape',statistics:'chart'})[domain]||'ball',color:'mint'});
@@ -114,7 +114,9 @@ export function makeExtraPool(id){
 }
 
 export function parseNumber(value){
- const s=String(value).trim().replace(/−/g,'-').replace(/,/g,'').replace(/[£%°]/g,'').trim();
+ const raw=String(value).trim().replace(/−/g,'-').replace(/^£\s*|\s*[%°]$/g,'').trim();
+ if(raw.includes(',')&&!/^-?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(raw))return NaN;
+ const s=raw.replace(/,/g,'');
  let m=s.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);if(m){if(+m[3]===0)return NaN;return +m[1]+Math.sign(+m[1]||1)*(+m[2]/+m[3]);}
  m=s.match(/^(-?\d+)\/(\d+)$/);if(m)return +m[2]===0?NaN:+m[1]/+m[2];
  return /^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)?Number(s):NaN;
@@ -140,12 +142,18 @@ export function fractionFormMessage(q,value){
  }
  return '';
 }
+export function pairValues(value){
+ const raw=String(value).trim().replace(/−/g,'-');
+ const text=raw.startsWith('(')&&raw.endsWith(')')?raw.slice(1,-1):raw;
+ const match=text.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+ return match?[Number(match[1]),Number(match[2])]:null;
+}
 export function answerMatches(q,value){
  if(q.format==='drawing')return value===true;
  if(q.format==='clock'){const parts=Array.isArray(value)?value:String(value).split(':');return parts.length===2&&parts.every(n=>String(n).trim()!==''&&Number.isInteger(Number(n)))&&Number(parts[0])>=1&&Number(parts[0])<=12&&Number(parts[1])>=0&&Number(parts[1])<60&&Number(parts[0])%12===q.answer[0]%12&&Number(parts[1])===q.answer[1];}
  if(q.format==='plot'){if(!Array.isArray(value)||value.length!==q.answer.length||value.some(p=>!Array.isArray(p)||p.length!==2||p.some(n=>!Number.isFinite(Number(n)))))return false;const keys=value.map(p=>p.map(Number).join(','));return new Set(keys).size===keys.length&&q.answer.every(p=>keys.includes(p.join(',')));}
- if(q.format==='bars')return Array.isArray(value)&&value.length===q.answer.length&&value.every((n,i)=>Number(n)===q.answer[i]);
- if(q.format==='pair'){const parts=String(value).replace(/[()\s]/g,'').split(',');if(parts.length!==2||parts.some(n=>!/^−?-?\d+(?:\.\d+)?$/.test(n)))return false;const numbers=parts.map(n=>Number(n.replace('−','-')));if(q.pairRule)return numbers.every(n=>Number.isInteger(n)&&n>=0)&&numbers[0]*(q.pairRule.xCoefficient||1)+numbers[1]===q.pairRule.total;const target=Array.isArray(q.answer)?q.answer:String(q.answer).split(',');return numbers.every((n,i)=>n===Number(target[i]));}
+ if(q.format==='bars')return Array.isArray(value)&&value.length===q.answer.length&&value.every((n,i)=>String(n??'').trim()!==''&&Number(n)===q.answer[i]);
+ if(q.format==='pair'){const numbers=pairValues(value);if(!numbers)return false;if(q.pairRule)return numbers.every(n=>Number.isInteger(n)&&n>=0)&&numbers[0]*(q.pairRule.xCoefficient||1)+numbers[1]===q.pairRule.total;const target=Array.isArray(q.answer)?q.answer:String(q.answer).split(',');return numbers.every((n,i)=>n===Number(target[i]));}
  if(q.format==='remainder'){
   const normalise=value=>String(value).trim().toLowerCase().replace(/\s+/g,'');
   return normalise(value)===normalise(q.answer);
@@ -160,7 +168,7 @@ export function answerMatches(q,value){
 }
 export function validDrawing(points,sides){
  if(points.length!==sides||new Set(points.map(p=>p.join(','))).size!==sides)return false;
- const area=Math.abs(points.reduce((s,p,i)=>s+p[0]*points[(i+1)%sides][1]-p[1]*points[(i+1)%sides][0],0))/2;if(area<1)return false;
+ const area=Math.abs(points.reduce((s,p,i)=>s+p[0]*points[(i+1)%sides][1]-p[1]*points[(i+1)%sides][0],0))/2;if(area===0)return false;
  if(sides===3)return true;
  return points.every((p,i)=>{const prev=points[(i+3)%4],next=points[(i+1)%4];return (prev[0]-p[0])*(next[0]-p[0])+(prev[1]-p[1])*(next[1]-p[1])===0;});
 }

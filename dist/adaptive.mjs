@@ -1,16 +1,16 @@
-import {sameTask,followUps} from './transfer.mjs?v=8.3.0';
-import {welsh,routeIds,groupsFor} from './wales.mjs?v=8.3.0';
-import {schoolPlan,blocks} from './school.mjs?v=8.3.0';
-import {patterns} from './patterns.mjs?v=8.3.0';
-import {skillById,questionPool,selectQuestion,recordFact,localDay,DAY,skillStats} from './engine.mjs?v=8.3.0';
-import {syllabusIds,domainFor} from './curriculum.mjs?v=8.3.0';
-import {focusTables,tableEvidence,tableQuestion} from './tables.mjs?v=8.3.0';
+import {sameTask,followUps} from './transfer.mjs?v=8.4.0';
+import {welsh,routeIds,groupsFor} from './wales.mjs?v=8.4.0';
+import {schoolPlan,blocks} from './school.mjs?v=8.4.0';
+import {patterns} from './patterns.mjs?v=8.4.0';
+import {skillById,questionPool,selectQuestion,recordFact,localDay,DAY,skillStats} from './engine.mjs?v=8.4.0';
+import {syllabusIds,domainFor} from './curriculum.mjs?v=8.4.0';
+import {focusTables,tableEvidence,tableQuestion} from './tables.mjs?v=8.4.0';
 
-import {writtenTask} from './written-work.mjs?v=8.3.0';
-import {methodEntry,questionDemand,practicePool,practiceQuestion,recoveryStep,methodVariant} from './difficulty.mjs?v=8.3.0';
+import {writtenTask} from './written-work.mjs?v=8.4.0';
+import {methodEntry,questionDemand,practicePool,practiceQuestion,recoveryStep,methodVariant} from './difficulty.mjs?v=8.4.0';
 
-import {requirements,validateTeachingOrder,teachingYear} from './teaching-order.mjs?v=8.3.0';
-export {requirements,REQUIREMENTS} from './teaching-order.mjs?v=8.3.0';
+import {requirements,validateTeachingOrder,teachingYear} from './teaching-order.mjs?v=8.4.0';
+export {requirements,REQUIREMENTS} from './teaching-order.mjs?v=8.4.0';
 export const validateLearningGraph=validateTeachingOrder;
 
 export function initLearning(p){
@@ -28,7 +28,7 @@ export function initLearning(p){
   return p;
  }
  p.learning={};p.remainderEvidenceVersion=2;
- for(const s of p.sessions||[])for(const r of s.rows||[])if(r.q?.skillId&&skillById(r.q.skillId)){
+ for(const s of p.sessions||[])for(const r of s.rows||[])if(r.reason!=='stretch'&&r.q?.skillId&&skillById(r.q.skillId)){
   if(r.q.skillId==='divide4'&&!questionPool('divide4').some(q=>q.key===r.q.key)){p.remainderEvidenceUpdated=true;continue;}
   updateLearning(p,r.q,r.correct,!!r.assisted,r.ms||0,s.id,s.endedAt||Date.now(),r.reason==='probe',!!r.unknown,r.coachFor);
  }
@@ -50,6 +50,15 @@ export function recordLearning(p,q,correct,help,ms,sessionId,now=Date.now(),prob
  const result=updateLearning(p,q,correct&&!unknown,help,ms,sessionId,now,probe,unknown,coachFor);
  if(q.factFamily&&q.tableFocus&&q.skillId!==`table${q.tableFocus}`)updateLearning(p,{...q,skillId:`table${q.tableFocus}`},correct&&!unknown,help,ms,sessionId,now,probe,unknown);
  return result;
+}
+// Optional previews belong to the game result, outside normal attainment.
+export function recordAttempt(p,row,sessionId,now=Date.now()){
+ if(row.reason==='stretch'){
+  p.previews=Array.isArray(p.previews)?p.previews.slice(-19):[];
+  p.previews.push({id:row.q.skillId,key:row.q.key,at:now,solo:!!independent(row)});
+  return null;
+ }
+ return recordLearning(p,row.q,row.correct,row.assisted,row.ms,sessionId,now,row.reason==='probe',row.unknown,row.coachFor);
 }
 export function competency(p,id,now=Date.now()){
  initLearning(p);
@@ -307,12 +316,13 @@ export function nextFoundationCheck(p,s,now=Date.now(),planned=null) {
  if(checks.length>=2||rows.length>=s.target)return null;
  const build=source=>{
   const step=coachRecommendation(p,source.skillId,now,source);
+  if(welsh(p)&&!routeIds(p).includes(step.id))return null;
   if(step.kind==='retry'||checks.some(row=>row.coachFor===step.target||row.q.skillId===step.id))return null;
   const pool=samplePool(step.id).filter(q=>familyKey(q)!==familyKey(source)&&!seen.includes(q.key));
   return pool.length?{...step,pool,source}:null;
  };
  if(planned)return foundationNeeded(p,planned.skillId,now,planned)?build(planned):null;
- if(last?.q&&!last.correct&&!['support','repair','stretch'].includes(last.reason))return build(last.q);
+ if(last?.q&&!independent(last)&&!['support','repair','stretch','bridge'].includes(last.reason))return build(last.q);
  if(!rows.length&&p.placementComplete){
   for(const id of new Set([...probeIds(p,now),...Object.keys(p.learning)])){
    if(welsh(p)&&!routeIds(p).includes(id))continue;
@@ -429,18 +439,20 @@ function stretchShot(p,s,now,rng){
  if(failed&&!back)return null;
  if(!back){
   const wins=rows.slice(-3);
-  const earned=wins.length===3&&wins.every(r=>r.q&&independent(r))&&new Set(wins.map(r=>r.q.key)).size===3;
+  const earned=wins.length===3&&wins.every(r=>r.q&&independent(r)&&!['bridge','ease','support'].includes(r.reason))&&new Set(wins.map(r=>r.q.key)).size===3;
   if(!(s.stretch&&!rows.length)&&!(earned&&[4,8].includes(rows.length)))return null;
  }
  const plan=schoolPlan(p,now),focus=plan.focus.ids;
  const later=welsh(p)?plan.next.ids: Array.from({length:6-plan.index},(_,i)=>blocks(p.year,i+plan.index))
   .flat().flatMap(b=>b.ids).filter(id=>!plan.past.includes(id)&&teachingYear(id)===p.year);
+ const previews=(Array.isArray(p.previews)?p.previews:[]).filter(r=>r&&r.at<=now&&now-r.at<DAY);
  const eligible=ids=>[...new Set(ids)].filter(id=>id!=='table1'&&!recentDifficulty(p,id,now)&&
   !recentEvidence(p,id,now).slice(-1).some(r=>!independent(r)&&now-r.at<DAY)&&
-  !tried.some(r=>r.q.skillId===id)&&methodEntry(p,id,now)===id);
+  !previews.some(r=>r.id===id&&!r.solo)&&!tried.some(r=>r.q.skillId===id)&&methodEntry(p,id,now)===id);
  const known=rows.filter(r=>independent(r)&&plan.past.includes(r.q.skillId)).map(r=>r.q.skillId).reverse();
  // Vary upcoming tasks within a small window before reaching further ahead.
- const preview=eligible(later).slice(0,5).sort((a,b)=>recentEvidence(p,a,now).length-recentEvidence(p,b,now).length);
+ const exposure=id=>recentEvidence(p,id,now).length+previews.filter(r=>r.id===id).length;
+ const preview=eligible(later).slice(0,5).sort((a,b)=>exposure(a)-exposure(b));
  const ids=back?[...known,...focus,...plan.past]:[...preview,...eligible(focus),...eligible(plan.past)];
  for(const id of new Set(ids)){
   if(back&&id===failed.q.skillId)continue;
@@ -451,11 +463,40 @@ function stretchShot(p,s,now,rng){
   }
   if(!pool.length)continue;
   pool.sort((a,b)=>questionDemand(a)-questionDemand(b));
-  const fresh=pool.filter(q=>!(p.facts[q.key]?.lastAt>now-DAY));
+  const fresh=pool.filter(q=>!(p.facts[q.key]?.lastAt>now-DAY)&&!previews.some(r=>r.key===q.key));
   const available=fresh.length?fresh:pool;
   const band=back?available:available.slice(Math.floor(available.length*.55));
   const q=selectQuestion(p,[id],seen,now,rng,band);
   return {q,reason:back?'return':'stretch',label:back?'Back to practice':'Challenge',detail:back?'Try a familiar skill again.':'Try a harder question. Your level stays the same.'};
+ }
+ return null;
+}
+
+// Give a pupil who is stuck a short run on connected, accessible examples.
+// Keep warm-ups, chosen drills and assessments comparable.
+function confidenceStep(p,s,now,rng){
+ const rows=s.rows||[],last=rows.at(-1);
+ if(s.manual||s.placement||s.progressCheck||s.promotion||s.tableChallenge||
+    !last?.q||rows.length<2||rows.filter(r=>r.reason==='bridge').length>=3)return null;
+ const pair=rows.slice(-2);
+ if(!pair.every(r=>r.q&&!independent(r))&&!(last.reason==='bridge'&&independent(last)))return null;
+ if(pair.every(independent))return null;
+ const seen=s.seen||[],allowed=welsh(p)?routeIds(p):null;
+ const target=last.q.skillId;
+ const ids=independent(last)?[target]:[...requirements(target),target];
+ // A known successful skill is a fallback when there is no suitable new example.
+ ids.push(...rows.filter(r=>r.q&&independent(r)).reverse().map(r=>r.q.skillId));
+ for(const id of new Set(ids)){
+  if(allowed&&!allowed.includes(id))continue;
+  if(rows.slice(-3).every(r=>r.q?.skillId===id)&&rows.length>=3)continue;
+  const pool=(p.year===1||allowed)&&skillById(id).extra?yearOnePool(p,id,now):questionPool(id);
+  const available=pool.filter(q=>!seen.includes(q.key)&&!rows.some(r=>r.q&&familyKey(r.q)===familyKey(q)))
+    .sort((a,b)=>questionDemand(a)-questionDemand(b));
+  if(!available.length)continue;
+  const band=available.slice(0,Math.max(3,Math.ceil(available.length*.2)));
+  const q=selectQuestion(p,[id],seen,now,rng,band);
+  return {q,reason:'bridge',label:'One step at a time',coachFor:last.coachFor||target,
+   detail:'Try a smaller step. You can ask for a hint and take your time.'};
  }
  return null;
 }
@@ -484,8 +525,10 @@ export function nextAdaptive(p,s,now=Date.now(),rng=Math.random){
  if(stretch)return stretch;
  const check=nextFoundationCheck(p,s,now);
  if(check)return supportSelection(p,check,seen,now,rng);
+ const bridge=confidenceStep(p,s,now,rng);
+ if(bridge)return bridge;
  const recovery=recoveryStep(p,s,now,rng);
- if(recovery)return recovery;
+ if(recovery&&(!welsh(p)||s.manual||routeIds(p).includes(recovery.q.skillId)))return recovery;
  const deferred=new Set(rows.filter(row=>row.reason==='support'&&row.coachFor&&!independent(row)).map(row=>row.coachFor));
  if(!s.placement&&rows.filter(row=>row.reason==='repair').length<2){
   for(const retry of s.retries||[]){
@@ -547,12 +590,17 @@ export function nextAdaptive(p,s,now=Date.now(),rng=Math.random){
  }
  const scheduled=!s.tableChallenge&&schedule(p,rows,now,deferred);
  if(scheduled?.id)id=scheduled.id;
- else if(!s.tableChallenge&&(welsh(p)||year<=2)&&!plan.past.includes(id))id=pickSkill(p,plan.past,now,deferred,rows)||id;
+ else if(!s.tableChallenge&&!plan.past.includes(id))id=pickSkill(p,plan.past,now,deferred,rows)||id;
  const requested=id;id=methodEntry(p,id,now);
  if(welsh(p)&&!s.tableChallenge&&!plan.past.includes(id))id=requested;
  const targeted=skillById(id),reason=competency(p,id,now).n?'weakness':'new';
- const q=targeted.category==='tables'?tableQuestion(p,[id],seen,now,rng,scheduled?.direct?'multiply':s.tableMode||'auto',s):
+ let q=targeted.category==='tables'?tableQuestion(p,[id],seen,now,rng,scheduled?.direct?'multiply':s.tableMode||'auto',s):
   (year===1||welsh(p))&&targeted.extra?selectQuestion(p,[id],seen,now,rng,yearOnePool(p,id,now)):practiceQuestion(p,id,seen,now,rng);
+ if(!s.tableChallenge&&seen.includes(q.key)&&!q.factFamily){
+  const pool=(year===1||welsh(p))&&targeted.extra?yearOnePool(p,id,now):questionPool(id);
+  const fresh=pool.filter(item=>!seen.includes(item.key));
+  if(fresh.length&&!writtenTask(q))q=selectQuestion(p,[id],seen,now,rng,fresh);
+ }
  const plannedCheck=nextFoundationCheck(p,s,now,q);
  if(plannedCheck)return supportSelection(p,plannedCheck,seen,now,rng);
  return {q,newFact:!p.facts[q.key],reason,coachFor:id!==requested?requested:undefined,label:scheduled?.id?scheduled.label:lane==='tables'?'Ball control':lane==='written'?'Set piece':reason==='new'?'New move':'Training',detail:scheduled?.id?`${scheduled.why} · ${targeted.title}`:`${lane}: ${targeted.title}. ${reason==='new'?'Not yet sampled.':'Selected from recent accuracy and prerequisite evidence.'}`};
