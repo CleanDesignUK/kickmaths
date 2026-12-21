@@ -23,8 +23,11 @@ test('only parent marketing pages advertise and every destination has a fixed, n
  for(const placement of ['signup','parents','guide','progress','report']){
   const html=tuition(placement);
   assert.match(html,/Advertisement/);
-  assert.equal((html.match(/rel="sponsored noopener noreferrer"/g)||[]).length,7);
+  assert.equal((html.match(/rel="sponsored noopener noreferrer"/g)||[]).length,8);
   const urls=[...html.matchAll(/href="([^"]+)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')));
+  const wa=urls.shift();
+  assert.equal(wa.origin+wa.pathname,'https://wa.me/447480231362');
+  assert.match(wa.searchParams.get('text'),/^Hi North Wales Tutoring, I found you through KickMaths/);
   assert.deepEqual(urls.map(u=>u.hostname),providers.map(p=>p[2]));
   for(const url of urls)assert.deepEqual(Object.fromEntries(url.searchParams),{utm_source:'kickmaths',utm_medium:'referral',utm_campaign:'parent_tuition',utm_content:placement});
  }

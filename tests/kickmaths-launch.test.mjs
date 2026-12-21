@@ -14,7 +14,8 @@ test('the launch website has valid routes, KickMaths metadata and no old brand a
   assert.match(html,/<title>[^<]*KickMaths<\/title>/);
   assert.doesNotMatch(html,/Matchday|Their next goal starts/);
   const outsideAds=html.replace(/<aside class="tuition"[^>]*>[\s\S]*?<\/aside>/g,'');
-  assert.doesNotMatch(outsideAds,/North Wales Tutoring|northwalestutoring/);
+  if(page.slug==='privacy')assert.doesNotMatch(html,/data-whatsapp|data-tutor=/);
+  else assert.doesNotMatch(outsideAds,/North Wales Tutoring|northwalestutoring/);
   assert.doesNotMatch(html,/isAccessibleForFree":false/);
   assert.equal((html.match(/<h1>/g)||[]).length,1,page.slug);
   for(const match of html.matchAll(/href="([^\"]*play\/[^\"]*)"/g)){

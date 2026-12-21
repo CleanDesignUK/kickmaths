@@ -145,3 +145,13 @@ test('tuition referrals require consent and allow only fixed provider and placem
  assert.equal(e.provider,'cumbria');assert.equal(e.placement,'signup');
  assert.ok(!('name' in e)&&!('score' in e));
 });
+
+test('WhatsApp taps are separate from website visits and never include messages',()=>{
+ const h=harness({choice:granted});
+ h.api.init('website');
+ assert.equal(h.api.track('tutor_whatsapp_click',{provider:'north_wales',placement:'parents',message:'private text'}),true);
+ assert.equal(h.events().at(-1)[1],'tutor_whatsapp_click');
+ assert.ok(!JSON.stringify(h.events()).includes('private text'));
+ h.api.setChoice({analytics:false});
+ assert.equal(h.api.track('tutor_whatsapp_click',{provider:'north_wales',placement:'signup'}),false);
+});

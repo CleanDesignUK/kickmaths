@@ -3,7 +3,7 @@ export const MEASUREMENT_ID='G-5226JP5Y9R';
 export const PRIVACY_KEY='kickmaths.cookies.v2';
 export const USAGE_VERSION='8.6.0';
 const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',personalization_storage:'denied'};
-const events=new Set(['tutor_enquiry_click','game_open','game_start','game_resume','game_complete','game_save','player_active','demo_answer']);
+const events=new Set(['tutor_whatsapp_click','tutor_enquiry_click','game_open','game_start','game_resume','game_complete','game_save','player_active','demo_answer']);
 const types=new Set(['warmup','coach','practice','tables','written','promotion','progress_check','coach_drill']);
 const paths=new Set(['primary-maths-tutors','','play','parents','teachers','beta','about','contact','privacy','accessibility','curriculum','how-it-works','times-tables','number-bonds','column-addition','column-subtraction','fractions','dyslexia-friendly-maths']);
 
@@ -86,7 +86,8 @@ export function createUsage({win,doc,storage,sessionStore,location,now=()=>Date.
    if(!initialised)init(area);
    if(!enabled()||!events.has(name))return false;
    const payload={send_to:MEASUREMENT_ID,app_area:area,app_version:USAGE_VERSION};
-   if(name==='tutor_enquiry_click'){
+   if(name==='tutor_enquiry_click'||name==='tutor_whatsapp_click'){
+    if(name==='tutor_whatsapp_click'&&parameters.provider!=='north_wales')return false;
     if(!providers.some(([id])=>id===parameters.provider)||!['signup','progress','report','parents','guide'].includes(parameters.placement))return false;
     payload.provider=parameters.provider;
     payload.placement=parameters.placement;
@@ -127,7 +128,7 @@ function current(){
 }
 if(typeof document!=='undefined')document.addEventListener('click',event=>{
  const params=tutorEvent(event.target);
- if(params)current()?.track('tutor_enquiry_click',params);
+ if(params)current()?.track(params.whatsapp?'tutor_whatsapp_click':'tutor_enquiry_click',params);
 });
 export const initUsage=area=>current()?.init(area);
 export const privacyChoice=()=>current()?.getChoice()||null;
