@@ -1,5 +1,5 @@
-import {esc,icon,mathText} from './visuals.mjs?v=8.0.4';
-import {penaltyArena} from './experience.mjs?v=8.0.4';
+import {esc,icon,mathText} from './visuals.mjs?v=8.1.0';
+import {penaltyArena} from './experience.mjs?v=8.1.0';
 
 export const DIVISIONS=['Academy','County','Premier'];
 export const worldClock=expires=>{

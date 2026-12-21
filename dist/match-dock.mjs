@@ -1,4 +1,4 @@
-import {esc,icon} from './visuals.mjs?v=8.0.4';
+import {esc,icon} from './visuals.mjs?v=8.1.0';
 
 export function setMatchDock(pad,{
  touch,typed,done,busy=false,choices=false,symbols=[],caption='',resultLabel=caption,

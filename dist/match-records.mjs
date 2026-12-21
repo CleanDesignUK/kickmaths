@@ -1,6 +1,6 @@
-import {profileSummary,skillById} from './engine.mjs?v=8.0.4';
-import {missionProgress} from './shot.mjs?v=8.0.4';
-import {esc,icon} from './visuals.mjs?v=8.0.4';
+import {profileSummary,skillById} from './engine.mjs?v=8.1.0';
+import {missionProgress} from './shot.mjs?v=8.1.0';
+import {esc,icon} from './visuals.mjs?v=8.1.0';
 
 export function medals(p){
  const summary=profileSummary(p),matches=p.sessions||[],goals=p.goalsTotal??matches.reduce((n,s)=>n+s.correct,0);
