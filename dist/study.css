@@ -12,3 +12,47 @@
 .study-summary dl div{background:white;border-radius:10px;padding:12px}
 .study-summary dd{margin:4px 0 0}
 @media print{.study-summary{break-inside:avoid;color:black;padding:8px}.study-summary dl{grid-template-columns:repeat(3,1fr)}}
+#profile-form [hidden]{display:none!important}
+.weekly-box,.form-book,.family-support,.lesson-guide{font:inherit;line-height:1.45;overflow-wrap:anywhere;min-width:0}
+.weekly-box,.form-book{border-radius:19px;padding:18px;background:linear-gradient(120deg,#123e40,#102036 85%);color:#fff;margin:12px 0;box-shadow:inset 0 0 0 1px #ffffff20}
+.form-top,.fixture-list button{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.form-top h2,.form-book h3{color:#fff;margin:.1em 0;font-size:1.34rem}
+.form-top .text-btn,.form-top small,.form-top>svg{color:#cdff76}
+.form-top .text-btn{min-height:42px;white-space:nowrap}
+.weekly-box p,.form-book p,.weekly-box>small{color:#deedf2;margin:.6em 0;font-size:.9rem}
+.fixture-list{display:grid;gap:7px;margin:13px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,252px),1fr))}
+.fixture-list button{border:1px solid #ffffff25;min-height:54px;background:#ffffff0e;color:white;padding:9px;border-radius:13px;text-align:left;font-weight:700;font-size:.87rem}
+.fixture-list button:enabled:hover,.fixture-list button:focus-visible{border-color:#cdff76}
+.fixture-list button.up-next:enabled{background:#d3ff78;color:#092c28}
+.fixture-list b{background:#091b2b;color:#bcff78;display:grid;place-items:center;border-radius:50%;width:28px;height:28px;flex:none}
+.fixture-list button.won b{background:#9df6db;color:#123e40}
+.fixture-list span{flex:1}.fixture-list small{white-space:nowrap;font-size:.76rem}
+.attributes,.player-deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:9px;margin:1em 0}
+.attributes div,.player-deck div{background:#ffffff10;border-radius:12px;padding:12px;display:grid;gap:4px;align-content:start}
+.attributes progress{width:100%;height:10px;accent-color:#a5f683}
+.player-deck div{min-height:116px;border:1px solid #ffffff28}
+.player-deck .earned{background:linear-gradient(135deg,#ffec93,#ffbc47);color:#122036}
+.family-support{background:#f1f5ff;border:1px solid #c4d8e7;border-radius:14px;margin:14px 0;padding:15px;color:#17334a}
+.family-support p{color:inherit;margin:.5em 0}
+.family-support summary,.family-support a{font-weight:750;cursor:pointer;color:#134689}
+.lesson-guide{color:#123346;background:white;padding:12px;border-radius:13px;text-align:left}
+.lesson-guide h4{color:#164b43;font-size:1.06rem;margin:4px 0 12px}
+.lesson-guide>ol{counter-reset:coach;list-style:none;padding:0;margin:8px 0;display:grid;gap:7px}
+.lesson-guide>ol>li{counter-increment:coach;background:#f1f7fa;color:#132e46;position:relative;padding:10px 10px 10px 40px;border-radius:10px;font-size:1rem;line-height:1.55}
+.lesson-guide>ol>li:before{content:counter(coach);position:absolute;top:11px;left:9px;border-radius:50%;background:#125b55;color:white;width:22px;text-align:center;font-size:14px}
+.lesson-guide>p{background:#e1f7eb;padding:10px;color:#155344;border-radius:10px;margin:6px 0}
+.ten-frame{display:grid;grid-template-columns:repeat(5,1fr);width:min(180px,100%);border:1px solid #547880;margin:8px auto}
+.ten-frame span{border:1px solid #547880;aspect-ratio:1;display:grid;place-items:center}
+.ten-frame span:before{content:'';height:72%;aspect-ratio:1;border-radius:100%;display:grid;place-items:center}
+.ten-frame .kept:before,.fraction-rail .filled{background:#087660;color:white}
+.ten-frame .extra:before{background:#315dd0}
+.ten-frame .removed:before{content:'×';background:#ffe4e1;color:#9f251b;font-weight:bold;line-height:1}
+.fraction-rail,.split-board{display:flex;gap:2px;margin:12px 0}
+.fraction-rail span,.split-board span{flex:1;min-width:0;min-height:25px;border:1px solid #116960;border-radius:3px;text-align:center;font-variant-numeric:tabular-nums}
+.split-board span{background:#e2f6ed;padding:12px;font-weight:bold}.split-board span+span{background:#e5edff;border-color:#4165b3}
+@media(max-width:500px){.weekly-box,.form-book{padding:12px}.form-top{flex-wrap:wrap}.lesson-guide{padding:7px}.lesson-guide .written-method{max-width:100%;overflow-x:auto}}
+@media print{.family-support{display:none!important}}
+.ground-view{display:block;width:100%;max-height:178px;border-radius:12px;margin:10px auto}
+.player-deck div{justify-items:center;align-content:center;text-align:center}
+.player-deck .earned:nth-child(3n){background:linear-gradient(145deg,#affae8,#81deca)}
+.player-deck .earned:nth-child(3n+2){background:linear-gradient(145deg,#c8d5ff,#aac1f0)}

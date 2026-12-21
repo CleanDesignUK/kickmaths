@@ -1,3 +1,4 @@
+import {welsh,stepFor,routeIds,groupsFor,walesDates} from './wales.mjs?v=8.2.0';
 // England. Block order and source dates are documented in docs/TEACHING.md.
 // Each half term is an ordered set of topic groups, not a statutory deadline.
 export const terms=['Autumn 1','Autumn 2','Spring 1','Spring 2','Summer 1','Summer 2'];
@@ -74,9 +75,10 @@ const assessments={
 const london=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 const day=86400000;
 export const ukDay=now=>london.format(now).split('/').reverse().join('-');
-export function calendar(now=Date.now()){
+export function calendar(now=Date.now(),isWales=false){
  const iso=ukDay(now),year=+iso.slice(0,4)-Number(+iso.slice(5,7)<9);
- const list=(dates[year]||'0901 1023 1102 1218 0105 0212 0222 0331 0419 0527 0607 0720').split(' ')
+ const source=isWales?walesDates:dates;
+ const list=(source[year]||'0901 1023 1102 1218 0105 0212 0222 0331 0419 0527 0607 0720').split(' ')
   .map((x,i)=>Date.UTC(year+Number(i>=4),+x.slice(0,2)-1,+x.slice(2)));
  const today=Date.parse(iso);
  let index=5;
@@ -84,10 +86,14 @@ export function calendar(now=Date.now()){
  const start=list[index*2],end=list[index*2+1];
  const weekAt=d=>1+Math.floor(((d-start)/day+(new Date(start).getUTCDay()+6)%7)/7);
  const holiday=today<start||today>end||['2027-05-03','2028-05-01'].includes(iso);
- return {year,index,holiday,iso,approx:!dates[year],week:weekAt(Math.min(today,end)),weeks:weekAt(end)};
+ return {year,index,holiday,iso,approx:!source[year],week:weekAt(Math.min(today,end)),weeks:weekAt(end)};
 }
 export function schoolPlan(p,now=Date.now()){
- const cal=calendar(now),y=p.year||1,school=p.schoolYear||y;
+ const cal=calendar(now,welsh(p)),y=p.year||1,school=p.schoolYear||y;
+ if(welsh(p)){
+  const parts=groupsFor(p),pos=((cal.index*6+cal.week-1)%4+4)%4;
+  return {...cal,school,parts,focus:parts[pos],next:parts[(pos+1)%4],past:routeIds(p),term:'Wales · Step '+stepFor(p),exam:null};
+ }
  const override=p.planYear===cal.year&&Number.isInteger(p.block)&&p.block>=0&&p.block<6;
  const index=override?p.block:cal.index;
  const parts=blocks(y,index);

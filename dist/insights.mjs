@@ -1,15 +1,16 @@
-import {schoolPlan,calendar,terms,ukDay} from './school.mjs?v=8.1.0';
-import {patterns} from './patterns.mjs?v=8.1.0';
-import {esc} from './visuals.mjs?v=8.1.0';
-import {skillById,DAY} from './engine.mjs?v=8.1.0';
-import {focusTables,tableEvidence} from './tables.mjs?v=8.1.0';
+import {welsh} from './wales.mjs?v=8.2.0';
+import {schoolPlan,calendar,terms,ukDay} from './school.mjs?v=8.2.0';
+import {patterns} from './patterns.mjs?v=8.2.0';
+import {esc} from './visuals.mjs?v=8.2.0';
+import {skillById,DAY} from './engine.mjs?v=8.2.0';
+import {focusTables,tableEvidence} from './tables.mjs?v=8.2.0';
 
 const dayLabel=iso=>new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 export function preferences(p){
  const plan=schoolPlan(p);
  return `<div class="field-row"><label for="school-year">School year in ${plan.year}/${(plan.year+1)%100}</label>
  <select class="field" id="school-year">${terms.map((_,i)=>`<option value="${i+1}" ${i+1===plan.school?'selected':''}>Year ${i+1}</option>`).join('')}</select></div>
- <div class="field-row"><label for="school-block">Teaching sequence</label>
+ <div class="field-row" id="block-picker" ${welsh(p)?'hidden':''}><label for="school-block">Teaching sequence</label>
  <select class="field" id="school-block"><option value="-1">Automatic · England</option>${terms.map((t,i)=>`<option value="${i}" ${plan.override&&plan.index===i?'selected':''}>${t}</option>`).join('')}</select>
  <small>Change the focus if your school teaches topics in a different order. Resets in September.</small></div>`;
 }
@@ -52,16 +53,16 @@ export function insights(p,report,now){
  const term=new Set(plan.parts.flatMap(x=>x.ids));
  const covered=report.current.filter(s=>plan.past.includes(s.id)&&s.level!=='unseen');
  const secure=report.current.filter(s=>term.has(s.id)&&s.level==='secure');
- const needs=patterns(p,now).slice(0,2);
- const tables=focusTables(p.year);
+ const needs=patterns(p,now).filter(x=>!welsh(p)||plan.past.includes(x.id)).slice(0,2);
+ const tables=welsh(p)?plan.past.filter(id=>/^table\d+$/.test(id)).map(id=>+id.slice(5)):focusTables(p.year);
  const top=needs[0]?.id||report.priorities[0]?.route.id||plan.focus.ids[0];
  const stat=(name,value)=>`<div><dt>${name}</dt><dd>${value}</dd></div>`;
  return `<section class="study-summary">
  <small>School Year ${plan.school}${p.planYear!==plan.year?' (please confirm in Edit player)':''} · Practice Year ${p.year} · ${plan.term}</small>
  <h3>${plan.holiday?'Holiday recap':plan.focus.title}</h3>
- <p>${plan.override?'Custom half term':plan.approx?'Approximate term dates':'Cambridgeshire term dates'} · England. Schools vary. Change the suggested focus in Edit player.</p>
+ <p>${plan.override?'Custom half term':plan.approx?'Approximate term dates':welsh(p)?'Anglesey term dates':'Cambridgeshire term dates'}. Schools vary. Change the suggested focus in Edit player.</p>
  ${exam?`<p>${exam.label} · ${exam.finished?'Assessment window closed':(plan.school===4?'Two weeks from ':'Starts ')+dayLabel(exam.start)+(plan.year===2026&&plan.school===6?' · Paper 3 on 13 May':'')}${plan.school!==p.year?' · Practice follows the chosen practice year.':''}</p>`:''}
- <dl>${stat('Planned skills tried so far',covered.length+' / '+plan.past.length)}${stat('Half-term skills secure',secure.length+' / '+term.size)}
+ <dl>${stat(welsh(p)?'Step skills tried':'Planned skills tried so far',covered.length+' / '+plan.past.length)}${stat(welsh(p)?'Step practice secure':'Half-term skills secure',secure.length+' / '+term.size)}
  ${stat('Independent answers',rate(attempts))}${stat('Recall after 14+ days',rate(delayed))}
  ${stat('This week',seconds>0&&seconds<60?'Under 1 min':Math.floor(seconds/60)+' min')}
  ${tables.length?stat('Tables with all facts recalled both ways',tables.filter(t=>tableEvidence(p,t,now).complete).length+' / '+tables.length):''}</dl>

@@ -1,20 +1,22 @@
-import {focusMarkup,insights} from './insights.mjs?v=8.1.0';
-import {usageSettingsMarkup} from './usage.mjs?v=8.1.0';
-import {SKILLS,skillById,profileSummary,localDay} from './engine.mjs?v=8.1.0';
-import {DOMAINS,syllabusIds,domainFor} from './curriculum.mjs?v=8.1.0';
-import {competency,planSummary,probeIds,progressCheckPlan,roundRecommendation} from './adaptive.mjs?v=8.1.0';
-import {esc,icon,mathText,diagram} from './visuals.mjs?v=8.1.0';
-import {avatarSVG,clubBadge} from './avatar.mjs?v=8.1.0';
-import {ITEMS,CLUBS,POSITIONS,SKIN_TONES,HAIR_COLOURS,credits,careerLevel,careerXP,levelProgress,xpForLevel,owns,clubById,initCareer,clubProgress,itemById,itemValue,PLAYER_THEMES,KIT_TRIMS,pendingClubOffers} from './career.mjs?v=8.1.0';
-import {yearProgress,leagueTable} from './promotion.mjs?v=8.1.0';
-import {focusTables,tableEvidence} from './tables.mjs?v=8.1.0';
-import {goalsMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.1.0';
-import {matchMission,missionProgress} from './shot.mjs?v=8.1.0';
-import {yearProfileMarkup} from './report-visuals.mjs?v=8.1.0';
-import {parentReport,KNOWLEDGE_LEVELS} from './parent-report.mjs?v=8.1.0';
-import {animatedItem,careerCard} from './celebrations.mjs?v=8.1.0';
-import {feedbackMarkup} from './feedback.mjs?v=8.1.0';
-import {timerOptions} from './training-timer.mjs?v=8.1.0';
+import {weeklyMarkup} from './training.mjs?v=8.2.0';
+import {welsh,walesSummary,routeIds,stepFor} from './wales.mjs?v=8.2.0';
+import {focusMarkup,insights} from './insights.mjs?v=8.2.0';
+import {usageSettingsMarkup} from './usage.mjs?v=8.2.0';
+import {SKILLS,skillById,profileSummary,localDay} from './engine.mjs?v=8.2.0';
+import {DOMAINS,syllabusIds,domainFor} from './curriculum.mjs?v=8.2.0';
+import {competency,planSummary,probeIds,progressCheckPlan,roundRecommendation} from './adaptive.mjs?v=8.2.0';
+import {esc,icon,mathText,diagram} from './visuals.mjs?v=8.2.0';
+import {avatarSVG,clubBadge} from './avatar.mjs?v=8.2.0';
+import {ITEMS,CLUBS,POSITIONS,SKIN_TONES,HAIR_COLOURS,credits,careerLevel,careerXP,levelProgress,xpForLevel,owns,clubById,initCareer,clubProgress,itemById,itemValue,PLAYER_THEMES,KIT_TRIMS,pendingClubOffers} from './career.mjs?v=8.2.0';
+import {yearProgress,leagueTable} from './promotion.mjs?v=8.2.0';
+import {focusTables,tableEvidence} from './tables.mjs?v=8.2.0';
+import {goalsMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.2.0';
+import {matchMission,missionProgress} from './shot.mjs?v=8.2.0';
+import {yearProfileMarkup} from './report-visuals.mjs?v=8.2.0';
+import {parentReport,KNOWLEDGE_LEVELS} from './parent-report.mjs?v=8.2.0';
+import {animatedItem,careerCard} from './celebrations.mjs?v=8.2.0';
+import {feedbackMarkup} from './feedback.mjs?v=8.2.0';
+import {timerOptions} from './training-timer.mjs?v=8.2.0';
 
 const nav=(view,label,symbol='arrow',className='btn white')=>`<button class="${className}" data-action="nav" data-view="${view}">${icon(symbol,17)}${label}</button>`;
 const heading=(eyebrow,title,aside='')=>`<div class="heading academy-page-heading"><div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1></div>${aside}</div>`;
@@ -106,13 +108,13 @@ export function homeView(p){
     <small class="kickoff-round-details">${shots} shots${objective?`<span>${icon('star',13)} ${p.look.position==='Goalkeeper'?objective.name.replace('strikes','saves'):objective.name}</span>`:''}</small>
    </div><div class="lobby-player"><span class="lobby-jersey" aria-hidden="true">${p.look.number}</span>${careerCard(p)}<button class="lobby-kit-btn" data-action="appearance" aria-label="Edit my player">${icon('shirt',17)} <span>${esc(p.look.position)} · No. ${p.look.number}</span></button></div></div>
    <div class="lobby-stage-footer">${progressStrip(p)}<button class="wallet-shop" data-action="open-shop" aria-label="Shop, ${credits(p)} credits"><span class="credit-chip" aria-hidden="true">C</span><span><b>${credits(p)} credits</b></span>${icon('arrow',16)}</button></div>
-  </section>${focusMarkup(p)}<section class="match-timer-settings" aria-label="Match timer settings"><div><label for="match-timer">Match timer</label><p>Saved for this player. Warm-ups, progress checks and Coach drills have no countdown.</p></div><select class="field" id="match-timer" data-training-timer>${timerOptions(p.trainingSeconds)}</select><span class="sr-only" data-timer-status role="status"></span></section>${coachNextCard(p,next)}${modeCards()}
+  </section>${focusMarkup(p)}${weeklyMarkup(p)}<section class="match-timer-settings" aria-label="Match timer settings"><div><label for="match-timer">Match timer</label><p>Saved for this player. Warm-ups, progress checks and Coach drills have no countdown.</p></div><select class="field" id="match-timer" data-training-timer>${timerOptions(p.trainingSeconds)}</select><span class="sr-only" data-timer-status role="status"></span></section>${coachNextCard(p,next)}${modeCards()}
  </div><aside class="lobby-rail">
   <section class="coach-locker"><div class="coach-locker-heading"><div><span>${icon('whistle',17)} Coach</span><h2>Club scout</h2></div><button class="coach-news-btn" data-action="news" aria-label="Coach messages${news?', '+news+' unread':''}">${icon('book',18)}<span>Messages</span>${news?`<b>${news}</b>`:''}</button></div>
    ${scoutCard(p)}<div class="coach-lobby-actions">${checkReady?`<button class="btn white" data-action="progress-check">${icon('check',17)} Progress check</button>`:''}<button class="btn white" data-action="nav" data-view="stats">${icon('trophy',17)} Trophy room</button></div></section>
   ${goalsMarkup(p,true)}${feedbackMarkup()}
  </aside></div>
- <details class="lobby-year-progress"><summary>Year ${p.year} progress <b>${progress.secure}/${progress.total} match fit</b></summary>${yearJourney(p)}</details>`;
+ ${welsh(p)?'':`<details class="lobby-year-progress"><summary>Year ${p.year} progress <b>${progress.secure}/${progress.total} match fit</b></summary>${yearJourney(p)}</details>`}`;
 }
 
 const shopCategories=[['starter','Starter','bolt'],['footballers','Footballers','star'],['kit','Kits','shirt'],['hair','Hair','coach'],['colours','Colours','edit'],['boots','Boots','bolt'],['shorts','Shorts','grid'],['accessory','Extras','star'],['pattern','Designs','edit'],['ball','Balls','ball'],['trail','Trails','bolt'],['celebration','Moves','trophy']];
@@ -175,7 +177,7 @@ export function tablesView(p,{table=3,mode='auto',length=10}={}){
 export function syllabusBank(p,year,domain,search){
  const query=search.trim().toLowerCase();
  if(domain==='all'&&!query)return '';
- const ids=syllabusIds(year).filter(id=>{
+ const ids=(welsh(p)?routeIds(p):syllabusIds(year)).filter(id=>{
   const skill=skillById(id);
   return `${skill.title} ${skill.focus||''}`.toLowerCase().includes(query);
  });
@@ -183,13 +185,13 @@ export function syllabusBank(p,year,domain,search){
 }
 
 export function syllabusView(p,year=1,domain='all',search=''){
- const available=new Set(syllabusIds(year).map(id=>domainFor(skillById(id))));
+ const available=new Set((welsh(p)?routeIds(p):syllabusIds(year)).map(id=>domainFor(skillById(id))));
  return `<section class="units-page">
   <div class="units-heading">
    <h1>Maths units</h1>
-   <label for="unit-year"><span>Year group</span><select id="unit-year" class="field">
+   ${welsh(p)?`<span>Wales · Step ${stepFor(p)}</span>`:`<label for="unit-year"><span>Year group</span><select id="unit-year" class="field">
     ${Array.from({length:6},(_,i)=>i+1).map(y=>`<option value="${y}" ${y===year?'selected':''}>Year ${y}</option>`).join('')}
-   </select></label>
+   </select></label>`}
   </div>
   <div class="units-search">
    <input id="skill-search" class="search" type="search" aria-label="Find an exercise" placeholder="Find an exercise" value="${esc(search)}">
@@ -198,7 +200,7 @@ export function syllabusView(p,year=1,domain='all',search=''){
    ${DOMAINS.filter(d=>available.has(d.id)).map(d=>`<button class="unit-choice" data-action="domain" data-domain="${d.id}" aria-pressed="${d.id===domain}">
     <span class="unit-symbol" aria-hidden="true">${esc(d.symbol)}</span><span>${esc(d.title)}</span>
    </button>`).join('')}
-   ${p?`<button class="unit-choice" data-action="open-written"><span class="unit-symbol" aria-hidden="true">${icon('edit',19)}</span><span>Written maths</span></button>`:''}
+   ${p&&!welsh(p)?`<button class="unit-choice" data-action="open-written"><span class="unit-symbol" aria-hidden="true">${icon('edit',19)}</span><span>Written maths</span></button>`:''}
   </div>
   <div id="syllabus-bank" tabindex="-1">${syllabusBank(p,year,domain,search)}</div>
   <div class="units-links"><a class="text-btn" href="../curriculum/">Curriculum guide ${icon('book',15)}</a>${p?nav('stats','My progress','chart','text-btn'):''}</div>
@@ -208,7 +210,7 @@ export function syllabusCards(p,ids,domain='all'){
  return DOMAINS.filter(d=>domain==='all'||domain===d.id).map(d=>{const list=ids.filter(id=>domainFor(skillById(id))===d.id);if(!list.length)return '';return `<section class="domain-section"><div class="domain-title"><span class="domain-number">${d.symbol}</span><h2>${d.title}</h2><small>${list.length} skills</small></div><div class="curriculum-grid">${list.map(id=>{const sk=skillById(id),c=p?competency(p,id):{n:0,secure:false,ready:false};return `<article class="curriculum-card"><button data-action="skill" data-skill="${id}" aria-label="Practise ${esc(sk.title)}"><span class="curriculum-symbol">${sk.table?'×'+sk.table:d.symbol}</span><h3>${esc(sk.title)}${sk.digits?`<small>${sk.digits} digits${sk.regroup?' · exchange':' · no exchange'}</small>`:''}</h3>${icon('arrow',17)}<span class="status ${c.secure?'fit':c.n?'training':''}">${c.secure?'Match fit':c.ready?'Building on it':c.n?'Training':'New'}</span></button><div class="skill-card-tools"><details><summary>What this covers</summary><p>${esc(sk.focus||sk.description||sk.title)}</p></details><button class="text-btn" data-action="example" data-skill="${id}">Example ${icon('book',14)}</button></div></article>`;}).join('')}</div></section>`;}).join('')||'<div class="empty"><h3>No skills found.</h3><p>Try table, time or fraction.</p></div>';
 }
 export function progressView(p,records,achievements=''){
- const sum=profileSummary(p);return `${heading(`${esc(p.name)} / Your progress`,'The trophy room.',`<span class="wallet-pill">${icon('star',16)}Level ${careerLevel(p)} · ${careerXP(p)} XP</span>`)}${yearProfileMarkup(parentReport(p))}<div class="progress-top"><div>${avatarSVG(p,{size:130})}</div><div><h2>${careerXP(p)} XP earned</h2><p>${sum.factsSecure} fact families recalled on later days.</p>${progressStrip(p)}</div><div>${nav('league','Squad league','trophy')}${nav('locker','Locker room','coach')}<button class="btn white" data-action="report" data-id="${esc(p.id)}">${icon('book',17)} Parent report</button></div></div>${achievements}${yearJourney(p)}<section class="panel" style="margin-bottom:22px"><h2>Your personal bests</h2>${records}</section><div id="table-tracker-host">${factMapMarkup(p,focusTables(p.year)[0])}</div>`;
+ const sum=profileSummary(p);return `${heading(`${esc(p.name)} / Your progress`,'The trophy room.',`<span class="wallet-pill">${icon('star',16)}Level ${careerLevel(p)} · ${careerXP(p)} XP</span>`)}<button class="btn white" data-action="cards">My player cards</button>${yearProfileMarkup(parentReport(p))}<div class="progress-top"><div>${avatarSVG(p,{size:130})}</div><div><h2>${careerXP(p)} XP earned</h2><p>${sum.factsSecure} fact families recalled on later days.</p>${progressStrip(p)}</div><div>${nav('league','Squad league','trophy')}${nav('locker','Locker room','coach')}<button class="btn white" data-action="report" data-id="${esc(p.id)}">${icon('book',17)} Parent report</button></div></div>${achievements}${welsh(p)?'':yearJourney(p)}<section class="panel" style="margin-bottom:22px"><h2>Your personal bests</h2>${records}</section><div id="table-tracker-host">${factMapMarkup(p,focusTables(p.year)[0])}</div>`;
 }
 const reportDate=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'});
 const levelTag=level=>`<span class="knowledge-level level-${level}">${KNOWLEDGE_LEVELS[level]}</span>`;
@@ -274,15 +276,17 @@ export function reportContent(p,formatQuestion=q=>q.expression||q.prompt,now=Dat
    <span class="eyebrow">KickMaths · Parent feedback</span>
    <h2 id="dialog-title">${esc(p.name)}’s learning report</h2>
    <p>Practice Year ${report.year} · ${reportDate.format(report.now)}</p>
-   <div class="parent-report-stats"><span><b>${report.counts.secure}</b> secure</span><span><b>${checked}/${report.current.length}</b> skills checked</span><span><b>${progress.checked}/${progress.practical.length}</b> practical checks</span></div>
+   <div class="parent-report-stats"><span><b>${report.counts.secure}</b> secure</span><span><b>${checked}/${report.current.length}</b> skills checked</span>${welsh(p)?'':`<span><b>${progress.checked}/${progress.practical.length}</b> practical checks</span>`}</div>
   </header>
-  <div class="parent-report-actions"><button class="btn white" data-action="print-report">${icon('book',15)} Print / save PDF</button><button class="btn white" data-action="export-csv" data-id="${esc(p.id)}">Export scores</button></div>
-  ${insights(p,report,now)}
+  <div class="parent-report-actions"><button class="btn white" data-action="worksheet" data-id="${esc(p.id)}">Download practice sheet</button><button class="btn white" data-action="print-report">${icon('book',15)} Print / save PDF</button><button class="btn white" data-action="export-csv" data-id="${esc(p.id)}">Export scores</button></div>
+  <aside class="family-support"><strong>For parents and carers</strong><p>The practice sheet opens offline in your browser. Print the first page for your child and keep the worked answers.</p>
+  <details><summary>Looking for extra support?</summary><p>Try the free sheet first. If the same difficulty keeps coming back, you can ask North Wales Tutoring about paid online lessons. The link shares no scores or player details.</p><a href="https://northwalestutoring.com/contact.html" target="_blank" rel="noopener noreferrer">Ask about maths tuition ↗</a></details></aside>
+  ${insights(p,report,now)}${walesSummary(p,report)}
   <p class="parent-report-intro">Each skill shows up to eight recent answers from the last 30 days. A year label shows where the skill first appears in the game’s curriculum. Use the topic evidence to see what ${esc(p.name)} can do independently.</p>
   ${p.remainderEvidenceUpdated?'<p class="parent-report-intro">Remainder practice now checks both the quotient and the leftover. Earlier matches stay in history; these updated questions need fresh evidence.</p>':''}
   ${yearProfileMarkup(report)}
   <section class="security-explainer"><h3>When does checked become secure?</h3><p><b>Checked</b> means a question has been attempted. <b>Developing</b> means different questions have been answered independently. <b>Secure</b> needs the evidence rules for that skill, including recall on later days. Open “What makes this skill secure?” below to see the exact targets and current evidence.</p></section>
-  ${report.stage!=='building'?`<section class="year-next-step"><h3>${report.stage==='secure'?'All digital skills secure':'Close to securing the year'}</h3><p>${report.stage==='secure'?progress.eligible?'The year promotion match is ready.':`Complete the ${progress.practical.length-progress.checked} remaining practical checks to unlock the promotion match.`:`${report.current.length-report.counts.secure} ${report.current.length-report.counts.secure===1?'skill still needs':'skills still need'} secure recall. Continue varied practice on later days and complete the practical checks.`}</p>${progress.eligible?'<button class="btn lime" data-action="promotion">Play promotion match</button>':''}</section>`:''}
+  ${!welsh(p)&&report.stage!=='building'?`<section class="year-next-step"><h3>${report.stage==='secure'?'All digital skills secure':'Close to securing the year'}</h3><p>${report.stage==='secure'?progress.eligible?'The year promotion match is ready.':`Complete the ${progress.practical.length-progress.checked} remaining practical checks to unlock the promotion match.`:`${report.current.length-report.counts.secure} ${report.current.length-report.counts.secure===1?'skill still needs':'skills still need'} secure recall. Continue varied practice on later days and complete the practical checks.`}</p>${progress.eligible?'<button class="btn lime" data-action="promotion">Play promotion match</button>':''}</section>`:''}
   <section><h3>Skills to support</h3>
    ${report.priorities.length?`<div class="parent-priorities">${report.priorities.map(skill=>priorityCard(p,skill,formatQuestion)).join('')}</div>`:'<p>No current priorities from the recorded answers. Warm-up and practice will build the picture.</p>'}
   </section>
