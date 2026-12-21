@@ -1,5 +1,5 @@
-import {questionPool,selectQuestion,DAY} from './engine.mjs?v=8.0.4';
-import {writtenTask} from './written-work.mjs?v=8.0.4';
+import {questionPool,selectQuestion,DAY} from './engine.mjs?v=8.1.0';
+import {writtenTask} from './written-work.mjs?v=8.1.0';
 
 export const METHOD_LADDERS=[
  ['colAdd0','colAdd1','colAdd2','colAdd3','colAdd4'],
@@ -23,7 +23,7 @@ export function methodEntry(p,target,now){
 export function methodVariant(q){
  const task=writtenTask(q);
  if(task?.type==='multiply')return `multiply:${q.skillId==='decimalMul6'||task.decimalPlaces?'decimal':task.b>=10?'long':'short'}`;
- if(task)return `${task.type}:${q.skillId==='decimalDiv6'||task.decimalPlaces?'decimal':task.needsRemainder?'remainder':'exact'}`;
+ if(task)return `${task.type}:${q.skillId==='decimalDiv6'||task.decimalPlaces?'decimal':task.a%task.b!==0?'remainder':'exact'}`;
  return String(q.factFormat??q.variant??q.op??q.format);
 }
 export function questionDemand(q){
@@ -45,7 +45,7 @@ export function questionDemand(q){
 export function practicePool(p,id,now,seen=[]){
  const pool=questionPool(id),recent=evidence(p,id,now),lookup=new Map(pool.map(q=>[q.key,q]));
  const groups=[...new Set(pool.map(methodVariant))].sort((a,b)=>{
-  const rank=v=>/short|exact/.test(v)?0:/long|remainder/.test(v)?1:0;
+  const rank=v=>/:(long|remainder)$/.test(v)?1:0;
   return rank(a)-rank(b);
  });
  const covered=variant=>new Set(recent.filter(r=>good(r)&&lookup.has(r.key)&&methodVariant(lookup.get(r.key))===variant).map(r=>r.key)).size>=3;

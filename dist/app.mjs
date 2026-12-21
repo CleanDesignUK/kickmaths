@@ -1,29 +1,31 @@
-import {initUsage,recordUsageMatch,recordPlayerActive,recordDemoAnswer} from './usage.mjs?v=8.0.4';
-import {migrateWrittenDraft} from './question-compat.mjs?v=8.0.4';
-import {trainingSeconds as normaliseTrainingSeconds,timerOptions,timerLabel,isUntimedMatch,applyTrainingTimer} from './training-timer.mjs?v=8.0.4';
-import {VERSION,DAY,SKILLS,skillById,questionPool,initialData,newProfile,validateImport,profileSummary,skillStats,factSecure,explain,columnSteps,localDay,uid} from './engine.mjs?v=8.0.4';
-import {DOMAINS,syllabusIds,domainFor,answerMatches,validDrawing,parseNumber} from './curriculum.mjs?v=8.0.4';
-import {initLearning,competency,planSummary,nextAdaptive,recordLearning,probeIds,laneFocus,progressCheckPlan,progressCheckQuestions,nextFoundationCheck,roundRecommendation,coachPathFor} from './adaptive.mjs?v=8.0.4';
-import {esc,icon,kit,stadium,diagram,mathText} from './visuals.mjs?v=8.0.4';
-import {earnedXP,eligibleRecord,newPersonalBest,MATCH_SCHEMA,initRewards,isCoachChallenge,isRewardRound,rewardCandidate,revealFact,bankCareerXP,grantStarterCredits,migrateFirstWarmupXP} from './rewards.mjs?v=8.0.4';
-import {isWrittenSkill,writtenAllowance,writtenTask,writtenSubmission,multiplicationWorkspace,divisionWorkspace} from './written-work.mjs?v=8.0.4';
-import {goalsMarkup,pathMarkup,factMapMarkup,workedMarkup,penaltyArena} from './experience.mjs?v=8.0.4';
-import {warmupProgress,matchTimeLeft,tickMatchClock,academyPath} from './progression.mjs?v=8.0.4';
-import {pickerView,firstShots,firstShotView,homeView,lockerView,leagueView,tablesView,syllabusView,syllabusBank,syllabusCards,progressView,reportContent,coachView,appearanceView,clubJourneyView,coachNextCard,drillTitle as shortTitle} from './academy-ui.mjs?v=8.0.4';
-import {initCareer,careerLevel,careerXP,levelProgress,credits,buyItem,equipItem,setAppearanceChoice,owns,chooseClub,careerNews,clubProgress,viewClubOffers,CLUBS,SKIN_TONES,HAIR_COLOURS,POSITIONS,itemById,PLAYER_THEMES,KIT_TRIMS,ITEMS} from './career.mjs?v=8.0.4';
-import {avatarSVG} from './avatar.mjs?v=8.0.4';
-import {AIM_ZONES,matchMission,missionProgress,paintShot,spotlightZone} from './shot.mjs?v=8.0.4';
-import {leagueApi,worldBoardView,worldMatchView,worldClock} from './world.mjs?v=8.0.4';
-import {yearProgress,checkPromotion,initLeague,recordLeague} from './promotion.mjs?v=8.0.4';
-import {focusTables} from './tables.mjs?v=8.0.4';
-import {columnWorkspace} from './column-method.mjs?v=8.0.4';
-import {takesFraction,fractionParts,fractionSubmission,fractionAnswerMarkup} from './fraction-answer.mjs?v=8.0.4';
-import {setMatchDock} from './match-dock.mjs?v=8.0.4';
-import {animatedItem,fullTimeShowcase,cosmeticPreview,playShowcase,levelMoment} from './celebrations.mjs?v=8.0.4';
+import {preferences,confirmSchool} from './insights.mjs?v=8.1.0';
+import {responsePattern,tips} from './patterns.mjs?v=8.1.0';
+import {initUsage,recordUsageMatch,recordPlayerActive,recordDemoAnswer} from './usage.mjs?v=8.1.0';
+import {migrateWrittenDraft} from './question-compat.mjs?v=8.1.0';
+import {trainingSeconds as normaliseTrainingSeconds,timerOptions,timerLabel,isUntimedMatch,applyTrainingTimer} from './training-timer.mjs?v=8.1.0';
+import {VERSION,DAY,SKILLS,skillById,questionPool,initialData,newProfile,validateImport,profileSummary,skillStats,factSecure,explain,columnSteps,localDay,uid} from './engine.mjs?v=8.1.0';
+import {DOMAINS,syllabusIds,domainFor,answerMatches,validDrawing,parseNumber} from './curriculum.mjs?v=8.1.0';
+import {initLearning,competency,planSummary,nextAdaptive,recordLearning,probeIds,laneFocus,progressCheckPlan,progressCheckQuestions,nextFoundationCheck,roundRecommendation,coachPathFor} from './adaptive.mjs?v=8.1.0';
+import {esc,icon,kit,stadium,diagram,mathText} from './visuals.mjs?v=8.1.0';
+import {earnedXP,eligibleRecord,newPersonalBest,MATCH_SCHEMA,initRewards,isCoachChallenge,isRewardRound,rewardCandidate,revealFact,bankCareerXP,grantStarterCredits,migrateFirstWarmupXP} from './rewards.mjs?v=8.1.0';
+import {isWrittenSkill,writtenAllowance,writtenTask,writtenSubmission,multiplicationWorkspace,divisionWorkspace} from './written-work.mjs?v=8.1.0';
+import {goalsMarkup,pathMarkup,factMapMarkup,workedMarkup,penaltyArena} from './experience.mjs?v=8.1.0';
+import {warmupProgress,matchTimeLeft,tickMatchClock,academyPath} from './progression.mjs?v=8.1.0';
+import {pickerView,firstShots,firstShotView,homeView,lockerView,leagueView,tablesView,syllabusView,syllabusBank,syllabusCards,progressView,reportContent,coachView,appearanceView,clubJourneyView,coachNextCard,drillTitle as shortTitle} from './academy-ui.mjs?v=8.1.0';
+import {initCareer,careerLevel,careerXP,levelProgress,credits,buyItem,equipItem,setAppearanceChoice,owns,chooseClub,careerNews,clubProgress,viewClubOffers,CLUBS,SKIN_TONES,HAIR_COLOURS,POSITIONS,itemById,PLAYER_THEMES,KIT_TRIMS,ITEMS} from './career.mjs?v=8.1.0';
+import {avatarSVG} from './avatar.mjs?v=8.1.0';
+import {AIM_ZONES,matchMission,missionProgress,paintShot,spotlightZone} from './shot.mjs?v=8.1.0';
+import {leagueApi,worldBoardView,worldMatchView,worldClock} from './world.mjs?v=8.1.0';
+import {yearProgress,checkPromotion,initLeague,recordLeague} from './promotion.mjs?v=8.1.0';
+import {focusTables} from './tables.mjs?v=8.1.0';
+import {columnWorkspace} from './column-method.mjs?v=8.1.0';
+import {takesFraction,fractionParts,fractionSubmission,fractionAnswerMarkup} from './fraction-answer.mjs?v=8.1.0';
+import {setMatchDock} from './match-dock.mjs?v=8.1.0';
+import {animatedItem,fullTimeShowcase,cosmeticPreview,playShowcase,levelMoment} from './celebrations.mjs?v=8.1.0';
 
-import {medals,medalsMarkup,historyMarkup} from './match-records.mjs?v=8.0.4';
-import {receiveProgress} from './tab-sync.mjs?v=8.0.4';
-import {groupBrandMarkup} from './branding.mjs?v=8.0.4';
+import {medals,medalsMarkup,historyMarkup} from './match-records.mjs?v=8.1.0';
+import {receiveProgress} from './tab-sync.mjs?v=8.1.0';
+import {groupBrandMarkup} from './branding.mjs?v=8.1.0';
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const STORAGE='kickmaths.data.v1',DRAFT='kickmaths.round.v1';
@@ -391,7 +393,7 @@ function renderQuestion(){
   dockResult=title;
   dockCaption=last.correct?`${title} · ${feedback}`:nextStep||'Coach’s working is ready';
   if(last.correct)dockAnnouncement=dockCaption;
-  tail=`${scratch}<div class="feedback ${last.unknown?'coach-stop':last.correct?'':'miss'}" role="status">${icon(last.correct?'ball':'whistle',30)}<div><h3>${title}</h3><p>${mathText(feedback)}</p></div><button class="btn ${last.correct?'lime':'white'}" type="button" data-action="next">${dockNext} ${icon('arrow',15)}</button></div>${nextStep?`<p class="coach-brief">${icon('whistle',16)} ${esc(nextStep)}</p>`:''}${!last.correct||session.assisted?helpMarkup(q):''}`;
+  tail=`${scratch}<div class="feedback ${last.unknown?'coach-stop':last.correct?'':'miss'}" role="status">${icon(last.correct?'ball':'whistle',30)}<div><h3>${title}</h3><p>${mathText(feedback)}</p></div><button class="btn ${last.correct?'lime':'white'}" type="button" data-action="next">${dockNext} ${icon('arrow',15)}</button></div>${nextStep?`<p class="coach-brief">${icon('whistle',16)} ${esc(nextStep)}</p>`:''}${Object.hasOwn(tips,last.pattern)?`<p class="coach-brief">${esc(tips[last.pattern])}</p>`:''}${!last.correct||session.assisted?helpMarkup(q):''}`;
  }else{
   const submitButton=options?'':`<button class="btn big shoot-button" type="submit">${answerAction()} ${icon('arrow',18)}</button>`;
   tail=`${submitButton?`<div class="question-actions">${submitButton}</div>`:''}${scratch}${session.assisted?helpMarkup(q):''}`;
@@ -461,7 +463,11 @@ function submit(value=null,askedCoach=false) {
  }
  session.rows.push(row);
  if(!unknown)recordPlayerActive();
- recordLearning(p,q,correct,assisted,row.ms,session.id,now,row.reason==='probe',unknown,row.coachFor);
+ const evidence=recordLearning(p,q,correct,assisted,row.ms,session.id,now,row.reason==='probe',unknown,row.coachFor);
+ if(!correct&&!assisted&&!unknown){
+  const pattern=responsePattern(q,value);
+  if(pattern){row.pattern=pattern;evidence.recent.at(-1).pattern=pattern;}
+ }
  if(session.selection.reason==='probe'){
   p.placementProgress=session.probeIndex;
   if(session.probeIndex>=probeIds(p).length)p.placementComplete=true;
@@ -605,7 +611,7 @@ function setTrainingTimer(profile,value){
  if(round)applyTrainingTimer(round,profile.trainingSeconds);
  save();saveRound();
 }
-function profileForm(id=null){const p=data.profiles.find(x=>x.id===id),y=p?.year||year||1;openDialog(`<span class="eyebrow">${p?'Your player':'Join the academy'}</span><h2 id="dialog-title">${p?'Edit player':'Build your player'}</h2><form id="profile-form" data-id="${p?.id||''}"><div class="profile-builder"><div id="profile-preview">${avatarSVG(p||{look:{}},{size:145})}</div><div><div class="field-row"><label for="player-name">Nickname</label><input class="field" id="player-name" maxlength="24" required autocomplete="off" value="${esc(p?.name||'')}" placeholder="Your nickname"></div><div class="field-row"><label for="player-year">Practice year</label><select class="field" id="player-year">${Array.from({length:6},(_,i)=>i+1).map(n=>`<option value="${n}" ${y===n?'selected':''}>Year ${n}</option>`).join('')}</select></div><div class="field-row"><label for="training-clock">Match timer</label><select class="field" id="training-clock" aria-describedby="timer-help">${timerOptions(p?.trainingSeconds)}</select><p class="timer-help" id="timer-help">Warm-ups, progress checks and Coach drills have no countdown.</p></div><details class="profile-options" ${p?'open':''}><summary>Kit and style</summary><div class="custom-fields"><label>Kit number<input class="field" id="player-number" inputmode="numeric" type="number" min="1" max="99" value="${p?.look?.number||9}" required></label><label>Position<select class="field" id="player-position">${POSITIONS.map(n=>`<option ${p?.look?.position===n?'selected':''}>${n}</option>`).join('')}</select></label></div><label class="voice-field" for="player-skin">Skin tone<select class="field" id="player-skin">${Object.keys(SKIN_TONES).map(n=>`<option value="${n}" ${(p?.look?.skin||'warm')===n?'selected':''}>${n}</option>`).join('')}</select></label></details></div></div><div class="field-error" id="profile-error" role="alert"></div><div class="dialog-actions">${p?`<button type="button" class="text-btn text-danger" data-action="delete-player" data-id="${p.id}" style="margin-right:auto">Delete player</button>`:''}<button class="btn lime" type="submit">${p?'Save':'Create & play'}${icon('arrow',17)}</button></div></form>`,{focus:'#player-name'});}
+function profileForm(id=null){const p=data.profiles.find(x=>x.id===id),y=p?.year||year||1;openDialog(`<span class="eyebrow">${p?'Your player':'Join the academy'}</span><h2 id="dialog-title">${p?'Edit player':'Build your player'}</h2><form id="profile-form" data-id="${p?.id||''}"><div class="profile-builder"><div id="profile-preview">${avatarSVG(p||{look:{}},{size:145})}</div><div><div class="field-row"><label for="player-name">Nickname</label><input class="field" id="player-name" maxlength="24" required autocomplete="off" value="${esc(p?.name||'')}" placeholder="Your nickname"></div>${p?preferences(p):''}<div class="field-row"><label for="player-year">${p?'Practice year':'School year'}</label><select class="field" id="player-year">${Array.from({length:6},(_,i)=>i+1).map(n=>`<option value="${n}" ${y===n?'selected':''}>Year ${n}</option>`).join('')}</select></div><div class="field-row"><label for="training-clock">Match timer</label><select class="field" id="training-clock" aria-describedby="timer-help">${timerOptions(p?.trainingSeconds)}</select><p class="timer-help" id="timer-help">Warm-ups, progress checks and Coach drills have no countdown.</p></div><details class="profile-options" ${p?'open':''}><summary>Kit and style</summary><div class="custom-fields"><label>Kit number<input class="field" id="player-number" inputmode="numeric" type="number" min="1" max="99" value="${p?.look?.number||9}" required></label><label>Position<select class="field" id="player-position">${POSITIONS.map(n=>`<option ${p?.look?.position===n?'selected':''}>${n}</option>`).join('')}</select></label></div><label class="voice-field" for="player-skin">Skin tone<select class="field" id="player-skin">${Object.keys(SKIN_TONES).map(n=>`<option value="${n}" ${(p?.look?.skin||'warm')===n?'selected':''}>${n}</option>`).join('')}</select></label></details></div></div><div class="field-error" id="profile-error" role="alert"></div><div class="dialog-actions">${p?`<button type="button" class="text-btn text-danger" data-action="delete-player" data-id="${p.id}" style="margin-right:auto">Delete player</button>`:''}<button class="btn lime" type="submit">${p?'Save':'Create & play'}${icon('arrow',17)}</button></div></form>`,{focus:'#player-name'});}
 function showHow(){const plan=planSummary(player());openDialog(`<div class="eyebrow" style="color:var(--muted);margin-bottom:10px">YOUR TRAINING PLAN</div><h2 id="dialog-title">Coach picks the next shot.</h2><div class="records">${plan.map((x,i)=>`<div class="record"><span class="domain-number">${i+1}</span><div><b>${esc(shortTitle(skillById(x.id)))}</b><small>${esc(x.why)}</small></div></div>`).join('')}</div><div class="coach-note">Use “Ask Coach for help” to see the working. Coach records that question as unsure. Coach may check a smaller skill or give you a fresh question to try. Facts you know return on later days.</div><div class="dialog-actions"><button class="btn" data-action="close-dialog">Got it ${icon('check',16)}</button></div>`);}
 function showReport(id){
  const p=data.profiles.find(profile=>profile.id===id);
@@ -816,7 +822,7 @@ function handleClick(event){const b=event.target.closest('[data-action]');if(!b|
  case 'export-csv':{const p=b.dataset.id?data.profiles.find(x=>x.id===b.dataset.id):player();download(csv(p),`KickMaths_${p.name.replace(/[^a-z0-9]/gi,'_')}_Scores.csv`,'text/csv;charset=utf-8');break;}
  }}
  document.addEventListener('click',handleClick);
- document.addEventListener('submit',event=>{if(event.target.id==='world-answer-form'){event.preventDefault();submitWorld(new FormData(event.target).get('answer'));return;}if(event.target.id==='answer-form'){event.preventDefault();submit();}if(event.target.id==='profile-form'){event.preventDefault();const id=event.target.dataset.id,name=$('#player-name').value.trim(),y=Number($('#player-year').value),number=Number($('#player-number').value),position=$('#player-position').value,skin=$('#player-skin').value;if(!name)return $('#profile-error').textContent='Add a nickname.';if(!Number.isInteger(number)||number<1||number>99)return $('#profile-error').textContent='Choose a kit number from 1 to 99.';if(data.profiles.some(p=>p.id!==id&&p.name.toLowerCase()===name.toLowerCase()))return $('#profile-error').textContent='That nickname is already in the squad.';const trainingSeconds=Number($('#training-clock').value);if(id){const p=data.profiles.find(p=>p.id===id);if(p.year!==y){const saved=draftRounds.get(p.id);if(saved){session=saved;finishMatch(false,false);}initRewards(p);p.placementComplete=false;p.placementProgress=0;}p.name=name;p.year=y;initRewards(p);setTrainingTimer(p,trainingSeconds);initCareer(p);Object.assign(p.look,{number,position,skin});save();closeDialog();render();}else{const p=newProfile(name,y,'sprout');initLearning(p);initCareer(p);initRewards(p);Object.assign(p.look,{number,position,skin});p.trainingSeconds=normaliseTrainingSeconds(trainingSeconds);data.profiles.push(p);data.activeId=p.id;year=y;save();closeDialog();startMatch(pendingSkill);pendingSkill=null;}}});
+ document.addEventListener('submit',event=>{if(event.target.id==='world-answer-form'){event.preventDefault();submitWorld(new FormData(event.target).get('answer'));return;}if(event.target.id==='answer-form'){event.preventDefault();submit();}if(event.target.id==='profile-form'){event.preventDefault();const id=event.target.dataset.id,name=$('#player-name').value.trim(),y=Number($('#player-year').value),number=Number($('#player-number').value),position=$('#player-position').value,skin=$('#player-skin').value;if(!name)return $('#profile-error').textContent='Add a nickname.';if(!Number.isInteger(number)||number<1||number>99)return $('#profile-error').textContent='Choose a kit number from 1 to 99.';if(data.profiles.some(p=>p.id!==id&&p.name.toLowerCase()===name.toLowerCase()))return $('#profile-error').textContent='That nickname is already in the squad.';const trainingSeconds=Number($('#training-clock').value);if(id){const p=data.profiles.find(p=>p.id===id);if(p.year!==y){const saved=draftRounds.get(p.id);if(saved){session=saved;finishMatch(false,false);}initRewards(p);p.placementComplete=false;p.placementProgress=0;}confirmSchool(p,Number($('#school-year').value),Number($('#school-block').value));p.name=name;p.year=y;initRewards(p);setTrainingTimer(p,trainingSeconds);initCareer(p);Object.assign(p.look,{number,position,skin});save();closeDialog();render();}else{const p=newProfile(name,y,'sprout');confirmSchool(p,y,-1);initLearning(p);initCareer(p);initRewards(p);Object.assign(p.look,{number,position,skin});p.trainingSeconds=normaliseTrainingSeconds(trainingSeconds);data.profiles.push(p);data.activeId=p.id;year=y;save();closeDialog();startMatch(pendingSkill);pendingSkill=null;}}});
  document.addEventListener('input',event=>{const el=event.target;
   if(el.matches('#world-answer-form input')){world.answer=el.value;return;}
   if(el.id==='world-scratch-work'){world.scratch=el.value.slice(0,1000);return;}
