@@ -12,7 +12,9 @@ test('the launch website has valid routes, KickMaths metadata and no old brand a
   const html=read(`dist/${page.slug?`${page.slug}/`:''}index.html`);
   assert.ok(page.url.startsWith('https://kickmaths.co.uk/'));
   assert.match(html,/<title>[^<]*KickMaths<\/title>/);
-  assert.doesNotMatch(html,/Matchday|North Wales Tutoring|northwalestutoring|Their next goal starts/);
+  assert.doesNotMatch(html,/Matchday|Their next goal starts/);
+  const outsideAds=html.replace(/<aside class="tuition"[^>]*>[\s\S]*?<\/aside>/g,'');
+  assert.doesNotMatch(outsideAds,/North Wales Tutoring|northwalestutoring/);
   assert.doesNotMatch(html,/isAccessibleForFree":false/);
   assert.equal((html.match(/<h1>/g)||[]).length,1,page.slug);
   for(const match of html.matchAll(/href="([^\"]*play\/[^\"]*)"/g)){

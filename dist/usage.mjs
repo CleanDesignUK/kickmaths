@@ -1,10 +1,11 @@
+import {tutorEvent,providers} from './tuition.mjs?v=8.6.1';
 export const MEASUREMENT_ID='G-5226JP5Y9R';
 export const PRIVACY_KEY='kickmaths.cookies.v2';
 export const USAGE_VERSION='8.6.0';
 const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',personalization_storage:'denied'};
-const events=new Set(['game_open','game_start','game_resume','game_complete','game_save','player_active','demo_answer']);
+const events=new Set(['tutor_enquiry_click','game_open','game_start','game_resume','game_complete','game_save','player_active','demo_answer']);
 const types=new Set(['warmup','coach','practice','tables','written','promotion','progress_check','coach_drill']);
-const paths=new Set(['','play','parents','teachers','beta','about','contact','privacy','accessibility','curriculum','how-it-works','times-tables','number-bonds','column-addition','column-subtraction','fractions','dyslexia-friendly-maths']);
+const paths=new Set(['primary-maths-tutors','','play','parents','teachers','beta','about','contact','privacy','accessibility','curriculum','how-it-works','times-tables','number-bonds','column-addition','column-subtraction','fractions','dyslexia-friendly-maths']);
 
 export function readPrivacyChoice(storage){
  try{
@@ -85,7 +86,11 @@ export function createUsage({win,doc,storage,sessionStore,location,now=()=>Date.
    if(!initialised)init(area);
    if(!enabled()||!events.has(name))return false;
    const payload={send_to:MEASUREMENT_ID,app_area:area,app_version:USAGE_VERSION};
-   if(types.has(parameters.match_type))payload.match_type=parameters.match_type;
+   if(name==='tutor_enquiry_click'){
+    if(!providers.some(([id])=>id===parameters.provider)||!['signup','progress','report','parents','guide'].includes(parameters.placement))return false;
+    payload.provider=parameters.provider;
+    payload.placement=parameters.placement;
+   }else if(types.has(parameters.match_type))payload.match_type=parameters.match_type;
    // No profile IDs/names, year, scores, answers, typed text or URLs enter events.
    command('event',name,payload);return true;
   }catch{return false;}
@@ -120,6 +125,10 @@ function current(){
  }
  return instance;
 }
+if(typeof document!=='undefined')document.addEventListener('click',event=>{
+ const params=tutorEvent(event.target);
+ if(params)current()?.track('tutor_enquiry_click',params);
+});
 export const initUsage=area=>current()?.init(area);
 export const privacyChoice=()=>current()?.getChoice()||null;
 export const setPrivacyChoice=value=>current()?.setChoice(value)||null;
@@ -129,7 +138,7 @@ export function recordDemoAnswer(){current()?.track('demo_answer');current()?.an
 
 export function usageSettingsMarkup(){
  const choice=privacyChoice();
- return `<section class="panel usage-settings"><h2>Optional usage statistics</h2><p>For parents, carers and teachers. Help us count visits and games using Google Analytics. It uses cookies to recognise returning browsers. Our game events do not send player names, answers, scores or school details. This choice does not affect the game.</p><form data-usage-form><label class="setting-check"><input type="checkbox" name="analytics" ${choice?.analytics?'checked':''}> Allow Google Analytics usage statistics</label><label class="setting-check"><input type="checkbox" name="adult" ${choice?.adult?'checked':''}> I am 18 or over and am making this choice as a parent, carer or teacher.</label><button class="btn white" type="submit">Save statistics choice</button><p data-usage-status role="status"></p></form><p><a href="../privacy/#analytics">How usage statistics work</a></p></section>`;
+ return `<section class="panel usage-settings"><h2>Optional usage statistics</h2><p>For parents, carers and teachers. Help us count visits, games and clicks on parent tuition links using Google Analytics. It uses cookies to recognise returning browsers. Our game events do not send player names, answers, scores or school details. This choice does not affect the game.</p><form data-usage-form><label class="setting-check"><input type="checkbox" name="analytics" ${choice?.analytics?'checked':''}> Allow Google Analytics usage statistics</label><label class="setting-check"><input type="checkbox" name="adult" ${choice?.adult?'checked':''}> I am 18 or over and am making this choice as a parent, carer or teacher.</label><button class="btn white" type="submit">Save statistics choice</button><p data-usage-status role="status"></p></form><p><a href="../privacy/#analytics">How usage statistics work</a></p></section>`;
 }
 
 if(typeof document!=='undefined')document.addEventListener('submit',event=>{

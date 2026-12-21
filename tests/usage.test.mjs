@@ -132,3 +132,16 @@ test('all public link previews use the exact owner-supplied 1200×630 image, inc
  // Report credentials or a pretend client-side admin gate must never be shipped.
  assert.ok(!readdirSync('dist').some(name=>/^(admin|usage-dashboard|analytics-dashboard)$/.test(name)));
 });
+
+test('tuition referrals require consent and allow only fixed provider and placement names',()=>{
+ const h=harness(),payload={provider:'cumbria',placement:'signup',name:'PrivateChild',score:82};
+ h.api.init('website');
+ assert.equal(h.api.track('tutor_enquiry_click',payload),false);
+ h.api.setChoice(granted);
+ assert.equal(h.api.track('tutor_enquiry_click',{...payload,provider:'PrivateChild'}),false);
+ assert.equal(h.api.track('tutor_enquiry_click',{...payload,placement:'match'}),false);
+ assert.equal(h.api.track('tutor_enquiry_click',payload),true);
+ const e=h.events().at(-1)[2];
+ assert.equal(e.provider,'cumbria');assert.equal(e.placement,'signup');
+ assert.ok(!('name' in e)&&!('score' in e));
+});
