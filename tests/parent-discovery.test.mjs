@@ -33,3 +33,13 @@ test('only parent marketing pages advertise and every destination has a fixed, n
  }
  for(const view of ['match','home','practice','results','worksheet','free-kick'])assert.equal(tuition(view),'');
 });
+
+test('seven direct homepage links stay in the public family directory',()=>{
+ const read=slug=>readFileSync('dist/'+(slug?slug+'/':'')+'index.html','utf8');
+ const html=read('about');
+ assert.match(html,/id="tutoring-websites"/);
+ const links=[...html.matchAll(/href="(https:\/\/[^/]+\/)" rel="sponsored noopener noreferrer" target="_blank"/g)];
+ assert.deepEqual(links.map(m=>m[1]),providers.map(([, ,host])=>'https://'+host+'/'));
+ for(const slug of ['contact','parents','primary-maths-tutors'])assert.ok(read(slug).includes('href="../about/#tutoring-websites"'));
+ for(const slug of ['play','times-tables',''])assert.doesNotMatch(read(slug),/tutoring-websites|data-whatsapp|data-tutor=/);
+});
