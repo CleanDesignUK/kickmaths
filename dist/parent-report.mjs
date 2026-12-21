@@ -1,7 +1,8 @@
-import {skillById,questionPool} from './engine.mjs?v=8.1.0';
-import {DOMAINS,domainFor,syllabusIds} from './curriculum.mjs?v=8.1.0';
-import {competency,initLearning,independent,LEARNING_WINDOW,recentDifficulty,recentEvidence,teachingRoute} from './adaptive.mjs?v=8.1.0';
-import {teachingYear} from './teaching-order.mjs?v=8.1.0';
+import {welsh,routeIds,stepFor} from './wales.mjs?v=8.2.0';
+import {skillById,questionPool} from './engine.mjs?v=8.2.0';
+import {DOMAINS,domainFor,syllabusIds} from './curriculum.mjs?v=8.2.0';
+import {competency,initLearning,independent,LEARNING_WINDOW,recentDifficulty,recentEvidence,teachingRoute} from './adaptive.mjs?v=8.2.0';
+import {teachingYear} from './teaching-order.mjs?v=8.2.0';
 
 export const KNOWLEDGE_LEVELS={
  secure:'Secure',
@@ -63,12 +64,12 @@ function lastDifficulty(profile,id,now){
 export function parentReport(profile,now=Date.now()){
  initLearning(profile);
  const year=profile.year||1;
- const currentIds=new Set(syllabusIds(year));
+ const currentIds=new Set(welsh(profile)?routeIds(profile):syllabusIds(year));
  const ids=[...new Set([...currentIds,...Object.keys(profile.learning).filter(skillById)])];
  const evidence=new Map(ids.map(id=>[id,skillEvidence(profile,id,now)]));
  const current=[...currentIds].map(id=>evidence.get(id));
  const counts=skills=>Object.fromEntries(Object.keys(KNOWLEDGE_LEVELS).map(level=>[level,skills.filter(skill=>skill.level===level).length]));
- const priorities=[...evidence.values()]
+ const priorities=[...evidence.values()].filter(skill=>!welsh(profile)||currentIds.has(skill.id))
   .filter(skill=>skill.level==='support'||skill.level==='check'&&skill.attempts>skill.independent)
   .sort((a,b)=>Number(b.level==='support')-Number(a.level==='support')||
    Number(currentIds.has(b.id))-Number(currentIds.has(a.id))||
@@ -93,5 +94,5 @@ export function parentReport(profile,now=Date.now()){
  }).filter(domain=>domain.skills.length||domain.earlier.length);
  const secure=current.filter(s=>s.level==='secure').length,ready=current.filter(s=>s.ready&&s.level!=='review').length;
  const stage=secure===current.length?'secure':ready===current.length&&secure>=current.length*.8?'nearly':'building';
- return {year,now,current,counts:counts(current),priorities,domains,stage};
+ return {year,routeLabel:welsh(profile)?'Wales · Step '+stepFor(profile):'Year '+year,now,current,counts:counts(current),priorities,domains,stage};
 }

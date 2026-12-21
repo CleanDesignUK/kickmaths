@@ -1,5 +1,5 @@
-import {questionPool,selectQuestion,DAY} from './engine.mjs?v=8.1.0';
-import {writtenTask} from './written-work.mjs?v=8.1.0';
+import {questionPool,selectQuestion,DAY} from './engine.mjs?v=8.2.0';
+import {writtenTask} from './written-work.mjs?v=8.2.0';
 
 export const METHOD_LADDERS=[
  ['colAdd0','colAdd1','colAdd2','colAdd3','colAdd4'],

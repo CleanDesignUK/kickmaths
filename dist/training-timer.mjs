@@ -15,7 +15,7 @@ export function applyTrainingTimer(round,value){
  round.duration=round.placement||round.progressCheck||round.coachDrill?0:selected;
  round.clockElapsed=Number.isFinite(round.clockElapsed)?round.clockElapsed:round.elapsed||0;
  if(!round.duration)round.workTimeLeft=0;
- const kind=round.manual?`practice:${round.manual}:${round.tableMode||'auto'}`:round.tableChallenge?'table-challenge':round.promotion?'promotion':`coach:${round.league||1}`;
+ const kind=round.fixture===5?'weekly-cup':round.manual?`practice:${round.manual}:${round.tableMode||'auto'}`:round.tableChallenge?'table-challenge':round.promotion?'promotion':`coach:${round.league||1}`;
  round.recordKey=`timer-v1:${kind}:y${round.curriculumYear}:${round.target}:${round.duration}`;
  return round;
 }
