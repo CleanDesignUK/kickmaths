@@ -1,4 +1,4 @@
-import {welsh,stepFor,routeIds,groupsFor,walesDates} from './wales.mjs?v=8.5.0';
+import {welsh,stepFor,routeIds,groupsFor,walesDates} from './wales.mjs?v=8.6.0';
 // England. Block order and source dates are documented in docs/TEACHING.md.
 // Each half term is an ordered set of topic groups, not a statutory deadline.
 export const terms=['Autumn 1','Autumn 2','Spring 1','Spring 2','Summer 1','Summer 2'];

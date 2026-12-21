@@ -25,6 +25,16 @@ export function explainQuantity(q,year){
    groups.map(g=>g[0]).join(' + ')+' = '+groups.map(g=>g[1]).join(' + ')+(groups.length>1?' = '+ans:'')
   ]);
  }
+ if(id==='decimalFrac5'){
+  const digits=e.split('.')[1],den=10**digits.length;
+  const place=['tenths','hundredths','thousandths'][digits.length-1];
+  const num=Number(digits);
+  return result('Name the last decimal place',[
+   `The last digit is in the ${place} column. One whole has ${den} such parts.`,
+   `Read the digits after the point together. ${num} ${num===1?'part':'parts'} out of ${den}.`,
+   `${e} = ${num}/${den}`
+  ],'Equivalent fractions work too.');
+ }
  if(id==='fracDecimal6'){
   const [top,bottom]=e.split('/').map(Number);
   const base=[10,100,1000].find(n=>n%bottom===0);
@@ -49,7 +59,7 @@ export function explainQuantity(q,year){
  }
  if(id==='miles6'){
   const n=parseInt(e,10);
-  return result('Scale the distance',['5 miles is about 8 kilometres.',`${n} ÷ 5 = ${n/5} groups of 5 miles.`,`${n/5} × 8 = ${ans}, so the distance is about ${ans} km.`]);
+  return result('Scale the distance',['5 miles is about 8 kilometres.',`${n} ÷ 5 = ${units(n/5,"group")} of 5 miles.`,`${n/5} × 8 = ${ans}, so the distance is about ${ans} km.`]);
  }
  if(id==='decimalPower6'||id==='powers5'){
   const [amount,operation,factor]=e.split(' '),places=Math.log10(+factor);
@@ -145,6 +155,7 @@ export function explainQuantity(q,year){
  }
  if(v?.type==='placeBoard'||q.op==='place'){
   const power=v?.power||q.power,n=v?.value||q.a,digit=Math.floor(n/power)%10;
+  if(id==='place2')return result('Bundles of ten',[`Make ${units(Math.floor(n/10),'bundle')} of ten and ${units(n%10,'loose one')}.`,`${units(digit,power===10?"ten":"one")} = ${ans}`],`${n-n%10} + ${n%10} = ${n}`);
   return result('Find the value of the digit',[`Count places from the right, starting with ones. The chosen ${digit} is in the ${names[Math.log10(power)]} column.`,
    `${digit} × ${fmt(power)} = ${fmt(ans)}`],digit===0?'Zero holds the place but adds nothing to the total.':'');
  }

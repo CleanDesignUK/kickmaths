@@ -148,3 +148,23 @@ body .fraction-strip.upright{display:flex;flex-direction:column;width:96px;heigh
 body .fraction-strip.upright i{width:100%;height:auto;flex:1;border:1px solid #154a48}
 body .fraction-strip .filled{background-color:#116956;background-image:repeating-linear-gradient(45deg,transparent 0 6px,#fff5 6px 8px)}
 .count-proof{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:244px;margin:8px auto}.count-proof b{display:grid;place-items:center;background:#dcf5ee;color:#064f48;border-radius:50%;aspect-ratio:1;font:700 16px system-ui}
+
+.enquiry-link,.enquiry .task-row,.paper-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.enquiry-link{margin:14px 0;padding:12px;background:#edf6f4;color:#234843;border-radius:16px;justify-content:space-between}
+.enquiry-link .btn,.enquiry .btn{max-width:100%;height:auto;white-space:normal;padding:12px;line-height:1.35}
+.enquiry{line-height:1.55;overflow-wrap:anywhere}
+.enquiry h2{padding-right:22px;line-height:1.2}
+.enquiry h3{margin:18px 0 6px}
+.enquiry .task-row,.paper-tools button{background:#fff;border:1px solid #abc5c1;color:#143f41;padding:8px;border-radius:10px;font-weight:650;min-height:42px;min-width:40px}
+.enquiry .task-row{width:100%;justify-content:space-between;margin-bottom:4px;text-align:left}
+.enquiry .task-row small{color:#116656}
+.enquiry .task-row:hover,.paper-tools button:is(:hover,[aria-pressed=true]){background:#d3f5de}
+.enquiry summary{cursor:pointer;padding:12px;background:#d3f5de;color:#134239;border-radius:10px;font-weight:700;margin:14px 0}
+.enquiry [role=status]{display:block;margin:8px 0}
+.enquiry #explain-paper,.scratch-paper #scratch-work{display:block;box-sizing:border-box;width:100%;min-height:106px;max-height:45vh;margin:8px 0;padding:6px 12px;border:1px solid #b3cdcf;border-radius:9px;color:#183659;font:18px/30px ui-monospace,monospace;font-variant-numeric:tabular-nums;background:repeating-linear-gradient(#fffefa 0 29px,#c7dbe9 29px 30px) 0 1px;resize:vertical;field-sizing:content;white-space:pre-wrap}
+.paper-tools{gap:5px;margin:6px 0}
+.paper-tools button{font-size:17px}
+body:has(#scratch-work:focus) #keypad{display:none}
+.counter-groups{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.counter-groups span{display:grid;grid-template-columns:repeat(3,12px);gap:4px;padding:10px;border-radius:18px;border:2px solid #33816f;background:#effaf6}
+.counter-groups i{width:12px;height:12px;background:#195a77;border-radius:50%}

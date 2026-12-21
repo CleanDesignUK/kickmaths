@@ -1,16 +1,16 @@
-import {sameTask,followUps} from './transfer.mjs?v=8.5.0';
-import {welsh,routeIds,groupsFor} from './wales.mjs?v=8.5.0';
-import {schoolPlan,blocks} from './school.mjs?v=8.5.0';
-import {patterns} from './patterns.mjs?v=8.5.0';
-import {skillById,questionPool,selectQuestion,recordFact,localDay,DAY,skillStats} from './engine.mjs?v=8.5.0';
-import {syllabusIds,domainFor} from './curriculum.mjs?v=8.5.0';
-import {focusTables,tableEvidence,tableQuestion} from './tables.mjs?v=8.5.0';
+import {sameTask,followUps} from './transfer.mjs?v=8.6.0';
+import {welsh,routeIds,groupsFor} from './wales.mjs?v=8.6.0';
+import {schoolPlan,blocks} from './school.mjs?v=8.6.0';
+import {patterns} from './patterns.mjs?v=8.6.0';
+import {skillById,questionPool,selectQuestion,recordFact,localDay,DAY,skillStats} from './engine.mjs?v=8.6.0';
+import {syllabusIds,domainFor} from './curriculum.mjs?v=8.6.0';
+import {focusTables,tableEvidence,tableQuestion} from './tables.mjs?v=8.6.0';
 
-import {writtenTask} from './written-work.mjs?v=8.5.0';
-import {METHOD_LADDERS,methodEntry,questionDemand,practicePool,practiceQuestion,recoveryStep,methodVariant} from './difficulty.mjs?v=8.5.0';
+import {writtenTask} from './written-work.mjs?v=8.6.0';
+import {METHOD_LADDERS,methodEntry,questionDemand,practicePool,practiceQuestion,recoveryStep,methodVariant} from './difficulty.mjs?v=8.6.0';
 
-import {requirements,validateTeachingOrder,teachingYear} from './teaching-order.mjs?v=8.5.0';
-export {requirements,REQUIREMENTS} from './teaching-order.mjs?v=8.5.0';
+import {requirements,validateTeachingOrder,teachingYear} from './teaching-order.mjs?v=8.6.0';
+export {requirements,REQUIREMENTS} from './teaching-order.mjs?v=8.6.0';
 export const validateLearningGraph=validateTeachingOrder;
 
 export function initLearning(p){
