@@ -1,15 +1,16 @@
-import {welsh,routeIds,groupsFor} from './wales.mjs?v=8.2.1';
-import {schoolPlan,blocks} from './school.mjs?v=8.2.1';
-import {patterns} from './patterns.mjs?v=8.2.1';
-import {skillById,questionPool,selectQuestion,recordFact,localDay,DAY,skillStats} from './engine.mjs?v=8.2.1';
-import {syllabusIds,domainFor} from './curriculum.mjs?v=8.2.1';
-import {focusTables,tableEvidence,tableQuestion} from './tables.mjs?v=8.2.1';
+import {sameTask,followUps} from './transfer.mjs?v=8.3.0';
+import {welsh,routeIds,groupsFor} from './wales.mjs?v=8.3.0';
+import {schoolPlan,blocks} from './school.mjs?v=8.3.0';
+import {patterns} from './patterns.mjs?v=8.3.0';
+import {skillById,questionPool,selectQuestion,recordFact,localDay,DAY,skillStats} from './engine.mjs?v=8.3.0';
+import {syllabusIds,domainFor} from './curriculum.mjs?v=8.3.0';
+import {focusTables,tableEvidence,tableQuestion} from './tables.mjs?v=8.3.0';
 
-import {writtenTask} from './written-work.mjs?v=8.2.1';
-import {methodEntry,questionDemand,practicePool,practiceQuestion,recoveryStep,methodVariant} from './difficulty.mjs?v=8.2.1';
+import {writtenTask} from './written-work.mjs?v=8.3.0';
+import {methodEntry,questionDemand,practicePool,practiceQuestion,recoveryStep,methodVariant} from './difficulty.mjs?v=8.3.0';
 
-import {requirements,validateTeachingOrder,teachingYear} from './teaching-order.mjs?v=8.2.1';
-export {requirements,REQUIREMENTS} from './teaching-order.mjs?v=8.2.1';
+import {requirements,validateTeachingOrder,teachingYear} from './teaching-order.mjs?v=8.3.0';
+export {requirements,REQUIREMENTS} from './teaching-order.mjs?v=8.3.0';
 export const validateLearningGraph=validateTeachingOrder;
 
 export function initLearning(p){
@@ -341,18 +342,26 @@ function replayQuestion(p,s,retry,seen,now,rng){
   for(const row of s.rows||[])if(row.q)excluded.add(familyKey(row.q));
   return tableQuestion(p,[id],seen,now,rng,mode,s,q=>!excluded.has(q.key)&&(!table||q.tableFocus===table));
  }
- const pool=questionPool(id).filter(q=>!excluded.has(q.key));
- const similar=pool.filter(q=>q.format===original.format&&q.op===original.op&&q.variant===original.variant);
+ const bank=!s.manual&&(p.year===1||welsh(p))&&skillById(id).extra?yearOnePool(p,id,now):questionPool(id);
+ const pool=bank.filter(q=>!excluded.has(q.key)&&sameTask(q,original));
  if(!pool.length)return null;
- return practiceQuestion(p,id,seen,now,rng);
+ const band=new Set(practicePool(p,id,now,seen).map(q=>q.key));
+ const similar=pool.filter(q=>band.has(q.key));
+ const choices=similar.length?similar:pool;
+ const fresh=choices.filter(q=>!(p.facts[q.key]?.lastAt>now-DAY));
+ return selectQuestion(p,[id],seen,now,rng,fresh.length?fresh:choices);
 }
 
 function pickSkill(p,ids,now,deferred,rows){
- const attempts=id=>p.learning[id]?.n||0;
- const used=id=>rows.filter(r=>r.q?.skillId===id).length;
- return ids.filter(id=>!deferred.has(id)).sort((a,b)=>
-  used(a)-used(b)||Number(competency(p,a,now).secure)-Number(competency(p,b,now).secure)||
-  attempts(a)-attempts(b))[0];
+ // Count what the pupil will actually receive. Several later methods can
+ // all lead to the same entry exercise, which must not look unattempted.
+ const ranked=ids.filter(id=>!deferred.has(id)).map(id=>{
+  const entry=methodEntry(p,id,now);
+  const actual=welsh(p)&&!routeIds(p).includes(entry)?id:entry;
+  return {id,actual,used:rows.filter(r=>r.q?.skillId===actual).length,
+   secure:!!p.learning[actual]?.n&&competency(p,actual,now).secure,n:p.learning[actual]?.n||0};
+ }).filter(x=>!deferred.has(x.actual));
+ return ranked.sort((a,b)=>a.used-b.used||Number(a.secure)-Number(b.secure)||a.n-b.n)[0]?.id;
 }
 export function schedule(p,rows,now,deferred=new Set()){
  const plan=schoolPlan(p,now),i=rows.length%10;
@@ -430,7 +439,9 @@ function stretchShot(p,s,now,rng){
   !recentEvidence(p,id,now).slice(-1).some(r=>!independent(r)&&now-r.at<DAY)&&
   !tried.some(r=>r.q.skillId===id)&&methodEntry(p,id,now)===id);
  const known=rows.filter(r=>independent(r)&&plan.past.includes(r.q.skillId)).map(r=>r.q.skillId).reverse();
- const ids=back?[...known,...focus,...plan.past]:[...eligible(later),...eligible(focus),...eligible(plan.past)];
+ // Vary upcoming tasks within a small window before reaching further ahead.
+ const preview=eligible(later).slice(0,5).sort((a,b)=>recentEvidence(p,a,now).length-recentEvidence(p,b,now).length);
+ const ids=back?[...known,...focus,...plan.past]:[...preview,...eligible(focus),...eligible(plan.past)];
  for(const id of new Set(ids)){
   if(back&&id===failed.q.skillId)continue;
   const pool=(back?practicePool(p,id,now,seen):questionPool(id)).filter(q=>!seen.includes(q.key));
@@ -496,14 +507,32 @@ export function nextAdaptive(p,s,now=Date.now(),rng=Math.random){
   }
  }
  const plan=schoolPlan(p,now);
+ // Carry an unfinished check into a later Coach game. Give the pupil
+ // two intervening shots and never replace a dedicated assessment or drill.
+ if(!s.tableChallenge&&rows.length===2&&!rows.some(r=>r.reason==='repair')){
+  const allowed=new Set(plan.past);
+  const checks=followUps(p,now).filter(x=>!x.later&&allowed.has(x.id)&&!deferred.has(x.id)&&
+   !rows.some(r=>r.q?.skillId===x.id)&&!foundationNeeded(p,x.id,now,x.q)&&
+   (!x.solo||now-x.solo.at>=DAY));
+  checks.sort((a,b)=>Number(!!b.solo)-Number(!!a.solo)||Number(b.help)-Number(a.help));
+  for(const item of checks){
+   const exclude=item.solo?[...seen,item.solo.q.key]:seen;
+   const q=replayQuestion(p,s,item,exclude,now,rng);
+   if(q&&sameTask(q,item.q)&&(!item.solo||sameTask(q,item.solo.q)))return {
+    q,reason:'transfer',label:item.solo?'Remember the method':'Try it yourself',
+    detail:item.solo?'A new example after a gap.':'Use the same method with a different question.'
+   };
+  }
+ }
  const reviewCount=rows.filter(r=>r.reason==='review').length;
  if(!s.tableChallenge&&reviewCount<(plan.holiday?4:2)&&((plan.holiday?[2,3,5,7]:[3,5]).includes(rows.length%10))){
   const ids=welsh(p)?plan.past:[...new Set([...plan.past,...Object.keys(p.learning).filter(id=>teachingYear(id)<p.year)])];
   const due=ids.filter(id=>!deferred.has(id)).flatMap(questionPool).filter(q=>{
    const fact=p.facts[q.key];
-   return fact&&fact.due<=now&&!seen.includes(q.key)&&!recent.has(q.key)&&!foundationNeeded(p,q.skillId,now,q);
+   return fact&&fact.due<=now&&(!fact.lastAt||now-fact.lastAt>=DAY)&&!seen.includes(q.key)&&!recent.has(q.key)&&!foundationNeeded(p,q.skillId,now,q);
   });
-  const unique=[...new Map(due.map(q=>[q.key,q])).values()];
+  const usedSkills=new Set(rows.map(r=>r.q?.skillId));
+  const unique=[...new Map(due.filter(q=>!usedSkills.has(q.skillId)).map(q=>[q.key,q])).values()];
   unique.sort((a,b)=>p.facts[a.key].due-p.facts[b.key].due);
   if(unique.length)return {q:{...unique[0]},reason:'review',label:'Match recall',detail:'This fact is due for spaced retrieval.'};
  }
@@ -520,6 +549,7 @@ export function nextAdaptive(p,s,now=Date.now(),rng=Math.random){
  if(scheduled?.id)id=scheduled.id;
  else if(!s.tableChallenge&&(welsh(p)||year<=2)&&!plan.past.includes(id))id=pickSkill(p,plan.past,now,deferred,rows)||id;
  const requested=id;id=methodEntry(p,id,now);
+ if(welsh(p)&&!s.tableChallenge&&!plan.past.includes(id))id=requested;
  const targeted=skillById(id),reason=competency(p,id,now).n?'weakness':'new';
  const q=targeted.category==='tables'?tableQuestion(p,[id],seen,now,rng,scheduled?.direct?'multiply':s.tableMode||'auto',s):
   (year===1||welsh(p))&&targeted.extra?selectQuestion(p,[id],seen,now,rng,yearOnePool(p,id,now)):practiceQuestion(p,id,seen,now,rng);

@@ -1,22 +1,24 @@
-import {weeklyMarkup,weekPlan} from './training.mjs?v=8.2.1';
-import {welsh,walesSummary,routeIds,stepFor} from './wales.mjs?v=8.2.1';
-import {focusMarkup,insights} from './insights.mjs?v=8.2.1';
-import {usageSettingsMarkup} from './usage.mjs?v=8.2.1';
-import {SKILLS,skillById,profileSummary,localDay} from './engine.mjs?v=8.2.1';
-import {DOMAINS,syllabusIds,domainFor} from './curriculum.mjs?v=8.2.1';
-import {competency,planSummary,probeIds,progressCheckPlan,roundRecommendation} from './adaptive.mjs?v=8.2.1';
-import {esc,icon,mathText,diagram} from './visuals.mjs?v=8.2.1';
-import {avatarSVG,clubBadge} from './avatar.mjs?v=8.2.1';
-import {ITEMS,CLUBS,POSITIONS,SKIN_TONES,HAIR_COLOURS,credits,careerLevel,careerXP,levelProgress,xpForLevel,owns,clubById,initCareer,clubProgress,itemById,itemValue,PLAYER_THEMES,KIT_TRIMS,pendingClubOffers} from './career.mjs?v=8.2.1';
-import {yearProgress,leagueTable} from './promotion.mjs?v=8.2.1';
-import {focusTables,tableEvidence} from './tables.mjs?v=8.2.1';
-import {goalsMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.2.1';
-import {matchMission,missionProgress} from './shot.mjs?v=8.2.1';
-import {yearProfileMarkup} from './report-visuals.mjs?v=8.2.1';
-import {parentReport,KNOWLEDGE_LEVELS} from './parent-report.mjs?v=8.2.1';
-import {animatedItem,careerCard} from './celebrations.mjs?v=8.2.1';
-import {feedbackMarkup} from './feedback.mjs?v=8.2.1';
-import {timerOptions} from './training-timer.mjs?v=8.2.1';
+import {reasoningButton,reasoningReport} from './reasoning.mjs?v=8.3.0';
+import {evidenceMarkup} from './transfer.mjs?v=8.3.0';
+import {weeklyMarkup,weekPlan} from './training.mjs?v=8.3.0';
+import {welsh,walesSummary,routeIds,stepFor} from './wales.mjs?v=8.3.0';
+import {focusMarkup,insights} from './insights.mjs?v=8.3.0';
+import {usageSettingsMarkup} from './usage.mjs?v=8.3.0';
+import {SKILLS,skillById,profileSummary,localDay} from './engine.mjs?v=8.3.0';
+import {DOMAINS,syllabusIds,domainFor} from './curriculum.mjs?v=8.3.0';
+import {competency,planSummary,probeIds,progressCheckPlan,roundRecommendation} from './adaptive.mjs?v=8.3.0';
+import {esc,icon,mathText,diagram} from './visuals.mjs?v=8.3.0';
+import {avatarSVG,clubBadge} from './avatar.mjs?v=8.3.0';
+import {ITEMS,CLUBS,POSITIONS,SKIN_TONES,HAIR_COLOURS,credits,careerLevel,careerXP,levelProgress,xpForLevel,owns,clubById,initCareer,clubProgress,itemById,itemValue,PLAYER_THEMES,KIT_TRIMS,pendingClubOffers} from './career.mjs?v=8.3.0';
+import {yearProgress,leagueTable} from './promotion.mjs?v=8.3.0';
+import {focusTables,tableEvidence} from './tables.mjs?v=8.3.0';
+import {goalsMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.3.0';
+import {matchMission,missionProgress} from './shot.mjs?v=8.3.0';
+import {yearProfileMarkup} from './report-visuals.mjs?v=8.3.0';
+import {parentReport,KNOWLEDGE_LEVELS} from './parent-report.mjs?v=8.3.0';
+import {animatedItem,careerCard} from './celebrations.mjs?v=8.3.0';
+import {feedbackMarkup} from './feedback.mjs?v=8.3.0';
+import {timerOptions} from './training-timer.mjs?v=8.3.0';
 
 const nav=(view,label,symbol='arrow',className='btn white')=>`<button class="${className}" data-action="nav" data-view="${view}">${icon(symbol,17)}${label}</button>`;
 const heading=(eyebrow,title,aside='')=>`<div class="heading academy-page-heading"><div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1></div>${aside}</div>`;
@@ -108,7 +110,7 @@ export function homeView(p){
     <small class="kickoff-round-details">${shots} shots${objective?`<span>${icon('star',13)} ${p.look.position==='Goalkeeper'?objective.name.replace('strikes','saves'):objective.name}</span>`:''}</small>
    </div><div class="lobby-player"><span class="lobby-jersey" aria-hidden="true">${p.look.number}</span>${careerCard(p)}<button class="lobby-kit-btn" data-action="appearance" aria-label="Edit my player">${icon('shirt',17)} <span>${esc(p.look.position)} · No. ${p.look.number}</span></button></div></div>
    <div class="lobby-stage-footer">${progressStrip(p)}<button class="wallet-shop" data-action="open-shop" aria-label="Shop, ${credits(p)} credits"><span class="credit-chip" aria-hidden="true">C</span><span><b>${credits(p)} credits</b></span>${icon('arrow',16)}</button></div>
-  </section>${focusMarkup(p)}${weeklyMarkup(p)}<section class="match-timer-settings" aria-label="Match timer settings"><div><label for="match-timer">Match timer</label><p>Saved for this player. Warm-ups, progress checks and Coach drills have no countdown.</p></div><select class="field" id="match-timer" data-training-timer>${timerOptions(p.trainingSeconds)}</select><span class="sr-only" data-timer-status role="status"></span></section>${coachNextCard(p,next)}${modeCards()}
+  </section>${focusMarkup(p)}${weeklyMarkup(p)}${reasoningButton(p)}<section class="match-timer-settings" aria-label="Match timer settings"><div><label for="match-timer">Match timer</label><p>Saved for this player. Warm-ups, progress checks and Coach drills have no countdown.</p></div><select class="field" id="match-timer" data-training-timer>${timerOptions(p.trainingSeconds)}</select><span class="sr-only" data-timer-status role="status"></span></section>${coachNextCard(p,next)}${modeCards()}
  </div><aside class="lobby-rail">
   <section class="coach-locker"><div class="coach-locker-heading"><div><span>${icon('whistle',17)} Coach</span><h2>Club scout</h2></div><button class="coach-news-btn" data-action="news" aria-label="Coach messages${news?', '+news+' unread':''}">${icon('book',18)}<span>Messages</span>${news?`<b>${news}</b>`:''}</button></div>
    ${scoutCard(p)}<div class="coach-lobby-actions">${checkReady?`<button class="btn white" data-action="progress-check">${icon('check',17)} Progress check</button>`:''}<button class="btn white" data-action="nav" data-view="stats">${icon('trophy',17)} Trophy room</button></div></section>
@@ -278,6 +280,8 @@ export function reportContent(p,formatQuestion=q=>q.expression||q.prompt,now=Dat
    <p>Practice Year ${report.year} · ${reportDate.format(report.now)}</p>
    <div class="parent-report-stats"><span><b>${report.counts.secure}</b> secure</span><span><b>${checked}/${report.current.length}</b> skills checked</span>${welsh(p)?'':`<span><b>${progress.checked}/${progress.practical.length}</b> practical checks</span>`}</div>
   </header>
+  ${reasoningReport(p,now)}
+  ${evidenceMarkup(p,now,new Set(report.current.map(s=>s.id)))}
   <div class="parent-report-actions"><button class="btn white" data-action="worksheet" data-id="${esc(p.id)}">Download practice sheet</button><button class="btn white" data-action="print-report">${icon('book',15)} Print / save PDF</button><button class="btn white" data-action="export-csv" data-id="${esc(p.id)}">Export scores</button></div>
   <aside class="family-support"><strong>For parents and carers</strong><p>The practice sheet opens offline in your browser. Print the first page for your child and keep the worked answers.</p>
   <details><summary>Looking for extra support?</summary><p>Try the free sheet first. If the same difficulty keeps coming back, you can ask North Wales Tutoring about paid online lessons. The link shares no scores or player details.</p><a href="https://northwalestutoring.com/contact.html" target="_blank" rel="noopener noreferrer">Ask about maths tuition ↗</a></details></aside>
@@ -319,6 +323,8 @@ export function parentOverview(p,now=Date.now()){
    <p>${priority&&step!==priority.id?`Build up to ${esc(drillTitle(priority.skill))}. `:''}Try three questions. Ask your child to explain one answer, then try another without help.</p>
    ${coachDrillButton(p,step,priority?.id||step,priority?.route.path||[step])}</section>
   </div>
+  ${reasoningReport(p,now)}
+  ${evidenceMarkup(p,now,new Set(skills.map(s=>s.id)))}
   <p>Based on up to eight answers per skill in the last 30 days. Skips and answers with help count as attempts.</p>
  </section>`;
 }

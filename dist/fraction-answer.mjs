@@ -1,4 +1,4 @@
-import {esc} from './visuals.mjs?v=8.2.1';
+import {esc} from './visuals.mjs?v=8.3.0';
 
 export const takesFraction = question => question.format === 'fraction' || question.format === 'mixed';
 

@@ -1,8 +1,8 @@
-import {welsh,routeIds,stepFor} from './wales.mjs?v=8.2.1';
-import {skillById,questionPool} from './engine.mjs?v=8.2.1';
-import {DOMAINS,domainFor,syllabusIds} from './curriculum.mjs?v=8.2.1';
-import {competency,initLearning,independent,LEARNING_WINDOW,recentDifficulty,recentEvidence,teachingRoute} from './adaptive.mjs?v=8.2.1';
-import {teachingYear} from './teaching-order.mjs?v=8.2.1';
+import {welsh,routeIds,stepFor} from './wales.mjs?v=8.3.0';
+import {skillById,questionPool} from './engine.mjs?v=8.3.0';
+import {DOMAINS,domainFor,syllabusIds} from './curriculum.mjs?v=8.3.0';
+import {competency,initLearning,independent,LEARNING_WINDOW,recentDifficulty,recentEvidence,teachingRoute} from './adaptive.mjs?v=8.3.0';
+import {teachingYear} from './teaching-order.mjs?v=8.3.0';
 
 export const KNOWLEDGE_LEVELS={
  secure:'Secure',

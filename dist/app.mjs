@@ -1,35 +1,38 @@
-import {weekPlan,fixtureOptions,fixtures,collection} from './training.mjs?v=8.2.1';
-import {lessonHTML} from './lesson.mjs?v=8.2.1';
-import {worksheet} from './worksheets.mjs?v=8.2.1';
-import {stepFor,pathwayFields} from './wales.mjs?v=8.2.1';
-import {preferences,confirmSchool} from './insights.mjs?v=8.2.1';
-import {responsePattern,tips} from './patterns.mjs?v=8.2.1';
-import {initUsage,recordUsageMatch,recordPlayerActive,recordDemoAnswer} from './usage.mjs?v=8.2.1';
-import {migrateWrittenDraft} from './question-compat.mjs?v=8.2.1';
-import {trainingSeconds as normaliseTrainingSeconds,timerOptions,timerLabel,isUntimedMatch,applyTrainingTimer} from './training-timer.mjs?v=8.2.1';
-import {VERSION,DAY,SKILLS,skillById,questionPool,initialData,newProfile,validateImport,profileSummary,skillStats,factSecure,explain,columnSteps,localDay,uid} from './engine.mjs?v=8.2.1';
-import {DOMAINS,syllabusIds,domainFor,answerMatches,validDrawing,parseNumber} from './curriculum.mjs?v=8.2.1';
-import {initLearning,competency,planSummary,nextAdaptive,recordLearning,probeIds,laneFocus,progressCheckPlan,progressCheckQuestions,nextFoundationCheck,roundRecommendation,coachPathFor} from './adaptive.mjs?v=8.2.1';
-import {esc,icon,kit,stadium,diagram,mathText} from './visuals.mjs?v=8.2.1';
-import {earnedXP,eligibleRecord,newPersonalBest,MATCH_SCHEMA,initRewards,isCoachChallenge,isRewardRound,rewardCandidate,revealFact,bankCareerXP,grantStarterCredits,migrateFirstWarmupXP} from './rewards.mjs?v=8.2.1';
-import {isWrittenSkill,writtenAllowance,writtenTask,writtenSubmission,multiplicationWorkspace,divisionWorkspace} from './written-work.mjs?v=8.2.1';
-import {goalsMarkup,pathMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.2.1';
-import {warmupProgress,matchTimeLeft,tickMatchClock,academyPath} from './progression.mjs?v=8.2.1';
-import {pickerView,firstShots,firstShotView,homeView,lockerView,leagueView,tablesView,syllabusView,syllabusBank,syllabusCards,progressView,reportContent,coachView,appearanceView,clubJourneyView,coachNextCard,drillTitle as shortTitle} from './academy-ui.mjs?v=8.2.1';
-import {initCareer,careerLevel,careerXP,levelProgress,credits,buyItem,equipItem,setAppearanceChoice,owns,chooseClub,careerNews,clubProgress,viewClubOffers,CLUBS,SKIN_TONES,HAIR_COLOURS,POSITIONS,itemById,PLAYER_THEMES,KIT_TRIMS,ITEMS} from './career.mjs?v=8.2.1';
-import {avatarSVG} from './avatar.mjs?v=8.2.1';
-import {AIM_ZONES,matchMission,missionProgress,paintShot,spotlightZone} from './shot.mjs?v=8.2.1';
-import {leagueApi,worldBoardView,worldMatchView,worldClock} from './world.mjs?v=8.2.1';
-import {yearProgress,checkPromotion,initLeague,recordLeague} from './promotion.mjs?v=8.2.1';
-import {focusTables} from './tables.mjs?v=8.2.1';
-import {columnWorkspace} from './column-method.mjs?v=8.2.1';
-import {takesFraction,fractionParts,fractionSubmission,fractionAnswerMarkup} from './fraction-answer.mjs?v=8.2.1';
-import {setMatchDock} from './match-dock.mjs?v=8.2.1';
-import {animatedItem,fullTimeShowcase,cosmeticPreview,playShowcase,levelMoment} from './celebrations.mjs?v=8.2.1';
+import {reasoningButton,reasoningView,reasoningTask,recordReason} from './reasoning.mjs?v=8.3.0';
+import {fractionFormMessage} from './curriculum.mjs?v=8.3.0';
+import {hintPanel} from './scaffold.mjs?v=8.3.0';
+import {weekPlan,fixtureOptions,fixtures,collection} from './training.mjs?v=8.3.0';
+import {lessonHTML} from './lesson.mjs?v=8.3.0';
+import {worksheet} from './worksheets.mjs?v=8.3.0';
+import {stepFor,pathwayFields} from './wales.mjs?v=8.3.0';
+import {preferences,confirmSchool} from './insights.mjs?v=8.3.0';
+import {responsePattern,tips} from './patterns.mjs?v=8.3.0';
+import {initUsage,recordUsageMatch,recordPlayerActive,recordDemoAnswer} from './usage.mjs?v=8.3.0';
+import {migrateWrittenDraft} from './question-compat.mjs?v=8.3.0';
+import {trainingSeconds as normaliseTrainingSeconds,timerOptions,timerLabel,isUntimedMatch,applyTrainingTimer} from './training-timer.mjs?v=8.3.0';
+import {VERSION,DAY,SKILLS,skillById,questionPool,initialData,newProfile,validateImport,profileSummary,skillStats,factSecure,explain,columnSteps,localDay,uid} from './engine.mjs?v=8.3.0';
+import {DOMAINS,syllabusIds,domainFor,answerMatches,validDrawing,parseNumber} from './curriculum.mjs?v=8.3.0';
+import {initLearning,competency,planSummary,nextAdaptive,recordLearning,probeIds,laneFocus,progressCheckPlan,progressCheckQuestions,nextFoundationCheck,roundRecommendation,coachPathFor} from './adaptive.mjs?v=8.3.0';
+import {esc,icon,kit,stadium,diagram,mathText} from './visuals.mjs?v=8.3.0';
+import {earnedXP,eligibleRecord,newPersonalBest,MATCH_SCHEMA,initRewards,isCoachChallenge,isRewardRound,rewardCandidate,revealFact,bankCareerXP,grantStarterCredits,migrateFirstWarmupXP} from './rewards.mjs?v=8.3.0';
+import {isWrittenSkill,writtenAllowance,writtenTask,writtenSubmission,multiplicationWorkspace,divisionWorkspace} from './written-work.mjs?v=8.3.0';
+import {goalsMarkup,pathMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.3.0';
+import {warmupProgress,matchTimeLeft,tickMatchClock,academyPath} from './progression.mjs?v=8.3.0';
+import {pickerView,firstShots,firstShotView,homeView,lockerView,leagueView,tablesView,syllabusView,syllabusBank,syllabusCards,progressView,reportContent,coachView,appearanceView,clubJourneyView,coachNextCard,drillTitle as shortTitle} from './academy-ui.mjs?v=8.3.0';
+import {initCareer,careerLevel,careerXP,levelProgress,credits,buyItem,equipItem,setAppearanceChoice,owns,chooseClub,careerNews,clubProgress,viewClubOffers,CLUBS,SKIN_TONES,HAIR_COLOURS,POSITIONS,itemById,PLAYER_THEMES,KIT_TRIMS,ITEMS} from './career.mjs?v=8.3.0';
+import {avatarSVG} from './avatar.mjs?v=8.3.0';
+import {AIM_ZONES,matchMission,missionProgress,paintShot,spotlightZone} from './shot.mjs?v=8.3.0';
+import {leagueApi,worldBoardView,worldMatchView,worldClock} from './world.mjs?v=8.3.0';
+import {yearProgress,checkPromotion,initLeague,recordLeague} from './promotion.mjs?v=8.3.0';
+import {focusTables} from './tables.mjs?v=8.3.0';
+import {columnWorkspace} from './column-method.mjs?v=8.3.0';
+import {takesFraction,fractionParts,fractionSubmission,fractionAnswerMarkup} from './fraction-answer.mjs?v=8.3.0';
+import {setMatchDock} from './match-dock.mjs?v=8.3.0';
+import {animatedItem,fullTimeShowcase,cosmeticPreview,playShowcase,levelMoment} from './celebrations.mjs?v=8.3.0';
 
-import {medals,medalsMarkup,historyMarkup} from './match-records.mjs?v=8.2.1';
-import {receiveProgress} from './tab-sync.mjs?v=8.2.1';
-import {groupBrandMarkup} from './branding.mjs?v=8.2.1';
+import {medals,medalsMarkup,historyMarkup} from './match-records.mjs?v=8.3.0';
+import {receiveProgress} from './tab-sync.mjs?v=8.3.0';
+import {groupBrandMarkup} from './branding.mjs?v=8.3.0';
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const STORAGE='kickmaths.data.v1',DRAFT='kickmaths.round.v1';
@@ -238,7 +241,7 @@ function nextQuestion(renderHost=true){
  if(!next?.q)throw Error('No next exercise');
  if(next.retryKey){const i=session.retries.findIndex(r=>r.q.key===next.retryKey);if(i>=0)session.retries.splice(i,1);}
  if(next.advanceProbe)session.probeIndex++;
- session.q=next.q;session.selection=next;session.assisted=false;session.phase='question';session.aim=null;session.answer='';session.fractionParts=null;session.digits=[];session.notes=[];session.noteHistory=[];session.drawing=[];session.bars=[];session.angle=30;session.clockHour=12;session.clockMinute=0;session.currentMs=0;session.lastDigit=null;session.work={};session.scratch='';session.remainder='';
+ session.q=next.q;session.selection=next;session.assisted=false;session.hintOpen=false;session.cueChoice=null;session.phase='question';session.aim=null;session.answer='';session.fractionParts=null;session.digits=[];session.notes=[];session.noteHistory=[];session.drawing=[];session.bars=[];session.angle=30;session.clockHour=12;session.clockMinute=0;session.currentMs=0;session.lastDigit=null;session.work={};session.scratch='';session.remainder='';
  session.lastBar=null;
  session.workTimeLeft=newWorkTime(session);
  session.seen.push(session.q.key);if(!session.skillIds.includes(session.q.skillId))session.skillIds.push(session.q.skillId);saveRound();
@@ -259,6 +262,7 @@ function keepQuestionInView(){
 }
 const clock=s=>`${Math.floor(Math.max(0,Math.ceil(s))/60)}:${String(Math.max(0,Math.ceil(s))%60).padStart(2,'0')}`;
 function matchTimer() {
+ if(session.hintOpen&&session.phase==='question')return {working:false,remaining:matchTimeLeft(session),untimed:true,caption:'Hint',display:'∞'};
  const working=session.phase==='question'&&session.workTimeLeft>0;
  const remaining=working?session.workTimeLeft:matchTimeLeft(session);
  const untimed=isUntimedMatch(session);
@@ -342,7 +346,7 @@ function writtenPage(){
  const p=player(),ids=syllabusIds(year).filter(isWrittenSkill);
  return `<div class="heading"><div><span class="eyebrow">Year ${year}</span><h1>Written maths</h1><p>Four shots per drill. Use the working boxes or start with an example.</p></div></div>${ids.length?syllabusCards(p,ids):`<div class="panel"><h2>Build your number methods</h2><p>Start with ${year===1?'numbers and equal groups':'adding and subtracting within 100'}.</p><button class="btn lime" data-action="skill" data-skill="${year===1?'add20':'mental2'}">Start practice</button></div>`}`;
 }
-let shownExample=null;
+let shownExample=null,reasonTask=null;
 function showSkillExample(id){
  const skill=skillById(id),q=questionPool(id)[0];
  if(!skill||!q)return;
@@ -394,42 +398,66 @@ function renderQuestion(){
   session.fractionParts??=fractionParts(session.answer,{mixed,completed:done});
   input=fractionAnswerMarkup(session.fractionParts,{mixed,done,correct:session.rows.at(-1)?.correct});
  }else if(!['drawing','plot','clock'].includes(q.format)&&!column&&!written)input=`<div class="answer-line">${q.unit==='£'?'<span class="unit">£</span>':''}<input class="answer-input ${q.format==='pair'||Number(q.answer)>9999?'wide':''} ${done?(session.rows.at(-1).correct?'correct':'incorrect'):''}" id="answer" aria-label="Your answer" inputmode="${q.format==='pair'||Number(q.answer)<0||String(q.answer).includes(':')?'text':q.format==='decimal'?'decimal':'numeric'}" autocomplete="off" maxlength="24" value="${esc(session.answer)}" placeholder="?" ${done?'disabled':''}>${q.unit&&q.unit!=='£'?`<span class="unit">${esc(q.unit)}</span>`:''}</div>`;
- const coachButton=`<button class="coach-assist" type="button" data-action="ask-coach" aria-expanded="${done&&!last.correct}" ${done?'disabled':''}>${icon('whistle',17)} Ask Coach for help</button>`;
+ const coachButton=done||session.hintOpen?'':`<button class="coach-assist" type="button" data-action="ask-coach">${icon('whistle',17)} Ask Coach for help</button>`;
  const scratch=`<details class="scratch-paper" ${scratchOpen?'open':''}><summary>${icon('edit',16)} Working paper</summary><textarea id="scratch-work" maxlength="1000" aria-label="Working paper" placeholder="Write your working here…" ${done?'readonly':''}>${esc(session.scratch||'')}</textarea></details>`;
  let tail='',dockCaption='',dockResult='',dockNext='Next shot',dockAnnouncement='';
  if(done){
   const target=answerLabel(q);
-  const nextCheck=!last.correct?nextFoundationCheck(player(),session):null;
+  const nextCheck=!last.correct&&last.reason!=='stretch'?nextFoundationCheck(player(),session):null;
   const passed=last.correct&&!last.assisted;
-  const feedback=last.unknown?'See how Coach does it.':last.correct?(isCheck?(passed?'Ready to try the skill again.':'Keep practising this step.'):last.careerCandidate?`+${last.careerCandidate} XP to bank`:isRewardRound(player(),session)?'Recall practice · no new XP':`+${last.earned} practice points`):q.format==='drawing'?'Check the corners.':q.format==='plot'?'Check each point.':q.format==='bars'?'Match the bar heights.':`Answer ${target}`;
-  const title=last.unknown?'Coach will help':last.correct?(isCheck?(passed?'Check passed':'With Coach’s help'):isGoalkeeper()?'Save!':'Goal!'):'Let’s build it.';
-  const nextStep=nextCheck?`Check ${shortTitle(skillById(nextCheck.id)).toLowerCase()} first.`:isCheck&&!passed?`Practise ${shortTitle(skill).toLowerCase()} after the match.`:'';
+  const feedback=last.correct&&last.assisted?'You used a hint. Try the method on your own next time.':last.unknown?'See how Coach does it.':last.correct?(isCheck?(passed?'Ready to try the skill again.':'Keep practising this step.'):last.careerCandidate?`+${last.careerCandidate} XP to bank`:isRewardRound(player(),session)?'Recall practice · no new XP':`+${last.earned} practice points`):q.format==='drawing'?'Check the corners.':q.format==='plot'?'Check each point.':q.format==='bars'?'Match the bar heights.':`Answer ${target}`;
+  const title=last.correct&&last.assisted?'Correct with a hint':last.unknown?'Coach will help':last.correct?(isCheck?(passed?'Check passed':'With Coach’s help'):isGoalkeeper()?'Save!':'Goal!'):'Let’s build it.';
+  const nextStep=last.reason==='stretch'&&!passed&&session.attempts<session.target?'Back to familiar practice next.':nextCheck?`Check ${shortTitle(skillById(nextCheck.id)).toLowerCase()} first.`:isCheck&&!passed?`Practise ${shortTitle(skill).toLowerCase()} after the match.`:'';
   dockNext=nextCheck?'Skill check':last.unknown?'Next question':'Next shot';
   dockResult=title;
   dockCaption=last.correct?`${title} · ${feedback}`:nextStep||'Coach’s working is ready';
   if(last.correct)dockAnnouncement=dockCaption;
-  tail=`${scratch}<div class="feedback ${last.unknown?'coach-stop':last.correct?'':'miss'}" role="status">${icon(last.correct?'ball':'whistle',30)}<div><h3>${title}</h3><p>${mathText(feedback)}</p></div><button class="btn ${last.correct?'lime':'white'}" type="button" data-action="next">${dockNext} ${icon('arrow',15)}</button></div>${nextStep?`<p class="coach-brief">${icon('whistle',16)} ${esc(nextStep)}</p>`:''}${Object.hasOwn(tips,last.pattern)?`<p class="coach-brief">${esc(tips[last.pattern])}</p>`:''}${!last.correct||session.assisted?helpMarkup(q):''}`;
+  tail=`${scratch}<div class="feedback ${last.unknown?'coach-stop':last.correct?'':'miss'}" role="status">${icon(last.correct?'ball':'whistle',30)}<div><h3>${title}</h3><p>${mathText(feedback)}</p></div><button class="btn ${last.correct?'lime':'white'}" type="button" data-action="next">${dockNext} ${icon('arrow',15)}</button></div>${nextStep?`<p class="coach-brief">${icon('whistle',16)} ${esc(nextStep)}</p>`:''}${Object.hasOwn(tips,last.pattern)?`<p class="coach-brief">${esc(tips[last.pattern])}</p>`:''}${!last.correct?helpMarkup(q):last.assisted?`<details class="cue-review"><summary>Compare your method with Coach</summary>${helpMarkup(q)}</details>`:''}`;
  }else{
   const submitButton=options?'':`<button class="btn big shoot-button" type="submit">${answerAction()} ${icon('arrow',18)}</button>`;
-  tail=`${submitButton?`<div class="question-actions">${submitButton}</div>`:''}${scratch}${session.assisted?helpMarkup(q):''}`;
+  tail=`${submitButton?`<div class="question-actions">${submitButton}</div>`:''}${scratch}`;
  }
  const coachLabel=isCheck?'Skill check':reason==='review'?'Recall':reason==='repair'?'Second chance':session.selection.label;
  const checkTarget=skillById(session.selection.coachFor);
- const coachLine=checkTarget?`Helps with ${shortTitle(checkTarget).toLowerCase()}`:reason==='repair'?'New question, same skill':`Coach picked ${skill.title.toLowerCase()}`;
- host.innerHTML=`<div class="q-toolbar"><span class="q-label ${isCheck?'skill-check':reason==='repair'?'replay':''}">${icon('whistle',13)}${esc(coachLabel)}</span><div class="q-toolbar-actions">${coachButton}</div></div><form id="answer-form" novalidate>${reason==='ease'?'<p class="adapt-note">A smaller step first. Build confidence, then try the original skill again.</p>':''}${content}${input}<div id="answer-error" class="field-error" role="alert"></div>${tail}</form>${!session.manual?`<p class="coach-selection" title="${esc(session.selection.detail||'')}">${icon('whistle',14)} ${esc(coachLine)}</p>`:''}`;
+ const coachLine=reason==='transfer'?session.selection.detail:checkTarget?`Helps with ${shortTitle(checkTarget).toLowerCase()}`:reason==='repair'?'New question, same skill':`Coach picked ${skill.title.toLowerCase()}`;
+ host.innerHTML=`<div class="q-toolbar"><span class="q-label ${isCheck?'skill-check':reason==='repair'?'replay':''}">${icon('whistle',13)}${esc(coachLabel)}</span><div class="q-toolbar-actions">${coachButton}</div></div><form id="answer-form" novalidate>${reason==='ease'?'<p class="adapt-note">A smaller step first. Build confidence, then try the original skill again.</p>':''}${content}${!done&&session.hintOpen?hintPanel(q,player(),session.cueChoice):''}${input}<div id="answer-error" class="field-error" role="alert"></div>${tail}</form>${!session.manual?`<p class="coach-selection" title="${esc(session.selection.detail||'')}">${icon('whistle',14)} ${esc(coachLine)}</p>`:''}`;
  const typed=!options&&!['drawing','angle','plot','clock'].includes(q.format);
  updateKeypad({typed,done,choices:!!options,symbols:questionPadSymbols(q),caption:dockCaption,resultLabel:dockResult,nextLabel:dockNext,working:done&&!last.correct,announce:touchMatch.matches?dockAnnouncement:''});
  applyAccessPreferences();
- if(!done&&!touchMatch.matches)requestAnimationFrame(()=>{
+ if(!done&&!session.hintOpen&&!touchMatch.matches)requestAnimationFrame(()=>{
   const first=$('[data-start-digit]')||$$('.column-digit').at(-1);
   if(first)first.focus({preventScroll:true});
   else if(!document.activeElement?.matches('[data-fraction-part]'))($('#fraction-whole')||$('#fraction-numerator')||$('#answer'))?.focus({preventScroll:true});
  });
 }
+function coachHint(choice=null){
+ if(!session||session.phase!=='question'||session.paused)return;
+ if(!session.hintOpen){
+  session.hintOpen=true;session.hintsUsed++;
+ }else if(session.cueChoice!=null||![0,1].includes(choice))return;
+ session.cueChoice=choice;
+ saveRound();renderQuestion();updateLive();
+ const cue=$('.coach-cue');
+ if(cue){
+  const pitch=$('.match-pitch');
+  const top=pitch&&getComputedStyle(pitch).position==='sticky'?pitch.offsetHeight+8:8;
+  cue.style.scrollMarginTop=top+'px';
+  cue.focus({preventScroll:true});
+  const target=cue.querySelector('[role=status]')||cue;
+  target.style.scrollMarginTop=top+'px';
+  const pad=$('#keypad');
+  const limit=touchMatch.matches&&pad&&!pad.hidden?pad.getBoundingClientRect().top-12:innerHeight-12;
+  const rect=target.getBoundingClientRect();
+  if(rect.top<top||rect.bottom>limit){
+   const room=Math.max(0,limit-top-rect.height);
+   scrollBy({top:rect.top-top-Math.min(112,room),behavior:'instant'});
+  }
+ }
+}
 function submit(value=null,askedCoach=false) {
  if(!session||session.paused||session.phase!=='question')return;
  // A revealed solution ends this attempt, including old drafts with a hint open.
- if(askedCoach&&!session.assisted){session.assisted=true;session.hintsUsed++;}
+ if(askedCoach&&!session.assisted){session.assisted=true;if(!session.hintOpen)session.hintsUsed++;}
  const unknown=!!session.assisted;
  const q=session.q,written=writtenTask(q);
  const digits=$$('.column-digit');
@@ -454,6 +482,8 @@ function submit(value=null,askedCoach=false) {
   }else if(takesFraction(q)){
    const submission=fractionSubmission(session.fractionParts,q.format==='mixed');
    if(submission.message)return answerError(submission.message,$(`#fraction-${submission.field}`));
+   const formError=fractionFormMessage(q,submission.value);
+   if(formError)return answerError(formError,$('#fraction-numerator'));
    value=session.answer=submission.value;
   }else{
    session.answer=$('#answer')?.value.trim()||'';
@@ -462,7 +492,7 @@ function submit(value=null,askedCoach=false) {
    value=session.answer;
   }
  }else if(!unknown)session.answer=String(value);
- const p=player(),correct=!unknown&&answerMatches(q,value),assisted=session.assisted,now=Date.now();
+ const p=player(),correct=!unknown&&answerMatches(q,value),assisted=!!(session.assisted||session.hintOpen),now=Date.now();
  const missionBefore=missionProgress(session.mission,session.rows,session.bestStreak);
  session.attempts++;session.correct+=Number(correct);session.streak=correct&&!assisted?session.streak+1:0;
  session.bestStreak=Math.max(session.bestStreak,session.streak);
@@ -471,7 +501,7 @@ function submit(value=null,askedCoach=false) {
  session.points+=earned;session.careerPending=(session.careerPending||0)+candidate;
  const aim=session.aim;
  const targetHit=!!session.mission&&correct&&!assisted&&aim===spotlightZone(session.mission,session.attempts-1,session.aimSeed);
- const row={q:{...q},typed:value,correct,assisted,unknown,aim,targetHit,ms:Math.round(session.currentMs),earned,careerCandidate:candidate,reason:session.selection.reason,coachFor:session.selection.coachFor,detail:session.selection.detail,newFact:!!session.selection.newFact};
+ const row={q:{...q},typed:value,correct,assisted,unknown,hint:!!session.hintOpen,aim,targetHit,ms:Math.round(session.currentMs),earned,careerCandidate:candidate,reason:session.selection.reason,coachFor:session.selection.coachFor,detail:session.selection.detail,newFact:!!session.selection.newFact};
  if(correct&&!assisted){
   const after=missionProgress(session.mission,[...session.rows,row],session.bestStreak);
   row.celebration=after?.complete&&!missionBefore?.complete?'MISSION WON!':session.streak===8?'METEOR!':session.streak===5?'FIREBALL!':session.streak===3?'HAT-TRICK!':targetHit?'TOP BINS!':session.rows.at(-1)?.correct===false?'COMEBACK!':'';
@@ -487,7 +517,7 @@ function submit(value=null,askedCoach=false) {
   p.placementProgress=session.probeIndex;
   if(session.probeIndex>=probeIds(p).length)p.placementComplete=true;
  }
- if(!session.placement&&!session.progressCheck&&!session.promotion){
+ if(!session.placement&&!session.progressCheck&&!session.promotion&&!Number.isInteger(session.fixture)){
   const replayOf=row.reason==='stretch'?null:row.reason==='support'?(correct&&!assisted?session.selection.coachSource:null):row.reason!=='repair'&&(!correct||assisted)?q:null;
   if(replayOf&&!session.retries.some(retry=>retry.q.key===replayOf.key))session.retries.push({q:{...replayOf},at:session.attempts+2});
  }
@@ -533,7 +563,7 @@ function paintPitch(replay=false) {
  const arena=$('.penalty-view'),round=session;
  if(!arena||!round)return;
  const row=round.phase==='feedback'?round.rows.at(-1):null;
- const callout=row?.reason==='support'&&row.correct?(row.assisted?'PRACTICE!':'CHECK PASSED!'):row?.celebration;
+ const callout=row?.correct&&row.assisted?'WITH COACH':row?.reason==='support'&&row.correct?(row.assisted?'PRACTICE!':'CHECK PASSED!'):row?.celebration;
  const move=paintShot(arena,{question:session.q,correct:row?.unknown?undefined:row?.correct,attempt:session.attempts,streak:session.streak,celebration:player()?.look?.celebration,replay,aim:row?.aim,callout});
  $('#move-caption').textContent=row?(row.unknown?'Coach’s turn':row.correct?isGoalkeeper()?'Great save!':row.celebration||move.label:'Coach has the replay'):session.mission?(isGoalkeeper()?'Dive towards the star':'Aim at the star'):(isGoalkeeper()?'Ready to save':'Ready to shoot');
  const shot=round.attempts+Number(!row);
@@ -545,7 +575,7 @@ function paintPitch(replay=false) {
  if(scout)sideline.textContent=`Coach · ${scout.name} offer ${clubProgress(player(),scout).percent}%`;
  updateAim();
  $('.pitch-replay').hidden=!row||row.unknown;
- if(row?.correct&&!round.paused)afterGoal(()=>{
+ if(row?.correct&&!row.assisted&&!round.paused)afterGoal(()=>{
   if(session===round&&!round.paused&&round.phase==='feedback'&&round.rows.at(-1)===row)nextQuestion();
  });
 }
@@ -606,15 +636,15 @@ function finishMatch(complete,showResult=true) {
  if(saved.newRecord&&!data.settings.reduceMotion&&!matchMedia('(prefers-reduced-motion: reduce)').matches)confetti();
 }
 
-function renderResult(){const r=result,p=player(),mission=missionProgress(r.mission,r.rows,r.bestStreak),accuracy=r.attempts?Math.round(r.correct/r.attempts*100):0,stars=r.complete&&r.attempts>=3?(accuracy>=95?3:accuracy>=80?2:accuracy>=60?1:0):0,errors=[...new Map(r.rows.filter(x=>!x.correct||x.assisted).map(x=>[x.q.key,x])).values()];
+function renderResult(){const r=result,p=player(),solo=r.rows.filter(row=>row.correct&&!row.assisted&&!row.unknown).length,mission=missionProgress(r.mission,r.rows,r.bestStreak),accuracy=r.attempts?Math.round(solo/r.attempts*100):0,stars=r.complete&&r.attempts>=3?(accuracy>=95?3:accuracy>=80?2:accuracy>=60?1:0):0,errors=[...new Map(r.rows.filter(x=>!x.correct||x.assisted).map(x=>[x.q.key,x])).values()];
  const next=(r.curriculumYear||p.year)===p.year&&!r.promotionResult?.promoted?roundRecommendation(p,r):null;
  app.innerHTML=`<div class="game-shell">${header(false)}<main id="main" class="results"><div class="eyebrow">${r.fixture===5?'Weekly cup':r.progressCheck?'Progress check':r.coachDrill?'Coach drill':r.mode==='check'?(r.complete?'Warm-up complete':'Warm-up saved'):'Match report'}</div><h1>${Number.isInteger(r.fixture)&&r.complete?(r.rows.filter(x=>x.correct&&!x.assisted&&!x.unknown).length>=(r.fixture===5?4:2)?r.fixture===5?'Cup winners!':'Drill complete!':'Try again when ready'):r.promotionResult?.promoted?r.promotionResult.graduated?'Academy graduate!':`Promoted to Year ${r.promotionResult.to}!`:r.newRecord?'New record!':r.complete?'Full time.':'Match saved.'}</h1>
- <div class="quick-score">${r.correct}/${r.attempts} ${isGoalkeeper()?'saves':'goals'} · ${accuracy}% accuracy</div>
+ <div class="quick-score">${r.correct}/${r.attempts} ${isGoalkeeper()?'saves':'goals'} · ${solo} on your own</div>
  <div class="quick-game">
   <button class="btn lime big" data-action="next-match">Next game ${icon('arrow',22)}</button>
   ${p.placementComplete?'<button class="harder-game" data-action="harder-game">Try harder questions</button>':''}
  </div>
- <p>${r.progressCheck?`${r.rows.filter(row=>row.correct&&!row.assisted).length} on your own · ${r.rows.filter(row=>!row.correct||row.assisted).length} to practise`:r.mode==='check'?(r.complete?'Coach now has a starting point.':'Your warm-up is saved. Keep going next time.'):r.attempts&&r.correct/r.attempts>=.8?'Great play, '+esc(p.name)+'.':'Every shot is training.'}</p>${levelMoment(p,r)}${fullTimeShowcase(p,r.complete)}${r.complete&&mission?.complete?`<div class="mission-won">${icon('star',17)} ${mission.name} complete</div>`:''}${r.creditsEarned?`<div class="credits-earned">● +${r.creditsEarned} credits${r.starterCredits?' · first-game bonus included':' earned'}</div>`:''}${r.newClubs?.length?`<button class="club-offer-banner" data-action="result-clubs">${icon('book',18)}New club offer: ${esc(r.newClubs.map(c=>c.name).join(' / '))}${icon('arrow',15)}</button>`:''}${r.newRecord?`<div class="record-banner">${icon('trophy',17)} ${r.points} pts · ${r.previousBest?(r.points===r.previousBest?`${(r.previousTime-r.elapsed).toFixed(1)}s FASTER`:`+${r.points-r.previousBest} ON YOUR BEST`):'FIRST PERSONAL BEST'}</div>`:''}<div class="stars" aria-label="${stars} out of 3 accuracy stars">${[1,2,3].map(n=>`<span class="${n<=stars?'':'off'}">${icon('star',31).replace('fill="none"',n<=stars?'fill="currentColor"':'fill="none"')}</span>`).join('')}</div><div class="result-metrics"><div><strong>${r.correct}/${r.attempts}</strong><small>${isGoalkeeper()?'saves':'goals'}</small></div><div><strong>${r.careerXP||0}</strong><small>career XP</small></div><div><strong>${accuracy}%</strong><small>accuracy</small></div><div><strong>${r.bestStreak}</strong><small>best streak</small></div></div><div class="level-line" style="max-width:380px;margin:22px auto 0"><strong>LEVEL ${level(p)}</strong><span>${Math.floor(levelProgress(p).current)}/${levelProgress(p).needed} XP</span></div><div class="xp" style="max-width:380px;margin:9px auto"><i style="width:${levelProgress(p).percent}%"></i></div><div class="result-buttons"><button class="btn white big" data-action="result-locker">${icon('shop',18)} Shop</button><button class="btn white big" data-action="nav" data-view="stats">${icon('trophy',18)} Trophy room</button><button class="btn white big" data-action="result-home">Dashboard</button></div>${goalsMarkup(p,true)}${r.coachDrill?'<p class="muted reward-explanation">Coach drills earn XP for new or due independent answers. Asking for help, repeating a recently revealed answer or replaying a fact before its review is due earns no XP. 10 XP = 1 credit.</p>':r.manual?'<p class="muted">Free practice saves goals and recall. Your first completed game gives 10 starter credits. Your first warm-up also earns independent-answer XP. Earn more in Coach matches and 3-shot Coach drills.</p>':!r.complete&&r.careerPending?'<p class="muted">Progress saved. Finish every shot in a Coach match to bank XP.</p>':''}${r.medals?.length?`<section class="panel"><h3>New medals</h3><div class="badge-grid">${r.medals.map(m=>`<div class="badge"><span class="badge-icon">${icon(m.symbol,24)}</span><b>${esc(m.name)}</b></div>`).join('')}</div></section>`:''}${errors.length?`<section class="panel"><h3>Back on the training ground</h3><div class="result-review">${errors.slice(0,5).map(x=>`<button data-action="review-example" data-key="${esc(x.q.key)}"><span>${mathText(equationLabel(x.q,false))}</span><span>${icon('whistle',18)}</span></button>`).join('')}</div></section>`:''}${coachNextCard(p,next)||`<section class="panel"><h3>Keep your match fitness</h3><p>Facts you know return on later days.</p><button class="text-btn" data-action="how" style="margin-top:10px">How Coach picks ${icon('arrow',13)}</button></section>`}</main></div>`;
+ <p>${r.progressCheck?`${r.rows.filter(row=>row.correct&&!row.assisted).length} on your own · ${r.rows.filter(row=>!row.correct||row.assisted).length} to practise`:r.mode==='check'?(r.complete?'Coach now has a starting point.':'Your warm-up is saved. Keep going next time.'):r.attempts&&r.correct/r.attempts>=.8?'Great play, '+esc(p.name)+'.':'Every shot is training.'}</p>${levelMoment(p,r)}${fullTimeShowcase(p,r.complete)}${r.complete&&mission?.complete?`<div class="mission-won">${icon('star',17)} ${mission.name} complete</div>`:''}${r.creditsEarned?`<div class="credits-earned">● +${r.creditsEarned} credits${r.starterCredits?' · first-game bonus included':' earned'}</div>`:''}${r.newClubs?.length?`<button class="club-offer-banner" data-action="result-clubs">${icon('book',18)}New club offer: ${esc(r.newClubs.map(c=>c.name).join(' / '))}${icon('arrow',15)}</button>`:''}${r.newRecord?`<div class="record-banner">${icon('trophy',17)} ${r.points} pts · ${r.previousBest?(r.points===r.previousBest?`${(r.previousTime-r.elapsed).toFixed(1)}s FASTER`:`+${r.points-r.previousBest} ON YOUR BEST`):'FIRST PERSONAL BEST'}</div>`:''}<div class="stars" aria-label="${stars} out of 3 accuracy stars">${[1,2,3].map(n=>`<span class="${n<=stars?'':'off'}">${icon('star',31).replace('fill="none"',n<=stars?'fill="currentColor"':'fill="none"')}</span>`).join('')}</div><div class="result-metrics"><div><strong>${r.correct}/${r.attempts}</strong><small>${isGoalkeeper()?'saves':'goals'}</small></div><div><strong>${r.careerXP||0}</strong><small>career XP</small></div><div><strong>${accuracy}%</strong><small>independent accuracy</small></div><div><strong>${r.bestStreak}</strong><small>best streak</small></div></div><div class="level-line" style="max-width:380px;margin:22px auto 0"><strong>LEVEL ${level(p)}</strong><span>${Math.floor(levelProgress(p).current)}/${levelProgress(p).needed} XP</span></div><div class="xp" style="max-width:380px;margin:9px auto"><i style="width:${levelProgress(p).percent}%"></i></div><div class="result-buttons"><button class="btn white big" data-action="result-locker">${icon('shop',18)} Shop</button><button class="btn white big" data-action="nav" data-view="stats">${icon('trophy',18)} Trophy room</button><button class="btn white big" data-action="result-home">Dashboard</button></div>${reasoningButton(p)}${goalsMarkup(p,true)}${r.coachDrill?'<p class="muted reward-explanation">Coach drills earn XP for new or due independent answers. Asking for help, repeating a recently revealed answer or replaying a fact before its review is due earns no XP. 10 XP = 1 credit.</p>':r.manual?'<p class="muted">Free practice saves goals and recall. Your first completed game gives 10 starter credits. Your first warm-up also earns independent-answer XP. Earn more in Coach matches and 3-shot Coach drills.</p>':!r.complete&&r.careerPending?'<p class="muted">Progress saved. Finish every shot in a Coach match to bank XP.</p>':''}${r.medals?.length?`<section class="panel"><h3>New medals</h3><div class="badge-grid">${r.medals.map(m=>`<div class="badge"><span class="badge-icon">${icon(m.symbol,24)}</span><b>${esc(m.name)}</b></div>`).join('')}</div></section>`:''}${errors.length?`<section class="panel"><h3>Back on the training ground</h3><div class="result-review">${errors.slice(0,5).map(x=>`<button data-action="review-example" data-key="${esc(x.q.key)}"><span>${mathText(equationLabel(x.q,false))}</span><span>${icon('whistle',18)}</span></button>`).join('')}</div></section>`:''}${coachNextCard(p,next)||`<section class="panel"><h3>Keep your match fitness</h3><p>Facts you know return on later days.</p><button class="text-btn" data-action="how" style="margin-top:10px">How Coach picks ${icon('arrow',13)}</button></section>`}</main></div>`;
  scrollTo({top:0,behavior:'instant'});
  $('[data-action="next-match"]',app)?.focus({preventScroll:true});
 }
@@ -623,7 +653,7 @@ function confetti(){const e=document.createElement('div');e.className='confetti'
 function openDialog(content,{wide=false,focus=null}={}){returnFocus=document.activeElement;modalRoot.innerHTML=`<div class="dialog-backdrop"><section class="dialog ${wide?'wide':''}" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"><button class="icon-btn close-dialog" data-action="close-dialog" aria-label="Close">${icon('close',17)}</button>${content}</section></div>`;app.inert=true;requestAnimationFrame(()=>$(focus||'.dialog button,.dialog input,.dialog select,.dialog',modalRoot)?.focus());}
 function closeDialog(refresh=true){if(!modalRoot.firstChild)return;
  if(refresh&&view==='world'&&$('[data-action="world-again"]',modalRoot)){world.loaded=false;queueMicrotask(loadWorldBoard);}
- shownExample=null;modalRoot.innerHTML='';app.inert=false;if(returnFocus?.isConnected)returnFocus.focus();}
+ reasonTask=null;shownExample=null;modalRoot.innerHTML='';app.inert=false;if(returnFocus?.isConnected)returnFocus.focus();}
 function showCosmeticPreview(item,justEquipped=false){
  const p=player();
  if(!p||!animatedItem(item))return;
@@ -638,7 +668,7 @@ function setTrainingTimer(profile,value){
  save();saveRound();
 }
 function profileForm(id=null){const p=data.profiles.find(x=>x.id===id),y=p?.year||year||1;openDialog(`<span class="eyebrow">${p?'Your player':'Join the academy'}</span><h2 id="dialog-title">${p?'Edit player':'Build your player'}</h2><form id="profile-form" data-id="${p?.id||''}"><div class="profile-builder"><div id="profile-preview">${avatarSVG(p||{look:{}},{size:145})}</div><div><div class="field-row"><label for="player-name">Nickname</label><input class="field" id="player-name" maxlength="24" required autocomplete="off" value="${esc(p?.name||'')}" placeholder="Your nickname"></div>${pathwayFields(p)}${p?preferences(p):''}<div class="field-row"><label for="player-year">${p?'Practice year':'School year'}</label><select class="field" id="player-year">${Array.from({length:6},(_,i)=>i+1).map(n=>`<option value="${n}" ${y===n?'selected':''}>Year ${n}</option>`).join('')}</select></div><div class="field-row"><label for="training-clock">Match timer</label><select class="field" id="training-clock" aria-describedby="timer-help">${timerOptions(p?.trainingSeconds)}</select><p class="timer-help" id="timer-help">Warm-ups, progress checks and Coach drills have no countdown.</p></div><details class="profile-options" ${p?'open':''}><summary>Kit and style</summary><div class="custom-fields"><label>Kit number<input class="field" id="player-number" inputmode="numeric" type="number" min="1" max="99" value="${p?.look?.number||9}" required></label><label>Position<select class="field" id="player-position">${POSITIONS.map(n=>`<option ${p?.look?.position===n?'selected':''}>${n}</option>`).join('')}</select></label></div><label class="voice-field" for="player-skin">Skin tone<select class="field" id="player-skin">${Object.keys(SKIN_TONES).map(n=>`<option value="${n}" ${(p?.look?.skin||'warm')===n?'selected':''}>${n}</option>`).join('')}</select></label></details></div></div><div class="field-error" id="profile-error" role="alert"></div><div class="dialog-actions">${p?`<button type="button" class="text-btn text-danger" data-action="delete-player" data-id="${p.id}" style="margin-right:auto">Delete player</button>`:''}<button class="btn lime" type="submit">${p?'Save':'Create & play'}${icon('arrow',17)}</button></div></form>`,{focus:'#player-name'});}
-function showHow(){const plan=planSummary(player());openDialog(`<div class="eyebrow" style="color:var(--muted);margin-bottom:10px">YOUR TRAINING PLAN</div><h2 id="dialog-title">Coach picks the next shot.</h2><div class="records">${plan.map((x,i)=>`<div class="record"><span class="domain-number">${i+1}</span><div><b>${esc(shortTitle(skillById(x.id)))}</b><small>${esc(x.why)}</small></div></div>`).join('')}</div><div class="coach-note">Use “Ask Coach for help” to see the working. Coach records that question as unsure. Coach may check a smaller skill or give you a fresh question to try. Facts you know return on later days.</div><div class="dialog-actions"><button class="btn" data-action="close-dialog">Got it ${icon('check',16)}</button></div>`);}
+function showHow(){const plan=planSummary(player());openDialog(`<div class="eyebrow" style="color:var(--muted);margin-bottom:10px">YOUR TRAINING PLAN</div><h2 id="dialog-title">Coach picks the next shot.</h2><div class="records">${plan.map((x,i)=>`<div class="record"><span class="domain-number">${i+1}</span><div><b>${esc(shortTitle(skillById(x.id)))}</b><small>${esc(x.why)}</small></div></div>`).join('')}</div><div class="coach-note">Ask Coach for a hint and try again with the timer stopped. Show full working ends the question. Both count as practice without independent credit. Coach may check a smaller skill or give you a fresh question to try. Facts you know return on later days.</div><div class="dialog-actions"><button class="btn" data-action="close-dialog">Got it ${icon('check',16)}</button></div>`);}
 function showReport(id){
  const p=data.profiles.find(profile=>profile.id===id);
  if(p)openDialog(reportContent(p,q=>q.expression||[q.prompt,equationLabel(q,false)].filter(Boolean).join(' · ')),{wide:true});
@@ -830,7 +860,9 @@ function handleClick(event){const b=event.target.closest('[data-action]');if(!b|
  case 'result-clubs':{result=null;navigate('locker');viewClubOffers(player());save();openDialog(clubJourneyView(player()));break;}
  case 'news-locker':closeDialog();navigate('locker');break;
  case 'plot-point':if(session&&session.phase==='question'){const point=[Number(b.dataset.x),Number(b.dataset.y)],index=session.drawing.findIndex(p=>p[0]===point[0]&&p[1]===point[1]);if(index>=0)session.drawing.splice(index,1);else if(session.drawing.length<session.q.answer.length)session.drawing.push(point);saveRound();renderQuestion();}break;
- case 'ask-coach':submit(null,true);break;
+ case 'ask-coach':coachHint();break;
+ case 'cue-choice':coachHint(Number(b.dataset.choice));break;
+ case 'reveal-working':submit(null,true);break;
  case 'answer-choice':submit(b.dataset.value);break;
  case 'show-working':showWorking();break;
  case 'next':if(session?.phase==='feedback'&&!session.paused)nextQuestion();break;
@@ -848,6 +880,27 @@ function handleClick(event){const b=event.target.closest('[data-action]');if(!b|
  case 'resume':resume();break;
  case 'finish':finishMatch(false);break;
  case 'result-home':result=null;navigate('home');break;
+ case 'reason-start':{
+  const p=data.profiles.find(x=>x.id===b.dataset.id);
+  if(p&&(reasonTask=reasoningTask(p)))openDialog(reasoningView(reasonTask));
+  break;
+ }
+ case 'reason-pick':{
+  const t=reasonTask;
+  if(!t||t.saved)break;
+  const p=data.profiles.find(x=>x.id===t.profile);
+  if(!p)break;
+  const first=b.dataset.index==='0';
+  if(b.dataset.step==='1'&&t.answer===undefined)t.answer=first===t.answerFirst;
+  else if(b.dataset.step==='2'&&typeof t.answer==='boolean'&&t.chosenReason===undefined){
+   t.chosenReason=first===t.reasonFirst;recordReason(p,t);save();
+  }else break;
+  const task=$('.reason-task',modalRoot);
+  task.outerHTML=reasoningView(t);
+  const title=$('#dialog-title',modalRoot);
+  title.tabIndex=-1;title.focus();$('.dialog',modalRoot).scrollTop=0;
+  break;
+ }
  case 'harder-game':startMatch(null,{stretch:true});break;
  case 'next-match':{
   if(Number.isInteger(result?.fixture)){
