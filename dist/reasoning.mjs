@@ -1,7 +1,7 @@
-import {schoolPlan} from './school.mjs?v=8.5.0';
-import {welsh,stepFor} from './wales.mjs?v=8.5.0';
-import {skillById,DAY} from './engine.mjs?v=8.5.0';
-import {esc,mathText} from './visuals.mjs?v=8.5.0';
+import {schoolPlan} from './school.mjs?v=8.6.0';
+import {welsh,stepFor} from './wales.mjs?v=8.6.0';
+import {skillById,DAY} from './engine.mjs?v=8.6.0';
+import {esc,mathText} from './visuals.mjs?v=8.6.0';
 
 // Each problem asks for a prediction before offering explanations. The wrong
 // reasons represent plausible errors. They are never assigned to a pupil as a diagnosis.

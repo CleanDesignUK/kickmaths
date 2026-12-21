@@ -1,5 +1,5 @@
-import {esc,mathText} from './visuals.mjs?v=8.5.0';
-import {welsh,stepFor} from './wales.mjs?v=8.5.0';
+import {esc,mathText} from './visuals.mjs?v=8.6.0';
+import {welsh,stepFor} from './wales.mjs?v=8.6.0';
 
 // A first prompt must work without reading the answer or the worked solution.
 // Leave the meaningful calculation or decision to the pupil.
@@ -104,8 +104,13 @@ export function promptFor(q,p={}){
  if(op==='half')return 'Share the amount into two equal groups. How many are in just one group?';
  if(op==='×')return early?'Draw equal groups. Count in jumps of the group size.':'Use a nearby fact you know. Add or take away one equal group.';
  if(op==='÷'||op==='missing×')return 'Turn this into a multiplication with one missing factor. Which times table could help?';
- if(/^(mulWritten3|mul4|mul5|longMul6|decimalMul6)$/.test(id))return 'Multiply by the ones first. When multiplying by tens, make sure the partial product starts in the tens column.';
- if(/^(divWritten3|divide4|division5|longDiv6|decimalDiv6)$/.test(id))return t.includes('Vans')?'Find the number of full vans. Is anyone still waiting for a seat?':'Work from the left. How many groups fit? Exchange each leftover for ten of the next smaller unit.';
+ if(id==='fracAmount1')return e.startsWith('1/2')?'Make two equal groups. How many balls are in one?':'Share the balls fairly into four groups. How many are in one?';
+ if(id==='mulWritten3')return 'Split the two-digit number into tens and ones. Multiply each part, then add the two results.';
+ if(id==='mul4')return 'Start with the ones. Exchange each group of ten for one in the next column.';
+ if(/^(mul5|longMul6|decimalMul6)$/.test(id))return 'Multiply by the ones first. When multiplying by tens, make sure the partial product starts in the tens column.';
+ if(id==='divWritten3')return 'Use the matching times table. If there are more than ten groups, take out ten groups first.';
+ if(id==='divide4')return 'How many tens of groups can you make? Now group the rest and check for leftovers.';
+ if(/^(division5|longDiv6|decimalDiv6)$/.test(id))return t.includes('Vans')?'Find the number of full vans. Is anyone still waiting for a seat?':'Work from the left. How many groups fit? Exchange each leftover for ten of the next smaller unit.';
  if(/^fracCalc/.test(id)){
   const ds=[...e.matchAll(/\/(\d+)/g)].map(m=>m[1]);
   return ds[0]===ds[1]?'Each part is the same size. Which number tells you how many parts you have?':'The parts are different sizes. Find a common multiple of the bottom numbers to make the parts match.';
@@ -172,7 +177,10 @@ export function firstStep(q,p={}){
   if(ds[0]===ds[1])return make('Which number describes the size of each part?','Bottom number','Top number','Keep the size of the pieces fixed. Only the number of pieces changes.');
   return make('What must match before you combine the parts?','Denominators','Numerators','The denominator names the size of each equal piece. Rename the fractions using the same-sized pieces.');
  }
+ if(id==='fracEq2'&&e.includes('='))return make('What happens if you fold each half in half?','Four equal pieces','Three equal pieces','Two of the new pieces cover one half.');
  if(/^fracEq/.test(id)&&e.includes('='))return make('How can both fractions keep the same value?','Scale both numbers','Add the same amount','Split every piece into the same number of smaller pieces. The count and the total pieces must scale together.');
+ if(id==='fracAmount1'||id==='share1')return make('What makes sharing fair?','The same in each group','More in the first group','Give one to each group in turn.');
+ if(id==='mulWritten3')return make('How can you split the two-digit number?','Tens and ones','Two single digits','Keep the value of the tens. Multiply both parts, then add.');
  if(/^(fracOf|fracAmount|fracProblem)/.test(id)||id==='frac2'&&e.includes(' of '))return make('How do you find one equal part?','Divide by the bottom number','Divide by the top number','The bottom number tells you how many equal groups to make. The top tells you how many to take.');
  if(id==='fracDiv6')return make('What happens to a positive fraction when shared equally between several people?','Each share is smaller','Each share is larger','There are more equal pieces in the same whole. Each piece is smaller.');
  if(id==='order6'&&!e.includes('(')&&/[×÷]/.test(e)&&/[+−]/.test(e))return make('Which operations have priority here?','Multiply or divide','Add or subtract','Handle multiplication and division from left to right. Then do addition and subtraction.');
@@ -193,6 +201,8 @@ export function firstStep(q,p={}){
  if(/^round|^decimalRound/.test(id))return make('Which digit helps you decide how to round?','One place to the right','One place to the left','The next smaller place tells you whether you reached the halfway point.');
  if(/^clock/.test(id))return make('Which hand counts minutes?','The longer hand','The shorter hand','Each number the long hand passes is another five minutes.');
  if(/^coordinate|^translate/.test(id))return make('Which direction do you read first?','Across','Up or down','The first number describes horizontal position. The second describes vertical position.');
+ if(id==='divWritten3')return make('Which fact helps you share equally?','A times table fact','An addition of one','The number of groups times the size of each group gives the total.');
+ if(id==='divide4')return make('How big can a remainder be?','Smaller than a group','A whole group or more','If you have enough for a full group, count that group first.');
  if(/^((decimal|long)?[dD]iv|division)/.test(id)&&id!=='division5'&&!op)return make('Where should written division start?','Largest place','Ones','Work from left to right. Regroup what is left before moving to the next digit.');
  if(/^(mulWritten|mul[45]|longMul|decimalMul)/.test(id))return make('Which place should you multiply by first?','Ones','Tens','Begin with the ones in the multiplier. Exchange groups of ten as you go.');
 }

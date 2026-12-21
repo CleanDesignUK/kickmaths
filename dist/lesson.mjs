@@ -1,11 +1,11 @@
-import {explainQuantity} from "./explanations.mjs?v=8.5.0";
-import {esc,mathText} from './visuals.mjs?v=8.5.0';
-import {workedMarkup} from './experience.mjs?v=8.5.0';
-import {explain} from './engine.mjs?v=8.5.0';
-import {writtenTask} from './written-work.mjs?v=8.5.0';
-import {columnMethod} from './column-method.mjs?v=8.5.0';
-import {teachingYear} from './teaching-order.mjs?v=8.5.0';
-import {welsh,stepFor} from './wales.mjs?v=8.5.0';
+import {explainQuantity} from "./explanations.mjs?v=8.6.0";
+import {esc,mathText} from './visuals.mjs?v=8.6.0';
+import {workedMarkup} from './experience.mjs?v=8.6.0';
+import {explain} from './engine.mjs?v=8.6.0';
+import {writtenTask} from './written-work.mjs?v=8.6.0';
+import {columnMethod} from './column-method.mjs?v=8.6.0';
+import {teachingYear} from './teaching-order.mjs?v=8.6.0';
+import {welsh,stepFor} from './wales.mjs?v=8.6.0';
 
 const fmt=n=>n.toLocaleString('en-GB',{maximumFractionDigits:6});
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
@@ -56,8 +56,27 @@ function partition(a,b,op,answer){
  });
  return model('Work by place value',steps.length?steps:[`Adding or subtracting zero leaves ${a}.`],`${fmt(answer)} ${op==='+'?'−':'+'} ${fmt(b)} = ${fmt(a)}`);
 }
+function counterGroups(g,n){
+ return `<div class="counter-groups" aria-label="${g} groups of ${n}" role="img">${`<span>${'<i></i>'.repeat(n)}</span>`.repeat(g)}</div>`;
+}
 export function lesson(q,p={}){
  const id=q.skillId,year=welsh(p)?[0,1,3,5][stepFor(p)]:p.year||teachingYear(id)||1;
+ if(['groups1','share1','groups2'].includes(id)&&q.visual?.type==='groups'){
+  const {groups:g,each:n}=q.visual,total=g*n,share=q.prompt.includes('each'),formal=id==='groups2';
+  const count=Array(g).fill(n).join(' + ')+' = '+total;
+  return model(share?'Share fairly':'Count equal groups',[
+   share?`Give one ball to each of the ${g} players. Keep going until all ${total} balls are gone.`:`Draw ${g} circles. Put ${n} dots in each one.`,
+   share?`Each player has ${n} balls.`:count,
+   ...(formal?[share?`${total} ÷ ${g} = ${n}`:`${g} × ${n} = ${total}`]:[])
+  ],share?count:'Count each dot once.',counterGroups(g,n));
+ }
+ if(id==='fracAmount1'){
+  const [,parts,total]=q.expression.match(/1\/(\d+) of (\d+)/).map(Number);
+  return model(parts===2?'Find a half':'Find a quarter',[
+   `Draw ${parts} circles. Share ${total} balls, one at a time.`,
+   `Each circle has ${q.answer}. Take one circle.`
+  ],Array(parts).fill(q.answer).join(' + ')+' = '+total,counterGroups(parts,q.answer));
+ }
  const quantity=explainQuantity(q,year);if(quantity)return quantity;
  const expr=String(q.expression||'').replaceAll(',',''),ans=q.answer;
  const nums=(expr.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
@@ -71,12 +90,28 @@ export function lesson(q,p={}){
  const task=writtenTask(q);
  if(task){
   const {a,b}=task,mul=task.type==='multiply',decimal=id.startsWith('decimal');
-  if(mul&&year<=3&&a<100&&b<10){
+  if(mul&&(year<=3||id==='mulWritten3')&&a<100&&b<10){
    const tens=a-a%10,ones=a%10;
    return model('Split into tens and ones',[`${a} = ${tens} + ${ones}`,`${tens} × ${b} = ${tens*b}`,`${ones} × ${b} = ${ones*b}`,`${tens*b} + ${ones*b} = ${ans}`],`${ans} ÷ ${b} = ${a}`,
     `<div class="split-board"><span>${b} × ${tens}</span><span>${b} × ${ones}</span></div>`);
   }
-  if(!mul&&year<=3&&a%b===0&&a/b<=12)return model('Use the matching times table',
+  if(id==='divWritten3'&&a/b>10){
+   const tens=Math.floor(a/b/10)*10,first=tens*b,left=a-first;
+   return model('Split into friendly multiples',[
+    `Share ${first} first. ${first} ÷ ${b} = ${tens}.`,
+    `Now share what is left. ${a} − ${first} = ${left}. ${left} ÷ ${b} = ${left/b}.`,
+    `Each group gets ${tens} + ${left/b} = ${ans}`
+   ],`${ans} × ${b} = ${a}`,`<div class="split-board"><span>${first} ÷ ${b}</span><span>${left} ÷ ${b}</span></div>`);
+  }
+  if(id==='divide4'){
+   const quotient=Math.floor(a/b),r=a%b,tens=quotient-quotient%10,ones=quotient%10;
+   return model('Make groups by place value',[
+    ...(tens?[`${tens} groups take ${tens} × ${b} = ${tens*b}. That leaves ${a-tens*b}.`]:[]),
+    `${a-tens*b} gives ${ones} groups of ${b} with ${r} left.`,
+    `In total there are ${quotient} full groups${r?' and '+r+' left over':''}.`
+   ],`${quotient} × ${b} + ${r} = ${a}`,workedMarkup(q));
+  }
+  if(!mul&&(year<=3||id==='divWritten3')&&a%b===0&&a/b<=12)return model('Use the matching times table',
    [`Count groups of ${b} up to ${a}.`,Array.from({length:a/b},(_,i)=>(i+1)*b).join(', '),`There are ${a/b} groups.`],`${a/b} × ${b} = ${a}`,strip(a/b,a/b,b));
   const lead=decimal?(mul?'Multiply as whole numbers first. Put the decimal point back using the number of decimal places in the factors.':'Keep the decimal points in line. Add a zero after the last decimal digit if you need another place.'):
     mul?(b>=10?`The second row multiplies by ${b-b%10}, so its ones digit is zero.`:'Multiply the ones first. Carry each group of ten into the next column.'):
@@ -139,6 +174,7 @@ export function lesson(q,p={}){
  }
  if(id==='fraction1'||id==='fracRead3'||id==='frac2'&&q.visual?.type==='fraction'){
   const {n,d}=q.visual;
+  if(id==='fraction1')return model('Look for equal shares',[`There are ${d} equal pieces. One piece is a ${d===2?'half':'quarter'}.`,`${n} out of ${d} pieces shaded gives ${n}/${d}.`],'',strip(d,n));
   return model('Count equal parts',[`The whole has ${d} equal parts. Write ${d} underneath.`,`${n} ${n===1?'part is':'parts are'} shaded. Write ${n} on top.`,`${n}/${d} of the whole is shaded.`,...reduction(n,d)],'',strip(d,n));
  }
  if(id==='fracEq2'&&expr.includes('='))return model('Cover the same amount',['Each half splits into two equal pieces.','Two quarters cover exactly one half.','1/2 = 2/4.'],'',pairedBars(1,2,2,4));
@@ -197,6 +233,14 @@ export function lesson(q,p={}){
  if(id==='share6'||id==='ratio6'){
   const share=id==='share6',red=share?b:a,blue=share?c:b,parts=red+blue,unit=share?a/parts:c/red;
   return model('Find the value of one part',[share?`${red} + ${blue} = ${parts} equal parts.`:`${red} red ${red===1?'part is':'parts are'} worth ${c}.`,`One part is ${share?a:c} ÷ ${share?parts:red} = ${unit}.`,`${share?red:blue} × ${unit} = ${ans}.`],`${red*unit} + ${blue*unit} = ${parts*unit}`,strip(parts,red,unit));
+ }
+ if(id==='division5'&&q.prompt.includes('Vans')){
+  const full=Math.floor(a/b),left=a%b;
+  return model('Do all the players have a seat?',[
+   `${full} full vans seat ${full} × ${b} = ${full*b} players.`,
+   `${a} − ${full*b} = ${left} still waiting.`,
+   left?`Take one more van. ${full} + 1 = ${ans}.`:`Everyone fits into ${full} vans.`
+  ],`${ans} vans have ${ans*b} seats, enough for ${a} players.`);
  }
  if(id==='contextDiv5'||id==='remainder6'&&q.prompt.includes('boxes')){
   const quotient=Math.floor(a/b),remainder=a%b;

@@ -145,6 +145,7 @@ export function explainQuantity(q,year){
  }
  if(v?.type==='placeBoard'||q.op==='place'){
   const power=v?.power||q.power,n=v?.value||q.a,digit=Math.floor(n/power)%10;
+  if(id==='place2')return result('Bundles of ten',[`Make ${units(Math.floor(n/10),'bundle')} of ten and ${units(n%10,'loose one')}.`,`${units(digit,power===10?"ten":"one")} = ${ans}`],`${n-n%10} + ${n%10} = ${n}`);
   return result('Find the value of the digit',[`Count places from the right, starting with ones. The chosen ${digit} is in the ${names[Math.log10(power)]} column.`,
    `${digit} × ${fmt(power)} = ${fmt(ans)}`],digit===0?'Zero holds the place but adds nothing to the total.':'');
  }

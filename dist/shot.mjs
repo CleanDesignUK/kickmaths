@@ -1,4 +1,4 @@
-import {shotType,superMove} from './avatar.mjs?v=8.5.0';
+import {shotType,superMove} from './avatar.mjs?v=8.6.0';
 
 export const AIM_ZONES=['left','centre','right'];
 const missions=[

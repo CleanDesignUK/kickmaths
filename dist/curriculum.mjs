@@ -1,4 +1,4 @@
-import {PRIMARY_SKILLS,makePrimaryPool,yearIds} from './primary.mjs?v=8.5.0';
+import {PRIMARY_SKILLS,makePrimaryPool,yearIds} from './primary.mjs?v=8.6.0';
 // Topic families mapped to the England Year 3 and Year 5 programmes of study.
 // Each family has several reproducible question variants; this is not an exhaustive exam bank.
 const topic=(id,title,year,domain,requires=[],priority=60)=>({id,title,year,domain,category:domain,requires,priority,extra:true,kind:'curriculum',icon:({number:'blocks',calculation:'plus',multiplication:'times',fractions:'bond',measure:'clock',geometry:'shape',statistics:'chart'})[domain]||'ball',color:'mint'});
@@ -32,7 +32,7 @@ function numericChoices(answer,rng,step=1){const values=new Set([String(answer)]
 export function makeExtraPool(id){
  const primary=makePrimaryPool(id);if(primary)return primary;
  const rnd=rngFor(id),int=(a,b)=>Math.floor(rnd()*(b-a+1))+a,pick=a=>a[int(0,a.length-1)],out=[];
- for(let i=0;i<36;i++){
+ for(let i=0;i<(id==="divWritten3"?54:36);i++){
   let q={skillId:id,key:`syllabus:${id}:${i}`,prompt:'',expression:'',answer:0,format:'number',hint:[],variant:i%3};
   const set=(prompt,expression,answer,hint=[],visual=null)=>Object.assign(q,{prompt,expression,answer,hint,visual});
   const choice=(answer,options)=>{q.answer=String(answer);q.format='choice';q.options=shuffled([...new Set([String(answer),...options.map(String)])].slice(0,4),rnd);};
@@ -44,7 +44,7 @@ export function makeExtraPool(id){
    case 'estimate3':{const lo=int(0,8)*100,v=int(1,9)*10;set('Where is the ball?',`${lo}  →  ${lo+100}`,lo+v,[`${lo} + ${v} = ${lo+v}`],{type:'numberline',lo,hi:lo+100,value:lo+v});break;}
    case 'mental3':{b=c*pick([1,10,100]);a=int(100,899);const op=i%2?'+':'−';if(op==='−'&&b>a||op==='+'&&a+b>1000)b=c;set('Work it out',`${a} ${op} ${b}`,op==='+'?a+b:a-b,[`Partition the numbers and exchange if needed.`,`${a} ${op} ${b} = ${op==='+'?a+b:a-b}`]);break;}
    case 'mulWritten3':case 'mul5':{a=id==='mul5'?int(101,9999):int(12,89);b=id==='mul5'?(i%2?int(12,49):int(2,9)):pick([2,3,4,5,8]);set('Multiply',`${a} × ${b}`,a*b,[`${a} × ${b%10} = ${a*(b%10)}`,...(b>=10?[`${a} × ${Math.floor(b/10)*10} = ${a*Math.floor(b/10)*10}`]:[]),`Total = ${a*b}`],{type:'written',a,b,op:'×'});break;}
-   case 'divWritten3':{b=pick([2,3,4,5,8]);a=b*int(3,12);set('Divide',`${a} ÷ ${b}`,a/b,[`${b} × ${a/b} = ${a}`]);break;}
+   case 'divWritten3':{b=pick([2,3,4,5,8]);a=b*(i<36?int(3,12):int(11,Math.min(29,Math.floor(99/b))));set('Divide',`${a} ÷ ${b}`,a/b,[`${b} × ${a/b} = ${a}`]);break;}
    case 'scaling3':{if(i%4===0){
     const factor=pick([2,3,4,5,8]);
     set('How many red balls?',`There are ${a} blue balls and ${factor} times as many red balls.`,a*factor,[`Use ${factor} groups of ${a}.`,`${factor} × ${a} = ${a*factor}`]);break;
