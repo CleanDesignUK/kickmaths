@@ -1,24 +1,24 @@
-import {reasoningButton,reasoningReport} from './reasoning.mjs?v=8.3.0';
-import {evidenceMarkup} from './transfer.mjs?v=8.3.0';
-import {weeklyMarkup,weekPlan} from './training.mjs?v=8.3.0';
-import {welsh,walesSummary,routeIds,stepFor} from './wales.mjs?v=8.3.0';
-import {focusMarkup,insights} from './insights.mjs?v=8.3.0';
-import {usageSettingsMarkup} from './usage.mjs?v=8.3.0';
-import {SKILLS,skillById,profileSummary,localDay} from './engine.mjs?v=8.3.0';
-import {DOMAINS,syllabusIds,domainFor} from './curriculum.mjs?v=8.3.0';
-import {competency,planSummary,probeIds,progressCheckPlan,roundRecommendation} from './adaptive.mjs?v=8.3.0';
-import {esc,icon,mathText,diagram} from './visuals.mjs?v=8.3.0';
-import {avatarSVG,clubBadge} from './avatar.mjs?v=8.3.0';
-import {ITEMS,CLUBS,POSITIONS,SKIN_TONES,HAIR_COLOURS,credits,careerLevel,careerXP,levelProgress,xpForLevel,owns,clubById,initCareer,clubProgress,itemById,itemValue,PLAYER_THEMES,KIT_TRIMS,pendingClubOffers} from './career.mjs?v=8.3.0';
-import {yearProgress,leagueTable} from './promotion.mjs?v=8.3.0';
-import {focusTables,tableEvidence} from './tables.mjs?v=8.3.0';
-import {goalsMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.3.0';
-import {matchMission,missionProgress} from './shot.mjs?v=8.3.0';
-import {yearProfileMarkup} from './report-visuals.mjs?v=8.3.0';
-import {parentReport,KNOWLEDGE_LEVELS} from './parent-report.mjs?v=8.3.0';
-import {animatedItem,careerCard} from './celebrations.mjs?v=8.3.0';
-import {feedbackMarkup} from './feedback.mjs?v=8.3.0';
-import {timerOptions} from './training-timer.mjs?v=8.3.0';
+import {reasoningButton,reasoningReport} from './reasoning.mjs?v=8.4.0';
+import {evidenceMarkup} from './transfer.mjs?v=8.4.0';
+import {weeklyMarkup,weekPlan} from './training.mjs?v=8.4.0';
+import {welsh,walesSummary,routeIds,stepFor} from './wales.mjs?v=8.4.0';
+import {focusMarkup,insights} from './insights.mjs?v=8.4.0';
+import {usageSettingsMarkup} from './usage.mjs?v=8.4.0';
+import {SKILLS,skillById,profileSummary,localDay} from './engine.mjs?v=8.4.0';
+import {DOMAINS,syllabusIds,domainFor} from './curriculum.mjs?v=8.4.0';
+import {competency,planSummary,probeIds,progressCheckPlan,roundRecommendation} from './adaptive.mjs?v=8.4.0';
+import {esc,icon,mathText,diagram} from './visuals.mjs?v=8.4.0';
+import {avatarSVG,clubBadge} from './avatar.mjs?v=8.4.0';
+import {ITEMS,CLUBS,POSITIONS,SKIN_TONES,HAIR_COLOURS,credits,careerLevel,careerXP,levelProgress,xpForLevel,owns,clubById,initCareer,clubProgress,itemById,itemValue,PLAYER_THEMES,KIT_TRIMS,pendingClubOffers} from './career.mjs?v=8.4.0';
+import {yearProgress,leagueTable} from './promotion.mjs?v=8.4.0';
+import {focusTables,tableEvidence} from './tables.mjs?v=8.4.0';
+import {goalsMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.4.0';
+import {matchMission,missionProgress} from './shot.mjs?v=8.4.0';
+import {yearProfileMarkup} from './report-visuals.mjs?v=8.4.0';
+import {parentReport,KNOWLEDGE_LEVELS} from './parent-report.mjs?v=8.4.0';
+import {animatedItem,careerCard} from './celebrations.mjs?v=8.4.0';
+import {feedbackMarkup} from './feedback.mjs?v=8.4.0';
+import {timerOptions} from './training-timer.mjs?v=8.4.0';
 
 const nav=(view,label,symbol='arrow',className='btn white')=>`<button class="${className}" data-action="nav" data-view="${view}">${icon(symbol,17)}${label}</button>`;
 const heading=(eyebrow,title,aside='')=>`<div class="heading academy-page-heading"><div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1></div>${aside}</div>`;
@@ -270,6 +270,10 @@ function domainEvidence(domain,year,formatQuestion){
  </article>`;
 }
 
+function previewReport(p,now){
+ const previews=(Array.isArray(p.previews)?p.previews:[]).filter(r=>r&&r.at<=now&&now-r.at<30*86400000);
+ return previews.length?`<p class="preview-note"><b>Extra challenges</b> · ${previews.filter(r=>r.solo).length} of ${previews.length} solved independently. These optional questions are separate from strengths and areas to improve. Based on up to 20 challenges in the last 30 days.</p>`:"";
+}
 export function reportContent(p,formatQuestion=q=>q.expression||q.prompt,now=Date.now()){
  const report=parentReport(p,now),progress=yearProgress(p,p.year,now);
  const checked=report.current.length-report.counts.unseen;
@@ -280,6 +284,7 @@ export function reportContent(p,formatQuestion=q=>q.expression||q.prompt,now=Dat
    <p>Practice Year ${report.year} · ${reportDate.format(report.now)}</p>
    <div class="parent-report-stats"><span><b>${report.counts.secure}</b> secure</span><span><b>${checked}/${report.current.length}</b> skills checked</span>${welsh(p)?'':`<span><b>${progress.checked}/${progress.practical.length}</b> practical checks</span>`}</div>
   </header>
+  ${previewReport(p,now)}
   ${reasoningReport(p,now)}
   ${evidenceMarkup(p,now,new Set(report.current.map(s=>s.id)))}
   <div class="parent-report-actions"><button class="btn white" data-action="worksheet" data-id="${esc(p.id)}">Download practice sheet</button><button class="btn white" data-action="print-report">${icon('book',15)} Print / save PDF</button><button class="btn white" data-action="export-csv" data-id="${esc(p.id)}">Export scores</button></div>
@@ -323,6 +328,7 @@ export function parentOverview(p,now=Date.now()){
    <p>${priority&&step!==priority.id?`Build up to ${esc(drillTitle(priority.skill))}. `:''}Try three questions. Ask your child to explain one answer, then try another without help.</p>
    ${coachDrillButton(p,step,priority?.id||step,priority?.route.path||[step])}</section>
   </div>
+  ${previewReport(p,now)}
   ${reasoningReport(p,now)}
   ${evidenceMarkup(p,now,new Set(skills.map(s=>s.id)))}
   <p>Based on up to eight answers per skill in the last 30 days. Skips and answers with help count as attempts.</p>

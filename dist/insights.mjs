@@ -1,9 +1,9 @@
-import {welsh} from './wales.mjs?v=8.3.0';
-import {schoolPlan,calendar,terms,ukDay} from './school.mjs?v=8.3.0';
-import {patterns} from './patterns.mjs?v=8.3.0';
-import {esc} from './visuals.mjs?v=8.3.0';
-import {skillById,DAY} from './engine.mjs?v=8.3.0';
-import {focusTables,tableEvidence} from './tables.mjs?v=8.3.0';
+import {welsh} from './wales.mjs?v=8.4.0';
+import {schoolPlan,calendar,terms,ukDay} from './school.mjs?v=8.4.0';
+import {patterns} from './patterns.mjs?v=8.4.0';
+import {esc} from './visuals.mjs?v=8.4.0';
+import {skillById,DAY} from './engine.mjs?v=8.4.0';
+import {focusTables,tableEvidence} from './tables.mjs?v=8.4.0';
 
 const dayLabel=iso=>new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 export function preferences(p){

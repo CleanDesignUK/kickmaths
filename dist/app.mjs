@@ -1,38 +1,39 @@
-import {reasoningButton,reasoningView,reasoningTask,recordReason} from './reasoning.mjs?v=8.3.0';
-import {fractionFormMessage} from './curriculum.mjs?v=8.3.0';
-import {hintPanel} from './scaffold.mjs?v=8.3.0';
-import {weekPlan,fixtureOptions,fixtures,collection} from './training.mjs?v=8.3.0';
-import {lessonHTML} from './lesson.mjs?v=8.3.0';
-import {worksheet} from './worksheets.mjs?v=8.3.0';
-import {stepFor,pathwayFields} from './wales.mjs?v=8.3.0';
-import {preferences,confirmSchool} from './insights.mjs?v=8.3.0';
-import {responsePattern,tips} from './patterns.mjs?v=8.3.0';
-import {initUsage,recordUsageMatch,recordPlayerActive,recordDemoAnswer} from './usage.mjs?v=8.3.0';
-import {migrateWrittenDraft} from './question-compat.mjs?v=8.3.0';
-import {trainingSeconds as normaliseTrainingSeconds,timerOptions,timerLabel,isUntimedMatch,applyTrainingTimer} from './training-timer.mjs?v=8.3.0';
-import {VERSION,DAY,SKILLS,skillById,questionPool,initialData,newProfile,validateImport,profileSummary,skillStats,factSecure,explain,columnSteps,localDay,uid} from './engine.mjs?v=8.3.0';
-import {DOMAINS,syllabusIds,domainFor,answerMatches,validDrawing,parseNumber} from './curriculum.mjs?v=8.3.0';
-import {initLearning,competency,planSummary,nextAdaptive,recordLearning,probeIds,laneFocus,progressCheckPlan,progressCheckQuestions,nextFoundationCheck,roundRecommendation,coachPathFor} from './adaptive.mjs?v=8.3.0';
-import {esc,icon,kit,stadium,diagram,mathText} from './visuals.mjs?v=8.3.0';
-import {earnedXP,eligibleRecord,newPersonalBest,MATCH_SCHEMA,initRewards,isCoachChallenge,isRewardRound,rewardCandidate,revealFact,bankCareerXP,grantStarterCredits,migrateFirstWarmupXP} from './rewards.mjs?v=8.3.0';
-import {isWrittenSkill,writtenAllowance,writtenTask,writtenSubmission,multiplicationWorkspace,divisionWorkspace} from './written-work.mjs?v=8.3.0';
-import {goalsMarkup,pathMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.3.0';
-import {warmupProgress,matchTimeLeft,tickMatchClock,academyPath} from './progression.mjs?v=8.3.0';
-import {pickerView,firstShots,firstShotView,homeView,lockerView,leagueView,tablesView,syllabusView,syllabusBank,syllabusCards,progressView,reportContent,coachView,appearanceView,clubJourneyView,coachNextCard,drillTitle as shortTitle} from './academy-ui.mjs?v=8.3.0';
-import {initCareer,careerLevel,careerXP,levelProgress,credits,buyItem,equipItem,setAppearanceChoice,owns,chooseClub,careerNews,clubProgress,viewClubOffers,CLUBS,SKIN_TONES,HAIR_COLOURS,POSITIONS,itemById,PLAYER_THEMES,KIT_TRIMS,ITEMS} from './career.mjs?v=8.3.0';
-import {avatarSVG} from './avatar.mjs?v=8.3.0';
-import {AIM_ZONES,matchMission,missionProgress,paintShot,spotlightZone} from './shot.mjs?v=8.3.0';
-import {leagueApi,worldBoardView,worldMatchView,worldClock} from './world.mjs?v=8.3.0';
-import {yearProgress,checkPromotion,initLeague,recordLeague} from './promotion.mjs?v=8.3.0';
-import {focusTables} from './tables.mjs?v=8.3.0';
-import {columnWorkspace} from './column-method.mjs?v=8.3.0';
-import {takesFraction,fractionParts,fractionSubmission,fractionAnswerMarkup} from './fraction-answer.mjs?v=8.3.0';
-import {setMatchDock} from './match-dock.mjs?v=8.3.0';
-import {animatedItem,fullTimeShowcase,cosmeticPreview,playShowcase,levelMoment} from './celebrations.mjs?v=8.3.0';
+import {reasoningButton,reasoningView,reasoningTask,recordReason} from './reasoning.mjs?v=8.4.0';
+import {fractionFormMessage} from './curriculum.mjs?v=8.4.0';
+import {hintPanel} from './scaffold.mjs?v=8.4.0';
+import {weekPlan,fixtureOptions,fixtures,collection} from './training.mjs?v=8.4.0';
+import {lessonHTML} from './lesson.mjs?v=8.4.0';
+import {worksheet} from './worksheets.mjs?v=8.4.0';
+import {stepFor,pathwayFields} from './wales.mjs?v=8.4.0';
+import {preferences,confirmSchool} from './insights.mjs?v=8.4.0';
+import {responsePattern,tips} from './patterns.mjs?v=8.4.0';
+import {initUsage,recordUsageMatch,recordPlayerActive,recordDemoAnswer} from './usage.mjs?v=8.4.0';
+import {migrateWrittenDraft} from './question-compat.mjs?v=8.4.0';
+import {trainingSeconds as normaliseTrainingSeconds,timerOptions,timerLabel,isUntimedMatch,applyTrainingTimer} from './training-timer.mjs?v=8.4.0';
+import {VERSION,DAY,SKILLS,skillById,questionPool,initialData,newProfile,validateImport,profileSummary,skillStats,factSecure,explain,columnSteps,localDay,uid} from './engine.mjs?v=8.4.0';
+import {DOMAINS,syllabusIds,domainFor,answerMatches,validDrawing,parseNumber} from './curriculum.mjs?v=8.4.0';
+import {initLearning,competency,planSummary,nextAdaptive,recordAttempt,probeIds,laneFocus,progressCheckPlan,progressCheckQuestions,nextFoundationCheck,roundRecommendation,coachPathFor} from './adaptive.mjs?v=8.4.0';
+import {esc,icon,kit,stadium,diagram,mathText} from './visuals.mjs?v=8.4.0';
+import {earnedXP,eligibleRecord,newPersonalBest,MATCH_SCHEMA,initRewards,isCoachChallenge,isRewardRound,rewardCandidate,revealFact,bankCareerXP,grantStarterCredits,migrateFirstWarmupXP} from './rewards.mjs?v=8.4.0';
+import {isWrittenSkill,writtenAllowance,writtenTask,writtenSubmission,multiplicationWorkspace,divisionWorkspace} from './written-work.mjs?v=8.4.0';
+import {goalsMarkup,pathMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.4.0';
+import {warmupProgress,matchTimeLeft,tickMatchClock,academyPath} from './progression.mjs?v=8.4.0';
+import {pickerView,firstShots,firstShotView,homeView,lockerView,leagueView,tablesView,syllabusView,syllabusBank,syllabusCards,progressView,reportContent,coachView,appearanceView,clubJourneyView,coachNextCard,drillTitle as shortTitle} from './academy-ui.mjs?v=8.4.0';
+import {initCareer,careerLevel,careerXP,levelProgress,credits,buyItem,equipItem,setAppearanceChoice,owns,chooseClub,careerNews,clubProgress,viewClubOffers,CLUBS,SKIN_TONES,HAIR_COLOURS,POSITIONS,itemById,PLAYER_THEMES,KIT_TRIMS,ITEMS} from './career.mjs?v=8.4.0';
+import {avatarSVG} from './avatar.mjs?v=8.4.0';
+import {AIM_ZONES,matchMission,missionProgress,paintShot,spotlightZone} from './shot.mjs?v=8.4.0';
+import {leagueApi,worldBoardView,worldMatchView,worldClock} from './world.mjs?v=8.4.0';
+import {yearProgress,checkPromotion,initLeague,recordLeague} from './promotion.mjs?v=8.4.0';
+import {focusTables} from './tables.mjs?v=8.4.0';
+import {columnWorkspace} from './column-method.mjs?v=8.4.0';
+import {takesFraction,fractionParts,fractionSubmission,fractionAnswerMarkup} from './fraction-answer.mjs?v=8.4.0';
+import {setMatchDock} from './match-dock.mjs?v=8.4.0';
+import {animatedItem,fullTimeShowcase,cosmeticPreview,playShowcase,levelMoment} from './celebrations.mjs?v=8.4.0';
 
-import {medals,medalsMarkup,historyMarkup} from './match-records.mjs?v=8.3.0';
-import {receiveProgress} from './tab-sync.mjs?v=8.3.0';
-import {groupBrandMarkup} from './branding.mjs?v=8.3.0';
+import {medals,medalsMarkup,historyMarkup} from './match-records.mjs?v=8.4.0';
+import {pairValues} from './curriculum.mjs?v=8.4.0';
+import {receiveProgress} from './tab-sync.mjs?v=8.4.0';
+import {groupBrandMarkup} from './branding.mjs?v=8.4.0';
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const STORAGE='kickmaths.data.v1',DRAFT='kickmaths.round.v1';
@@ -45,12 +46,19 @@ let lastPadField;
 let data,storageWarning='',session=null,result=null,view='home',year=3,domain='all',search='',tableView=3,pendingSkill=null,shopSlot='starter',leaguePeriod='week',leagueYear=0,gym={table:null,mode:'auto',length:10},tickId=null,lastTick=0,lastSave=0,returnFocus=null,pendingImport=null,pendingMatch=null;
 const draftRounds=new Map();
 const firstShot={index:0,goal:false};
-try{const raw=localStorage.getItem(STORAGE);data=raw?validateImport(JSON.parse(raw)):initialData();}catch{data=initialData();storageWarning='Progress could not be loaded. Restore a backup in Coach.';}
+let savedData=null,savedDraft=null,protectedData=false,conflict=false;
+try{
+ savedData=localStorage.getItem(STORAGE);
+ data=savedData===null?initialData():validateImport(JSON.parse(savedData));
+}catch{
+ data=initialData();protectedData=savedData!==null;
+ storageWarning=protectedData?'Saved progress could not be opened. The original is protected. Restore a backup in Parents.':'Storage is unavailable. Play is temporary. Download a backup from Parents before leaving.';
+}
 if(data.profiles.length===3&&data.profiles.every(p=>['Ace','Carter','Cruz'].includes(p.name)&&!p.sessions.length&&!Object.keys(p.facts).length)&&Math.max(...data.profiles.map(p=>p.createdAt))-Math.min(...data.profiles.map(p=>p.createdAt))<1000){data.profiles=[];data.activeId=null;}
 try{const reading=localStorage.getItem('kickmaths.reading');if(reading!==null)data.settings.dyslexia=reading==='true';}catch{}
 let warmupProgressAdjusted=false;
 for(const p of data.profiles){initCareer(p);if(p.year===0)p.year=1;initLearning(p);initRewards(p);const receipt=JSON.stringify(p.warmupXP);migrateFirstWarmupXP(p);if(receipt!==JSON.stringify(p.warmupXP))warmupProgressAdjusted=true;initLeague(p);}
-if(warmupProgressAdjusted||data.profiles.length)save();
+
 const routeMap={today:'home',skills:'syllabus',progress:'stats',grownups:'coach'};
 const GOAL_FEEDBACK_MS=1200;
 let goalTimer;
@@ -59,10 +67,15 @@ function newWorkTime(round) {
 }
 let initialRoute=location.hash.slice(1);view=routeMap[initialRoute]||(['home','tables','syllabus','stats','coach','players','locker','league','written','world'].includes(initialRoute)?initialRoute:'home');
 try{
- const saved=JSON.parse(localStorage.getItem(DRAFT)||'null');
+ savedDraft=localStorage.getItem(DRAFT);
+ const saved=JSON.parse(savedDraft||'null');
  const rounds=saved?.schema==='rounds-v1'?saved.rounds:[saved];
  for(const round of rounds){
   if(!['football-v2','football-v3','football-v4',MATCH_SCHEMA].includes(round?.schema)||!data.profiles.some(p=>p.id===round.profileId)||!Number.isFinite(round.elapsed)||!round.q||!Array.isArray(round.skillIds)||!round.skillIds.every(skillById))continue;
+  if(!Array.isArray(round.rows)||!Array.isArray(round.seen)||!Array.isArray(round.retries)||
+     !skillById(round.q.skillId)||typeof round.q.key!=='string'||!round.selection||
+     !['question','feedback'].includes(round.phase)||round.phase==='feedback'&&!round.rows.length||
+     data.profiles.find(p=>p.id===round.profileId).sessions.some(m=>m.id===round.id))continue;
   migrateWrittenDraft(round);
   applyTrainingTimer(round,data.profiles.find(p=>p.id===round.profileId).trainingSeconds);
   round.paused=true;round.pausedEver=true;
@@ -72,7 +85,8 @@ try{
  session=draftRounds.get(saved?.schema==='rounds-v1'?saved.active:saved?.profileId)||null;
  if(session)data.activeId=session.profileId;
 }catch{}
-if(draftRounds.size)saveRound();
+
+if(warmupProgressAdjusted)save();
 const player=()=>data.profiles.find(p=>p.id===(session?.profileId||data.activeId));
 const savedRound=()=>draftRounds.get(data.activeId);
 const colours=['#326443','#4c70be','#c0874e','#7179a8'];
@@ -81,13 +95,43 @@ const shirtNumber=p=>p?.look?.number||9;
 const clubPoints=p=>p.pointsTotal??p.sessions.reduce((n,s)=>n+s.points,0);
 const level=p=>careerLevel(p);
 const totalGoals=p=>p.goalsTotal??p.sessions.reduce((n,s)=>n+s.correct,0);
-function save(){try{localStorage.setItem(STORAGE,JSON.stringify(data));localStorage.setItem('kickmaths.reading',String(!!data.settings.dyslexia));return true;}catch{storageWarning='This browser cannot save progress. Download a backup in Coach.';return false;}}
+function storageNotice(message,blocking=false){
+ storageWarning=message;
+ if(blocking){conflict=true;clearInterval(tickId);clearTimeout(goalTimer);if(session)session.paused=true;}
+ if(!document.body)return;
+ let box=$('#save-alert');
+ if(!box){
+  box=document.createElement('div');box.id='save-alert';box.setAttribute('role','alert');
+  document.body.append(box);
+ }
+ box.innerHTML=`<span>${esc(message)}</span><button type="button" class="btn white" data-action="backup">Download this squad</button>${blocking?'<button type="button" class="btn lime" data-action="reload-game">Load latest</button>':'<button type="button" class="btn white" data-action="dismiss-save">OK</button>'}`;
+ if(blocking){app.inert=true;modalRoot.inert=true;box.querySelector('[data-action=reload-game]').focus();}
+}
+function writable(){
+ if(protectedData||conflict)return false;
+ if(localStorage.getItem(STORAGE)!==savedData||localStorage.getItem(DRAFT)!==savedDraft){
+  storageNotice('Another tab has newer progress. Load the latest game before continuing here.',true);
+  return false;
+ }
+ return true;
+}
+function save(){
+ try{
+  if(!writable())return false;
+  const next=JSON.stringify(data);
+  localStorage.setItem(STORAGE,next);savedData=next;
+  localStorage.setItem('kickmaths.reading',String(!!data.settings.dyslexia));return true;
+ }catch{storageNotice('Progress could not be saved. Download a backup before leaving.');return false;}
+}
 function saveRound(){
  if(session)draftRounds.set(session.profileId,session);
  try{
-  if(draftRounds.size)localStorage.setItem(DRAFT,JSON.stringify({schema:'rounds-v1',active:session?.profileId??null,rounds:[...draftRounds.values()]}));
-  else localStorage.removeItem(DRAFT);
- }catch{storageWarning='This round cannot be saved in this browser.';}
+  if(!writable())return;
+  const next=draftRounds.size?JSON.stringify({schema:'rounds-v1',active:session?.profileId??null,rounds:[...draftRounds.values()]}):null;
+  if(next===savedDraft)return;
+  if(next===null)localStorage.removeItem(DRAFT);else localStorage.setItem(DRAFT,next);
+  savedDraft=next;
+ }catch{if(!storageWarning)storageNotice('The current game cannot be saved. Keep this tab open.');}
 }
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),3300);}
 function profileDot(p){return `<span class="profile-dot">${p?.look?.number||9}</span>`;}
@@ -125,7 +169,7 @@ function footer(){
  return `<footer class="footer arcade-footer"><span>${icon('shield',13)} Saved on this device</span>${groupBrandMarkup()}<div><a href="../beta/">Free beta</a><a href="../parents/">Parents</a><a href="../teachers/">Teachers</a><button class="text-btn" data-action="nav" data-view="coach">Settings ${icon('settings',16)}</button></div></footer>`;
 }
 function parkMatch(){
- if(!session)return;
+ if(!session||conflict)return;
  clearTimeout(goalTimer);clearInterval(tickId);
  session.paused=true;session.pausedEver=true;
  draftRounds.set(session.profileId,session);session=null;saveRound();
@@ -148,7 +192,7 @@ function render(){
  const pages={players:playersPage,home:homePage,tables:()=>tablesView(player(),gym),syllabus:syllabusPage,written:writtenPage,world:worldPage,stats:statsPage,coach:coachPage,locker:()=>lockerView(player(),shopSlot),league:()=>leagueView(data,player(),leaguePeriod,leagueYear)};
  const resume=savedRound();
  const ribbon=resume&&hasMenu?`<aside class="resume-ribbon"><div>${icon('ball',20)} <b>Match saved</b><small>${resume.attempts}/${resume.target} played</small></div><button class="btn lime" data-action="resume-saved">Resume ${icon('play',17)}</button></aside>`:'';
- app.innerHTML=`<div class="shell arcade-shell">${header(hasMenu,content==='players')}<main id="main" class="${content==='players'?'welcome':'page'} arcade-page" tabindex="-1">${storageWarning?`<div class="storage-warning" role="alert">${esc(storageWarning)}</div>`:''}${['players','home'].includes(content)?`<aside class="game-beta-notice" aria-label="Free beta"><p><strong>Free beta</strong> Play for free now. A paid version is coming soon.</p><a href="../beta/">About the beta</a></aside>`:''}${ribbon}${(pages[content]||playersPage)()}</main>${footer()}</div>`;
+ app.innerHTML=`<div class="shell arcade-shell">${header(hasMenu,content==='players')}<main id="main" class="${content==='players'?'welcome':'page'} arcade-page" tabindex="-1">${storageWarning?`<div class="storage-warning" role="alert">${esc(storageWarning)}${protectedData?'<button type="button" class="btn white" data-action="raw-backup">Download original</button><button type="button" class="btn white" data-action="import">Restore backup</button>':''}</div>`:''}${['players','home'].includes(content)?`<aside class="game-beta-notice" aria-label="Free beta"><p><strong>Free beta</strong> Play for free now. A paid version is coming soon.</p><a href="../beta/">About the beta</a></aside>`:''}${ribbon}${(pages[content]||playersPage)()}</main>${footer()}</div>`;
  applyAccessPreferences();
 }
 function playersPage(){return pickerView(data,firstShot);}
@@ -455,6 +499,9 @@ function coachHint(choice=null){
  }
 }
 function submit(value=null,askedCoach=false) {
+ if(conflict)return;
+ if(!protectedData){try{if(!writable())return;}catch{}}
+
  if(!session||session.paused||session.phase!=='question')return;
  // A revealed solution ends this attempt, including old drafts with a hint open.
  if(askedCoach&&!session.assisted){session.assisted=true;if(!session.hintOpen)session.hintsUsed++;}
@@ -464,7 +511,10 @@ function submit(value=null,askedCoach=false) {
  if(!unknown&&value===null){
   if(digits.length){
    session.digits=digits.map(input=>input.value);
-   if(!session.digits.some(Boolean))return answerError('Add your answer.');
+   const start=session.digits.findIndex(Boolean);
+   if(start<0)return answerError('Add your answer.',digits.at(-1));
+   const missing=session.digits.findIndex((v,i)=>i>start&&!v);
+   if(missing>=0)return answerError('Fill the empty place. Write 0 if there is nothing in that column.',digits[missing]);
    value=written?writtenSubmission(written,session.digits,session.remainder):Number(session.digits.map(digit=>digit||'0').join(''));
    if(written?.needsRemainder){
     const remainder=$('#division-remainder').value;
@@ -472,12 +522,19 @@ function submit(value=null,askedCoach=false) {
     value=writtenSubmission(written,session.digits,remainder);
    }
   }else if(q.format==='clock')value=[session.clockHour,session.clockMinute];
-  else if(q.format==='plot')value=session.drawing;
-  else if(q.format==='drawing')value=validDrawing(session.drawing,q.visual.sides);
+  else if(q.format==='plot'){
+   if(session.drawing.length!==q.answer.length)return answerError(`Plot all ${q.answer.length} points first.`);
+   value=session.drawing;
+  }
+  else if(q.format==='drawing'){
+   if(session.drawing.length!==q.visual.sides)return answerError(`Choose ${q.visual.sides} corners first.`);
+   value=validDrawing(session.drawing,q.visual.sides);
+  }
   else if(q.format==='angle')value=session.angle;
   else if(q.format==='bars'){
    session.bars=$$('.bar-input').map(input=>input.value);
-   if(session.bars.some(n=>n===''))return answerError('Set both bars.');
+   const bad=session.bars.findIndex(n=>!/^\d+$/.test(n)||Number(n)>20);
+   if(bad>=0)return answerError('Give each bar a whole number from 0 to 20.',$$('.bar-input')[bad]);
    value=session.bars.map(Number);
   }else if(takesFraction(q)){
    const submission=fractionSubmission(session.fractionParts,q.format==='mixed');
@@ -488,7 +545,8 @@ function submit(value=null,askedCoach=false) {
   }else{
    session.answer=$('#answer')?.value.trim()||'';
    if(!session.answer)return answerError('Add your answer.');
-   if(!['pair','choice','remainder'].includes(q.format)&&!Number.isFinite(parseNumber(session.answer)))return answerError('Use a number.');
+   if(q.format==='pair'&&!pairValues(session.answer))return answerError('Enter two numbers with a comma between them, like 3, 5.');
+   if(!['pair','choice','remainder'].includes(q.format)&&!Number.isFinite(parseNumber(session.answer)))return answerError(session.answer.includes(',')?'Use a point for decimals, like 2.5. Group thousands like 1,000.':'Use a number.');
    value=session.answer;
   }
  }else if(!unknown)session.answer=String(value);
@@ -508,10 +566,10 @@ function submit(value=null,askedCoach=false) {
  }
  session.rows.push(row);
  if(!unknown)recordPlayerActive();
- const evidence=recordLearning(p,q,correct,assisted,row.ms,session.id,now,row.reason==='probe',unknown,row.coachFor);
+ const evidence=recordAttempt(p,row,session.id,now);
  if(!correct&&!assisted&&!unknown){
   const pattern=responsePattern(q,value);
-  if(pattern){row.pattern=pattern;evidence.recent.at(-1).pattern=pattern;}
+  if(pattern){row.pattern=pattern;if(evidence)evidence.recent.at(-1).pattern=pattern;}
  }
  if(session.selection.reason==='probe'){
   p.placementProgress=session.probeIndex;
@@ -537,7 +595,20 @@ function showWorking(){
 }
 
 function answerError(message,input=$('#answer')){$('#answer-error').textContent=message;input?.focus();}
-function startTick(){clearInterval(tickId);lastTick=performance.now();tickId=setInterval(()=>{if(!session||session.paused)return;const now=performance.now(),delta=Math.max(0,(now-lastTick)/1000);lastTick=now;const remaining=tickMatchClock(session,delta);if(session.phase==='question')session.currentMs+=delta*1000;if(remaining===0){finishMatch(true);return;}updateLive();if(now-lastSave>1100){saveRound();lastSave=now;}},150);}
+function startedAnswer(s){
+ return !!(s.answer||s.digits?.some(Boolean)||s.notes?.some(Boolean)||s.scratch||s.remainder||
+  s.drawing?.length||s.bars?.some(Boolean)||Object.values(s.fractionParts||{}).some(Boolean)||
+  Object.values(s.work||{}).some(Boolean)||s.angle!==30||s.clockHour!==12||s.clockMinute!==0);
+}
+function startTick(){clearInterval(tickId);if(conflict)return;lastTick=performance.now();tickId=setInterval(()=>{if(!session||session.paused||conflict)return;const now=performance.now(),delta=Math.max(0,(now-lastTick)/1000);lastTick=now;const remaining=tickMatchClock(session,delta);if(session.phase==='question'&&!session.hintOpen)session.currentMs+=delta*1000;if(remaining===0){
+  if(session.phase==='question'&&startedAnswer(session)){
+   pause();const title=$('#pause-title');title.textContent='Time’s up';
+   title.nextElementSibling.textContent='Keep working without a timer, or finish here. Your unfinished answer will not count as a mistake.';
+   const resume=$('[data-action=resume]');resume.textContent='Continue without timer';resume.dataset.action='continue-untimed';
+   $('.pace-options [data-action=no-clock]')?.remove();return;
+  }
+  finishMatch(true);return;
+ }updateLive();if(now-lastSave>1100){saveRound();lastSave=now;}},150);}
 // Keep the goal and celebration visible before clearing the question.
 function afterGoal(advance){
  clearTimeout(goalTimer);
@@ -575,7 +646,7 @@ function paintPitch(replay=false) {
  if(scout)sideline.textContent=`Coach · ${scout.name} offer ${clubProgress(player(),scout).percent}%`;
  updateAim();
  $('.pitch-replay').hidden=!row||row.unknown;
- if(row?.correct&&!row.assisted&&!round.paused)afterGoal(()=>{
+ if(row?.correct&&!row.assisted&&!round.paused&&!player().ownPace)afterGoal(()=>{
   if(session===round&&!round.paused&&round.phase==='feedback'&&round.rows.at(-1)===row)nextQuestion();
  });
 }
@@ -593,8 +664,15 @@ function updateLive() {
 }
 
 function pause(){if(!session)return;clearTimeout(goalTimer);session.paused=true;session.pausedEver=true;saveRound();showPauseOverlay();}
-function showPauseOverlay(){if($('.paused'))return;$('.game-main').inert=true;$('.game-header').inert=true;const el=document.createElement('div');el.className='paused';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','pause-title');el.innerHTML=`<div class="pause-inner">${icon('whistle',58)}<div class="eyebrow" style="justify-content:center;margin-top:20px;color:var(--muted)">TIME OUT</div><h2 id="pause-title">TAKE A BREATHER.</h2><p>${esc(player().name)}’s match is saved.</p><button class="btn lime big" data-action="resume">PLAY ON ${icon('play',18)}</button><div class="pause-options"><button class="btn white" data-action="nav" data-view="home">Play menu</button>${readingButton()}<button class="btn white" data-action="finish">Finish</button></div></div>`;app.append(el);requestAnimationFrame(()=>$('[data-action=resume]',el).focus());}
-function resume(){session.paused=false;$('.paused')?.remove();$('.game-main').inert=false;$('.game-header').inert=false;renderQuestion();paintPitch();startTick();saveRound();}
+function paceOptions(){
+ const p=player();
+ return `<div class="pace-options">
+ <label><input type="checkbox" id="own-pace" ${p.ownPace?'checked':''}> Let me choose when to move on</label>
+ ${session.duration?'<button class="btn white" data-action="no-clock">Turn off the timer</button>':'<small>No timer for this game</small>'}
+ <small>Saved for this player. You can change the timer in Parents.</small></div>`;
+}
+function showPauseOverlay(){if($('.paused'))return;$('.game-main').inert=true;$('.game-header').inert=true;const el=document.createElement('div');el.className='paused';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','pause-title');el.innerHTML=`<div class="pause-inner">${icon('whistle',58)}<div class="eyebrow" style="justify-content:center;margin-top:20px;color:var(--muted)">TIME OUT</div><h2 id="pause-title">TAKE A BREATHER.</h2><p>${storageWarning?'Keep this tab open. Your match may not be saved.':esc(player().name)+'’s match is saved.'}</p><button class="btn lime big" data-action="resume">PLAY ON ${icon('play',18)}</button>${paceOptions()}<div class="pause-options"><button class="btn white" data-action="nav" data-view="home">Play menu</button>${readingButton()}<button class="btn white" data-action="finish">Finish</button></div></div>`;app.append(el);requestAnimationFrame(()=>$('.pause-inner .btn',el)?.focus());}
+function resume(){if(!isUntimedMatch(session)&&matchTimeLeft(session)<=0){setTrainingTimer(player(),0);}session.paused=false;$('.paused')?.remove();$('.game-main').inert=false;$('.game-header').inert=false;renderQuestion();paintPitch();startTick();saveRound();}
 function resumeSaved(){
  const saved=savedRound();
  if(!saved)return;
@@ -604,7 +682,7 @@ function resumeSaved(){
  renderGame();startTick();saveRound();scrollTo({top:0});
 }
 function finishMatch(complete,showResult=true) {
- if(!session)return;
+ if(!session||conflict)return;
  clearTimeout(goalTimer);clearInterval(tickId);
  const p=player(),previousLevel=careerLevel(p),priorXP=careerXP(p),old=bestFor(session.recordKey);
  const before=new Set(medals(p).filter(x=>x[3]).map(x=>x[0]));
@@ -859,7 +937,7 @@ function handleClick(event){const b=event.target.closest('[data-action]');if(!b|
  case 'result-locker':result=null;navigate('locker');break;
  case 'result-clubs':{result=null;navigate('locker');viewClubOffers(player());save();openDialog(clubJourneyView(player()));break;}
  case 'news-locker':closeDialog();navigate('locker');break;
- case 'plot-point':if(session&&session.phase==='question'){const point=[Number(b.dataset.x),Number(b.dataset.y)],index=session.drawing.findIndex(p=>p[0]===point[0]&&p[1]===point[1]);if(index>=0)session.drawing.splice(index,1);else if(session.drawing.length<session.q.answer.length)session.drawing.push(point);saveRound();renderQuestion();}break;
+ case 'plot-point':if(session&&session.phase==='question'){const point=[Number(b.dataset.x),Number(b.dataset.y)],index=session.drawing.findIndex(p=>p[0]===point[0]&&p[1]===point[1]);if(index>=0)session.drawing.splice(index,1);else if(session.drawing.length<session.q.answer.length)session.drawing.push(point);saveRound();renderQuestion();$(`[data-action="${b.dataset.action}"][data-x="${point[0]}"][data-y="${point[1]}"]`)?.focus({preventScroll:true});}break;
  case 'ask-coach':coachHint();break;
  case 'cue-choice':coachHint(Number(b.dataset.choice));break;
  case 'reveal-working':submit(null,true);break;
@@ -873,10 +951,12 @@ function handleClick(event){const b=event.target.closest('[data-action]');if(!b|
   saveRound();renderQuestion();
   ($('#fraction-whole')||$('#fraction-numerator'))?.focus({preventScroll:true});
  }break;
- case 'draw-point':if(session&&session.phase==='question'){const point=[Number(b.dataset.x),Number(b.dataset.y)],idx=session.drawing.findIndex(p=>p[0]===point[0]&&p[1]===point[1]);if(idx>=0)session.drawing.splice(idx,1);else if(session.drawing.length<session.q.visual.sides)session.drawing.push(point);saveRound();renderQuestion();}break;
+ case 'draw-point':if(session&&session.phase==='question'){const point=[Number(b.dataset.x),Number(b.dataset.y)],idx=session.drawing.findIndex(p=>p[0]===point[0]&&p[1]===point[1]);if(idx>=0)session.drawing.splice(idx,1);else if(session.drawing.length<session.q.visual.sides)session.drawing.push(point);saveRound();renderQuestion();$(`[data-action="${b.dataset.action}"][data-x="${point[0]}"][data-y="${point[1]}"]`)?.focus({preventScroll:true});}break;
  case 'draw-undo':if(session){session.drawing.pop();renderQuestion();saveRound();}break;
  case 'draw-clear':if(session){session.drawing=[];renderQuestion();saveRound();}break;
  case 'pause':pause();break;
+ case 'continue-untimed':if(session?.paused){setTrainingTimer(player(),0);resume();}break;
+ case 'no-clock':if(session?.paused){setTrainingTimer(player(),0);updateLive();$('.pace-options').outerHTML=paceOptions();$('[data-action=resume]').focus();}break;
  case 'resume':resume();break;
  case 'finish':finishMatch(false);break;
  case 'result-home':result=null;navigate('home');break;
@@ -918,9 +998,14 @@ function handleClick(event){const b=event.target.closest('[data-action]');if(!b|
  case 'report':showReport(b.dataset.id);break;
  case 'print-report':if($('.parent-report',modalRoot))window.print();break;
  case 'close-dialog':closeDialog();break;
+ case 'reload-game':location.reload();break;
+ case 'dismiss-save':$('#save-alert')?.remove();break;
+ case 'raw-backup':if(protectedData)download(savedData,'KickMaths_original.json','application/json');break;
  case 'backup':download(JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2),`KickMaths_Backup_${localDay()}.json`,'application/json');toast('Backup downloaded.');break;
  case 'import':$('#import-file').click();break;
- case 'confirm-import':data=validateImport(pendingImport);for(const p of data.profiles){initLearning(p);initCareer(p);initRewards(p);migrateFirstWarmupXP(p);initLeague(p);}pendingImport=null;session=null;draftRounds.clear();saveRound();save();closeDialog();view='coach';render();toast('Squad restored.');break;
+ case 'confirm-import':{const old=data,wasProtected=protectedData;data=validateImport(pendingImport);for(const p of data.profiles){initLearning(p);initCareer(p);initRewards(p);migrateFirstWarmupXP(p);initLeague(p);}protectedData=false;
+ if(!save()){data=old;protectedData=wasProtected;break;}
+ storageWarning='';pendingImport=null;session=null;draftRounds.clear();saveRound();closeDialog();view='coach';render();toast('Squad restored.');break;}
  case 'export-csv':{const p=b.dataset.id?data.profiles.find(x=>x.id===b.dataset.id):player();download(csv(p),`KickMaths_${p.name.replace(/[^a-z0-9]/gi,'_')}_Scores.csv`,'text/csv;charset=utf-8');break;}
  }}
  document.addEventListener('click',handleClick);
@@ -935,12 +1020,12 @@ function handleClick(event){const b=event.target.closest('[data-action]');if(!b|
   }
   if(['player-number','player-position','player-skin'].includes(el.id)){profilePreview();}if(el.id==='answer'&&session){el.value=el.value.replace(/[^0-9.,/:()r\s−-]/g,'').slice(0,24);session.answer=el.value;saveRound();}if(el.classList?.contains('column-digit')&&session){el.value=el.value.replace(/\D/g,'').slice(-1);session.digits=$$('.column-digit').map(x=>x.value);if(el.value){const next=$(`#digit-${Number(el.dataset.digit)+($('.division-board')?1:-1)}`);if(next){session.lastDigit=Number(next.dataset.digit);next.focus({preventScroll:true});next.select();}else if($('.division-board'))$('#division-remainder')?.focus({preventScroll:true});}saveRound();}if(el.classList?.contains('column-note')&&session){const i=Number(el.dataset.note);el.value=el.value.replace(/\D/g,'').slice(0,session.q.op==='+'?1:2);session.notes[i]=el.value;document.querySelector(`[data-original="${i}"]`)?.classList.toggle('crossed',session.q.op==='−'&&el.value!=='');saveRound();}if(session&&el.matches('.work-note')){el.value=el.value.replace(/\D/g,'').slice(0,el.maxLength);session.work||={};if(el.dataset.work)session.work[el.dataset.work]=el.value;else session.remainder=el.value;saveRound();}if(session&&el.id==='scratch-work'){session.scratch=el.value.slice(0,1000);saveRound();}if(el.classList?.contains('bar-input')&&session){session.bars[Number(el.dataset.bar)]=el.value;const bar=$(`#bar-view-${el.dataset.bar}`);if(bar)bar.style.height=`${Math.min(20,Math.max(0,Number(el.value)))*5}px`;saveRound();}if(el.id==='angle-control'&&session){session.angle=Number(el.value);const current=$('.math-visual',$('#question-host'));if(current){const holder=document.createElement('div');holder.innerHTML=diagram(session.q.visual,{angle:session.angle});current.replaceWith(holder.firstElementChild);}saveRound();}if(el.id==='skill-search'){search=el.value;$('#syllabus-bank').innerHTML=syllabusBank(data.activeId?player():null,year,domain,search);}});
  document.addEventListener('focusin',event=>{if(event.target.matches?.(padFields))lastPadField=event.target;if(event.target.classList?.contains('bar-input')&&session)session.lastBar=Number(event.target.dataset.bar);if(event.target.classList?.contains('column-digit')&&session){session.lastDigit=Number(event.target.dataset.digit);event.target.select();}});
- document.addEventListener('change',event=>{const el=event.target;if(el.id==='pathway'){
+ document.addEventListener('change',event=>{const el=event.target;if(el.id==='own-pace'&&session?.paused){player().ownPace=el.checked;save();return;}if(el.id==='pathway'){
    const w=el.value==='wales';$('#step-picker').hidden=!w;
    if($('#block-picker'))$('#block-picker').hidden=w;
    return;
   }if(el.matches('[data-training-timer]')){const p=player();if(!p)return;setTrainingTimer(p,Number(el.value));const status=$('[data-timer-status]');if(status)status.textContent=`Match timer saved: ${timerLabel(p.trainingSeconds)}.`;toast(`Match timer: ${timerLabel(p.trainingSeconds)}${draftRounds.has(p.id)?'. Your saved match is updated too.':'.'}`);return;}if(el.dataset.practical){const p=data.profiles.find(p=>p.id===el.dataset.profile);if(p){p.practical[el.dataset.practical]=el.checked;save();}return;}if(['kit-hair','kit-pattern','kit-hair-colour','kit-skin','kit-trim','kit-theme'].includes(el.id)){const p=player();if(!p)return;const value=el.value,slot=({'kit-hair':'hair','kit-pattern':'pattern','kit-hair-colour':'hairColour','kit-skin':'skin','kit-trim':'trim','kit-theme':'theme'})[el.id];if(slot==='skin'&&Object.hasOwn(SKIN_TONES,value))p.look.skin=value;else if(!setAppearanceChoice(p,slot,value)){el.value=p.look[slot];toast('Buy this item in the Shop first.');return;}save();render();if($('#appearance-preview'))$('#appearance-preview').innerHTML=avatarSVG(p,{size:155});}if(el.id==='kit-number'){const n=Number(el.value);if(Number.isInteger(n)&&n>=1&&n<=99){player().look.number=n;save();render();if($('#appearance-preview'))$('#appearance-preview').innerHTML=avatarSVG(player(),{size:155});}else{el.value=player().look.number;toast('Choose a number from 1 to 99.');}}if(el.id==='kit-position'&&POSITIONS.includes(el.value)){player().look.position=el.value;save();render();if($('#appearance-preview'))$('#appearance-preview').innerHTML=avatarSVG(player(),{size:155});}if(el.id==='unit-year'){year=Number(el.value);domain='all';search='';render();$('#unit-year')?.focus({preventScroll:true});return;}if(el.id==='league-year'){leagueYear=Number(el.value);render();}if(el.id==='dyslexia-setting'){data.settings.dyslexia=el.checked;save();applyAccessPreferences();}if(['player-position','player-skin'].includes(el.id))profilePreview();if(session&&['clock-hour','clock-minute'].includes(el.id)){session.clockHour=Number($('#clock-hour').value);session.clockMinute=Number($('#clock-minute').value);const current=$('.math-visual',$('#question-host'));if(current){const holder=document.createElement('div');holder.innerHTML=diagram(session.q.visual,{hour:session.clockHour,minute:session.clockMinute});current.replaceWith(holder.firstElementChild);}saveRound();}if(event.target.id==='reduce-motion'){data.settings.reduceMotion=event.target.checked;document.body.classList.toggle('reduce-motion',event.target.checked);save();}if(event.target.id==='import-file'){const file=event.target.files?.[0];if(file)restoreFile(file);event.target.value='';}});
- document.addEventListener('keydown',event=>{const container=modalRoot.firstChild?modalRoot:session?.paused?$('.paused'):null;if(container){if(event.key==='Escape'&&container===modalRoot){event.preventDefault();closeDialog();return;}if(event.key==='Tab'){const controls=$$('button:not([disabled]),input:not([hidden]):not([disabled]),select,a[href],[tabindex="0"]',container).filter(e=>e.offsetParent!==null);const first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}return;}if(handleTouchAnswerKey(event))return;if(session&&!session.paused){if(event.key==='Escape'){event.preventDefault();pause();return;}if(event.key==='Enter'&&session.phase==='feedback'){event.preventDefault();nextQuestion();}if(event.target.classList?.contains('column-digit')){const i=Number(event.target.dataset.digit);if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();$(`#digit-${i+(event.key==='ArrowLeft'?-1:1)}`)?.focus();}if(event.key==='Backspace'&&event.target.value===''){event.preventDefault();$(`#digit-${i+1}`)?.focus();}}}});
+ document.addEventListener('keydown',event=>{const container=modalRoot.firstChild?modalRoot:session?.paused?$('.paused'):null;if(container){if(event.key==='Escape'&&container===modalRoot){event.preventDefault();closeDialog();return;}if(event.key==='Tab'){const controls=$$('button:not([disabled]),input:not([hidden]):not([disabled]),select,a[href],[tabindex="0"]',container).filter(e=>e.offsetParent!==null);const first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}return;}if(handleTouchAnswerKey(event))return;if(session&&!session.paused){if(event.key==='Escape'){event.preventDefault();pause();return;}if(event.key==='Enter'&&event.repeat){event.preventDefault();return;}if(event.key==='Enter'&&session.phase==='feedback'&&!event.target.closest('button,summary,a,input,textarea,select')){event.preventDefault();nextQuestion();return;}if(event.target.classList?.contains('column-digit')){const i=Number(event.target.dataset.digit);if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();$(`#digit-${i+(event.key==='ArrowLeft'?-1:1)}`)?.focus();}if(event.key==='Backspace'&&event.target.value===''){event.preventDefault();$(`#digit-${i+1}`)?.focus();}}}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&session&&!session.paused)pause();});
  touchMatch.addEventListener('change',()=>{
   if(session&&!session.paused){renderQuestion();updateLive();}
@@ -948,13 +1033,14 @@ function handleClick(event){const b=event.target.closest('[data-action]');if(!b|
  });
  window.addEventListener('pagehide',()=>{clearTimeout(goalTimer);if(session){session.paused=true;session.pausedEver=true;saveRound();}});
  window.addEventListener('storage',event=>{
-  if(event.key!==STORAGE||!event.newValue)return;
+  if(conflict||event.key!==STORAGE||!event.newValue||protectedData)return;
+  if(event.newValue!==localStorage.getItem(STORAGE))return;
   try{
    const update=receiveProgress(data,validateImport(JSON.parse(event.newValue)),session);
-   data=update.data;
+   savedData=event.newValue;data=update.data;
    for(const p of data.profiles){initCareer(p);initLearning(p);initRewards(p);migrateFirstWarmupXP(p);initLeague(p);}
    if(update.roundRemoved){clearInterval(tickId);clearTimeout(goalTimer);session=null;view='players';result=null;render();toast('The squad was updated in another tab. Choose a player to continue.');return;}
-   if(update.roundChanged){applyTrainingTimer(session,player().trainingSeconds);clearTimeout(goalTimer);session.paused=true;session.pausedEver=true;saveRound();renderGame();toast('Progress updated in another tab. Your match is paused and saved.');return;}
+   if(update.roundChanged){applyTrainingTimer(session,player().trainingSeconds);clearTimeout(goalTimer);session.paused=true;session.pausedEver=true;renderGame();toast('Progress updated in another tab. Your match is paused.');return;}
    if(!session&&!modalRoot.querySelector('.dialog'))render();
   }catch{toast('Progress changed in another tab. Reload to use its latest saved results.');}
  });

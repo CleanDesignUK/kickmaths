@@ -1,5 +1,5 @@
-import {esc,mathText} from './visuals.mjs?v=8.3.0';
-import {welsh,stepFor} from './wales.mjs?v=8.3.0';
+import {esc,mathText} from './visuals.mjs?v=8.4.0';
+import {welsh,stepFor} from './wales.mjs?v=8.4.0';
 
 // A first prompt must work without reading the answer or the worked solution.
 // Leave the meaningful calculation or decision to the pupil.
@@ -48,7 +48,7 @@ cue('duration2 duration3 time4 timetable5','Jump forwards to the next hour, then
 cue('shape1 shape2 shape4 polygon5 draw3','Trace the outline. Look at the sides and corners. Which lengths or angles match?');
 cue('solid1 solid2 solids3 solid5','Imagine turning the object. Check the flat faces, edges and corners you cannot see too.');
 cue('symmetry2 symmetry4 transform5 transform6','Find the mirror line or the movement. In a reflection, matching points are equally far from the mirror.');
-cue('position1','Find the other object first. Describe where the ball is compared with it.');
+cue('position1','Find the object named first. Is it higher, lower, to the left or to the right of the other object?');
 cue('turn1 turn2','Use a corner of a page for a quarter turn. Keep track of which way you turn.');
 cue('patterns2','Look for the shortest group that repeats. Say it again from the beginning.');
 cue('lines3 orientation3','Trace the line with your finger. Which way does it go? Would the lines meet if you extended them?');

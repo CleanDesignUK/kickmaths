@@ -1,8 +1,8 @@
-import {welsh,routeIds,stepFor} from './wales.mjs?v=8.3.0';
-import {skillById,questionPool} from './engine.mjs?v=8.3.0';
-import {DOMAINS,domainFor,syllabusIds} from './curriculum.mjs?v=8.3.0';
-import {competency,initLearning,independent,LEARNING_WINDOW,recentDifficulty,recentEvidence,teachingRoute} from './adaptive.mjs?v=8.3.0';
-import {teachingYear} from './teaching-order.mjs?v=8.3.0';
+import {welsh,routeIds,stepFor} from './wales.mjs?v=8.4.0';
+import {skillById,questionPool} from './engine.mjs?v=8.4.0';
+import {DOMAINS,domainFor,syllabusIds} from './curriculum.mjs?v=8.4.0';
+import {competency,initLearning,independent,LEARNING_WINDOW,recentDifficulty,recentEvidence,teachingRoute} from './adaptive.mjs?v=8.4.0';
+import {teachingYear} from './teaching-order.mjs?v=8.4.0';
 
 export const KNOWLEDGE_LEVELS={
  secure:'Secure',
@@ -42,7 +42,7 @@ function skillQuestion(profile,id,now){
  const currentKeys=new Set(questionPool(id).map(q=>q.key));
  for(const match of [...profile.sessions].reverse()){
   if(match.endedAt>now)continue;
-  const row=match.rows?.findLast(row=>row.q?.skillId===id&&currentKeys.has(row.q.key));
+  const row=match.rows?.findLast(row=>row.reason!=='stretch'&&row.q?.skillId===id&&currentKeys.has(row.q.key));
   if(row)return {q:row.q,recorded:true,correct:independent(row),typed:row.typed,at:match.endedAt};
  }
  const latest=recentEvidence(profile,id,now).at(-1);
@@ -54,7 +54,7 @@ function lastDifficulty(profile,id,now){
  for(let i=profile.sessions.length-1;i>=0;i--){
   const match=profile.sessions[i];
   if(match.endedAt<now-LEARNING_WINDOW||match.endedAt>now||!Array.isArray(match.rows))continue;
-  const row=match.rows.findLast(answer=>answer?.q&&
+  const row=match.rows.findLast(answer=>answer?.q&&answer.reason!=='stretch'&&
    (answer.q.skillId===id||id===`table${answer.q.tableFocus}`)&&!independent(answer));
   if(row)return row;
  }
@@ -69,7 +69,7 @@ export function parentReport(profile,now=Date.now()){
  const evidence=new Map(ids.map(id=>[id,skillEvidence(profile,id,now)]));
  const current=[...currentIds].map(id=>evidence.get(id));
  const counts=skills=>Object.fromEntries(Object.keys(KNOWLEDGE_LEVELS).map(level=>[level,skills.filter(skill=>skill.level===level).length]));
- const priorities=[...evidence.values()].filter(skill=>!welsh(profile)||currentIds.has(skill.id))
+ const priorities=[...evidence.values()].filter(skill=>currentIds.has(skill.id)||(!welsh(profile)&&skill.year<year))
   .filter(skill=>skill.level==='support'||skill.level==='check'&&skill.attempts>skill.independent)
   .sort((a,b)=>Number(b.level==='support')-Number(a.level==='support')||
    Number(currentIds.has(b.id))-Number(currentIds.has(a.id))||
@@ -82,7 +82,7 @@ export function parentReport(profile,now=Date.now()){
   });
  const domains=DOMAINS.map(domain=>{
   const skills=current.filter(skill=>skill.domain===domain.id);
-  const earlier=[...evidence.values()].filter(skill=>skill.domain===domain.id&&!currentIds.has(skill.id)&&skill.total);
+  const earlier=[...evidence.values()].filter(skill=>skill.domain===domain.id&&!currentIds.has(skill.id)&&skill.year<year&&!welsh(profile)&&skill.total);
   const shown=[...skills,...earlier].filter(skill=>skill.level==='secure'||skill.level==='developing')
    .sort((a,b)=>Number(b.level==='secure')-Number(a.level==='secure')||
     b.year-a.year||b.independent-a.independent||b.lastAt-a.lastAt)[0];

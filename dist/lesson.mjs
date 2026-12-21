@@ -1,10 +1,10 @@
-import {esc,mathText} from './visuals.mjs?v=8.3.0';
-import {workedMarkup} from './experience.mjs?v=8.3.0';
-import {explain} from './engine.mjs?v=8.3.0';
-import {writtenTask} from './written-work.mjs?v=8.3.0';
-import {columnMethod} from './column-method.mjs?v=8.3.0';
-import {teachingYear} from './teaching-order.mjs?v=8.3.0';
-import {welsh,stepFor} from './wales.mjs?v=8.3.0';
+import {esc,mathText} from './visuals.mjs?v=8.4.0';
+import {workedMarkup} from './experience.mjs?v=8.4.0';
+import {explain} from './engine.mjs?v=8.4.0';
+import {writtenTask} from './written-work.mjs?v=8.4.0';
+import {columnMethod} from './column-method.mjs?v=8.4.0';
+import {teachingYear} from './teaching-order.mjs?v=8.4.0';
+import {welsh,stepFor} from './wales.mjs?v=8.4.0';
 
 const fmt=n=>n.toLocaleString('en-GB',{maximumFractionDigits:6});
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);

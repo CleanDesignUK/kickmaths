@@ -1,5 +1,5 @@
-import {questionPool,selectQuestion,DAY} from './engine.mjs?v=8.3.0';
-import {writtenTask} from './written-work.mjs?v=8.3.0';
+import {questionPool,selectQuestion,DAY} from './engine.mjs?v=8.4.0';
+import {writtenTask} from './written-work.mjs?v=8.4.0';
 
 export const METHOD_LADDERS=[
  ['colAdd0','colAdd1','colAdd2','colAdd3','colAdd4'],
@@ -48,7 +48,7 @@ export function practicePool(p,id,now,seen=[]){
   const rank=v=>/:(long|remainder)$/.test(v)?1:0;
   return rank(a)-rank(b);
  });
- const covered=variant=>new Set(recent.filter(r=>good(r)&&lookup.has(r.key)&&methodVariant(lookup.get(r.key))===variant).map(r=>r.key)).size>=3;
+ const covered=variant=>new Set(recent.filter(r=>good(r)&&lookup.has(r.key)&&methodVariant(lookup.get(r.key))===variant).map(r=>r.key)).size>=Math.min(3,pool.filter(q=>methodVariant(q)===variant).length);
  const last=recent.at(-1),previous=lookup.get(last?.key);
  let variant=previous&&!good(last)?methodVariant(previous):groups.find(v=>!covered(v))||groups[recent.length%groups.length];
  let choices=pool.filter(q=>methodVariant(q)===variant).sort((a,b)=>questionDemand(a)-questionDemand(b));
