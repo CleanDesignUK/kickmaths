@@ -1,4 +1,4 @@
-import {initUsage,privacyChoice,setPrivacyChoice} from './usage.mjs?v=8.6.0';
+import {initUsage,privacyChoice,setPrivacyChoice} from './usage.mjs?v=8.6.1';
 document.body.classList.add('site-interactive');
 const readingKey='kickmaths.reading';
 const banner=document.querySelector('[data-cookie-banner]');
@@ -43,3 +43,6 @@ document.addEventListener('click',event=>{for(const menu of menus)if(menu.open&&
 
 const navToggle=document.querySelector('[data-nav-toggle]'),nav=document.querySelector('#site-navigation');
 navToggle?.addEventListener('click',()=>{const open=navToggle.getAttribute('aria-expanded')!=='true';navToggle.setAttribute('aria-expanded',String(open));nav?.classList.toggle('is-open',open);});
+
+import {initFreeKick} from './free-kick.mjs?v=8.6.1';
+initFreeKick(document.querySelector('[data-free-kick]'));

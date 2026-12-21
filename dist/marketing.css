@@ -35,3 +35,23 @@ body.reading-mode{background:#fff4df;font-family:Arial,Verdana,sans-serif;letter
 .cookie-options input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:#153d2d}
 [data-cookie-error]{font-size:16px;line-height:1.5;color:#882c24;margin-top:12px}
 [data-cookie-error]:empty{display:none}
+
+.free-kick{max-width:670px;margin:18px auto;padding:clamp(12px,3vw,24px);background:#0e302c;color:#fff;border-radius:20px;text-align:center}
+.free-kick [hidden],.free-kick[hidden]{display:none!important}
+.free-kick label{font-weight:700}
+.free-kick select,.free-kick button{font:inherit;font-weight:750;cursor:pointer;background:white;color:#10342f;padding:10px;border:0;border-radius:10px;min-height:44px}
+.free-kick :is(button,select):focus-visible{outline:3px solid #ffda64;outline-offset:3px}
+.free-kick .fk-question{display:block;font-size:clamp(26px,5vw,40px);font-weight:800;margin:8px 0}
+.fk-score{margin:10px 0 0;font-weight:650;color:#c9f7be}
+.fk-pitch{position:relative;isolation:isolate;height:175px;border-radius:12px;background:repeating-linear-gradient(90deg,#226549 0 36px,#24704e 36px 72px);overflow:hidden}
+.fk-targets{margin:10px 4% 0;display:flex;align-items:center;justify-content:space-around;height:83px;border:4px solid white;border-bottom-width:1px;background:repeating-linear-gradient(90deg,#ffffff32 0 1px,transparent 1px 13px),repeating-linear-gradient(#ffffff32 0 1px,transparent 1px 13px),#123930}
+.fk-targets button{width:26%;font-size:22px;padding:6px}
+.fk-targets button:disabled{opacity:.8;cursor:default}
+.fk-targets button.right,.free-kick .fk-next{background:#ccfa72;opacity:1}
+.fk-ball{position:absolute;bottom:8px;left:50%;font-size:31px;line-height:1;transform:translateX(-50%);pointer-events:none}
+.fk-wall{position:absolute;bottom:43px;left:50%;transform:translateX(-50%);font-size:21px;letter-spacing:2px;white-space:nowrap}
+.fk-pitch.taken .fk-ball{transition:bottom .4s ease-out,left .42s,transform .42s;bottom:61px;left:var(--aim);transform:translateX(-50%) rotate(280deg) scale(.8)}
+.fk-pitch.goal .fk-ball{bottom:92px;transform:translateX(-50%) rotate(380deg) scale(.53)}
+.free-kick .fk-feedback{color:white;line-height:1.5;font-size:17px;margin:12px 0 6px}
+.free-kick .fk-next{width:100%;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.fk-pitch.taken .fk-ball{transition:none}}
