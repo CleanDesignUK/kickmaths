@@ -1,7 +1,7 @@
-import {EXTRA_SKILLS,makeExtraPool} from './curriculum.mjs?v=8.2.0';
-import {validateCareer} from './career.mjs?v=8.2.0';
-import {validateRewards} from './rewards.mjs?v=8.2.0';
-import {trainingSeconds} from './training-timer.mjs?v=8.2.0';
+import {EXTRA_SKILLS,makeExtraPool} from './curriculum.mjs?v=8.2.1';
+import {validateCareer} from './career.mjs?v=8.2.1';
+import {validateRewards} from './rewards.mjs?v=8.2.1';
+import {trainingSeconds} from './training-timer.mjs?v=8.2.1';
 export const VERSION = 1;
 export const DAY = 86400000;
 export const INTERVALS = [0, 1, 3, 7, 14, 30, 60];

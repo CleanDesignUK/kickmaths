@@ -1,11 +1,11 @@
-import {explain,questionPool,skillById} from './engine.mjs?v=8.2.0';
-import {lesson} from './lesson.mjs?v=8.2.0';
-import {parentReport} from './parent-report.mjs?v=8.2.0';
-import {schoolPlan} from './school.mjs?v=8.2.0';
-import {stepFor,welsh} from './wales.mjs?v=8.2.0';
-import {esc} from './visuals.mjs?v=8.2.0';
-import {writtenTask,divisionWorking} from './written-work.mjs?v=8.2.0';
-import {columnSteps} from './engine.mjs?v=8.2.0';
+import {explain,questionPool,skillById} from './engine.mjs?v=8.2.1';
+import {lesson} from './lesson.mjs?v=8.2.1';
+import {parentReport} from './parent-report.mjs?v=8.2.1';
+import {schoolPlan} from './school.mjs?v=8.2.1';
+import {stepFor,welsh} from './wales.mjs?v=8.2.1';
+import {esc} from './visuals.mjs?v=8.2.1';
+import {writtenTask,divisionWorking} from './written-work.mjs?v=8.2.1';
+import {columnSteps} from './engine.mjs?v=8.2.1';
 
 const checks=[null,
  ['add10','sub10','bonds10','more1','add20','fracAmount1'],
