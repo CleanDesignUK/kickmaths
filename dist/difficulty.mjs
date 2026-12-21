@@ -1,5 +1,5 @@
-import {questionPool,selectQuestion,DAY} from './engine.mjs?v=8.2.0';
-import {writtenTask} from './written-work.mjs?v=8.2.0';
+import {questionPool,selectQuestion,DAY} from './engine.mjs?v=8.2.1';
+import {writtenTask} from './written-work.mjs?v=8.2.1';
 
 export const METHOD_LADDERS=[
  ['colAdd0','colAdd1','colAdd2','colAdd3','colAdd4'],
@@ -60,6 +60,11 @@ export function practicePool(p,id,now,seen=[]){
  if(previous&&!good(last)){
   const easier=choices.filter(q=>questionDemand(q)<questionDemand(previous));
   band=easier.length?easier:choices.filter(q=>questionDemand(q)<=questionDemand(previous));
+ }
+ // Move the floor as well as the ceiling. A miss still selects the easier band above.
+ if(successes>=3&&answers.slice(-3).every(good)&&band.length>4){
+  const floor=Math.min(band.length-4,Math.floor(choices.length*(successes>=5?.55:.3)));
+  band=band.slice(floor);
  }
  const fresh=band.filter(q=>!seen.slice(-3).includes(q.key));
  return fresh.length?fresh:band;

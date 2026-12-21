@@ -56,3 +56,35 @@
 .player-deck div{justify-items:center;align-content:center;text-align:center}
 .player-deck .earned:nth-child(3n){background:linear-gradient(145deg,#affae8,#81deca)}
 .player-deck .earned:nth-child(3n+2){background:linear-gradient(145deg,#c8d5ff,#aac1f0)}
+
+/* Keep the next round above the presentation, rewards and extra choices. */
+.arcade .quick-game{display:grid;justify-items:center;gap:4px;margin:14px auto 0;max-width:390px}
+.arcade .quick-game .btn.lime{width:100%;min-height:58px;font-size:22px;font-weight:900;justify-content:center;gap:12px}
+.arcade .results .harder-game{background:transparent;border:0;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:4px;font-size:16px;font-weight:700;cursor:pointer}
+.arcade.reading-mode .results .harder-game{color:inherit}
+.arcade .arcade-topbar .header-tools .parents-top{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 13px;background:#ffdf85;color:#10243c;border:2px solid #fff1bf;border-radius:12px;font-size:16px;font-weight:850;line-height:1.1;cursor:pointer}
+.arcade .arcade-topbar .header-tools .parents-top:hover{background:#fff1bf}
+.arcade .parents-top svg{color:inherit}
+.arcade .parents-top:focus-visible,.arcade .quick-game button:focus-visible{outline:3px solid #349fff;outline-offset:3px}
+@media(max-width:500px){
+ .arcade .arcade-topbar .header-tools .parents-top{padding:7px 9px;font-size:15px}
+ .arcade .results h1{font-size:clamp(26px,8vw,38px)}
+}
+@media(max-width:370px){.arcade .arcade-topbar .header-tools .parents-top svg{display:none}}
+.arcade .family-overview{padding:clamp(12px,2vw,24px);background:#eef4fa;color:#152e46;border-radius:20px;margin:0 0 20px;overflow-wrap:anywhere}
+.arcade .family-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.arcade .family-choice{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.arcade .family-choice select{max-width:220px;min-height:44px;padding:6px 12px;background:white;color:#132e46;border-radius:9px;font:inherit}
+.arcade .family-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.arcade .family-grid>section{border-top:5px solid #148260;background:white;border-radius:12px;padding:15px}
+.arcade .family-grid>section:nth-child(2){border-color:#dd8823}
+.arcade .family-grid>section:last-child{border-color:#3475c6}
+.arcade .family-overview :is(h2,h3,b){color:#132e46}
+.arcade .family-grid h3{font-size:21px;margin:0 0 10px}
+.arcade .family-grid ul{list-style:none;padding:0;margin:0}
+.arcade .family-grid li+li{border-top:1px solid #dfebf3;padding-top:9px;margin-top:9px}
+.arcade .family-grid small,.arcade .family-overview p{display:block;color:#3c5062;line-height:1.45;font-size:15px;margin:6px 0}
+.arcade .family-grid .btn{margin-top:6px;white-space:normal}
+.arcade .family-overview>p{margin:12px 0 0}
+@media(max-width:850px){.arcade .family-grid{grid-template-columns:1fr}}
+.arcade .quick-score{margin-top:10px;font-size:18px;font-weight:800}

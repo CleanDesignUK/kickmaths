@@ -1,4 +1,4 @@
-import {initUsage,privacyChoice,setPrivacyChoice} from './usage.mjs?v=8.2.0';
+import {initUsage,privacyChoice,setPrivacyChoice} from './usage.mjs?v=8.2.1';
 document.body.classList.add('site-interactive');
 const readingKey='kickmaths.reading';
 const banner=document.querySelector('[data-cookie-banner]');

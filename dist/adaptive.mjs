@@ -1,15 +1,15 @@
-import {welsh,routeIds,groupsFor} from './wales.mjs?v=8.2.0';
-import {schoolPlan,blocks} from './school.mjs?v=8.2.0';
-import {patterns} from './patterns.mjs?v=8.2.0';
-import {skillById,questionPool,selectQuestion,recordFact,localDay,DAY,skillStats} from './engine.mjs?v=8.2.0';
-import {syllabusIds,domainFor} from './curriculum.mjs?v=8.2.0';
-import {focusTables,tableEvidence,tableQuestion} from './tables.mjs?v=8.2.0';
+import {welsh,routeIds,groupsFor} from './wales.mjs?v=8.2.1';
+import {schoolPlan,blocks} from './school.mjs?v=8.2.1';
+import {patterns} from './patterns.mjs?v=8.2.1';
+import {skillById,questionPool,selectQuestion,recordFact,localDay,DAY,skillStats} from './engine.mjs?v=8.2.1';
+import {syllabusIds,domainFor} from './curriculum.mjs?v=8.2.1';
+import {focusTables,tableEvidence,tableQuestion} from './tables.mjs?v=8.2.1';
 
-import {writtenTask} from './written-work.mjs?v=8.2.0';
-import {methodEntry,practicePool,practiceQuestion,recoveryStep,methodVariant} from './difficulty.mjs?v=8.2.0';
+import {writtenTask} from './written-work.mjs?v=8.2.1';
+import {methodEntry,questionDemand,practicePool,practiceQuestion,recoveryStep,methodVariant} from './difficulty.mjs?v=8.2.1';
 
-import {requirements,validateTeachingOrder,teachingYear} from './teaching-order.mjs?v=8.2.0';
-export {requirements,REQUIREMENTS} from './teaching-order.mjs?v=8.2.0';
+import {requirements,validateTeachingOrder,teachingYear} from './teaching-order.mjs?v=8.2.1';
+export {requirements,REQUIREMENTS} from './teaching-order.mjs?v=8.2.1';
 export const validateLearningGraph=validateTeachingOrder;
 
 export function initLearning(p){
@@ -148,17 +148,26 @@ export function probeIds(p,now=Date.now()){
   });
  }
  const base=[...(PROBE_YEARS[p.year]||PROBES3)],plan=schoolPlan(p,now);
- if(p.year===3&&plan.index===0)return ['add10','sub10','table2','bonds10','table5','bridgeAdd','table10','bridgeSub','place3','colAdd0','colSub0','count3'];
+
  if(p.year<=2){
   const earlier=[...new Set([...base.filter(id=>plan.past.includes(id)),...plan.focus.ids,...plan.past])];
   const chosen=earlier.slice(0,12);
   for(const id of plan.focus.ids.slice(0,2))if(!chosen.includes(id)){chosen.splice(9,1);chosen.push(id);}
   if(plan.index>=2)return Array.from({length:12},(_,i)=>chosen[i%chosen.length]);
  }
- const ids=[...new Set([...plan.focus.ids,...plan.past])].filter(id=>!base.includes(id)&&!/^long|^col|^mulWritten|^divWritten|^divide4|^division5|^mul[45]$/.test(id));
  if(p.year===1&&plan.index<2)return ['objects1','more1','add10','sub10','bonds10','compare1','objects1','more1','add10','sub10','bonds10',plan.index?'shape1':'compare1'];
  if(p.year===2&&plan.index<2)return ['place2','add20','sub20','mental2','count2','words2','compare2','numberline2','related2','inverse2','threeAdd2',plan.index?'shape2':'stories2'];
- for(const slot of (p.year===3?[11,6]:[11,9]))if(ids.length)base[slot]=ids.shift();
+ // Retain short foundation checks, then sample current and earlier blocks.
+ if(p.year===3&&!plan.past.includes('table3'))base[2]='table2';
+ const slots=p.year===3?[3,4,5,6,7,11]:[6,7,8,9,10,11];
+ const fixed=base.filter((_,i)=>!slots.includes(i));
+ const pool=[...new Set([...plan.focus.ids.slice(0,3),...plan.past,...plan.focus.ids])].filter(id=>
+  teachingYear(id)===p.year&&!fixed.includes(id)&&id!=='table1'&&!/^(long|col|mulWritten|divWritten|divide4|division5|mul[45]$)/.test(id));
+ for(const slot of slots){
+  const choice=pool.shift();
+  if(choice)base[slot]=choice;
+  else if(teachingYear(base[slot])===p.year&&!plan.past.includes(base[slot]))base[slot]=fixed[slot%fixed.length];
+ }
  return base;
 }
 function weakest(p,ids){
@@ -302,7 +311,7 @@ export function nextFoundationCheck(p,s,now=Date.now(),planned=null) {
   return pool.length?{...step,pool,source}:null;
  };
  if(planned)return foundationNeeded(p,planned.skillId,now,planned)?build(planned):null;
- if(last?.q&&!last.correct&&!['support','repair'].includes(last.reason))return build(last.q);
+ if(last?.q&&!last.correct&&!['support','repair','stretch'].includes(last.reason))return build(last.q);
  if(!rows.length&&p.placementComplete){
   for(const id of new Set([...probeIds(p,now),...Object.keys(p.learning)])){
    if(welsh(p)&&!routeIds(p).includes(id))continue;
@@ -348,8 +357,10 @@ function pickSkill(p,ids,now,deferred,rows){
 export function schedule(p,rows,now,deferred=new Set()){
  const plan=schoolPlan(p,now),i=rows.length%10;
  const pick=ids=>pickSkill(p,ids,now,deferred,rows);
- const gaps=Object.keys(p.learning||{}).filter(id=>(welsh(p)?plan.past.includes(id):teachingYear(id)<=p.year)&&recentDifficulty(p,id,now));
- const target=patterns(p,now).find(x=>!deferred.has(x.id)&&(welsh(p)?plan.past.includes(x.id):teachingYear(x.id)<=p.year));
+ const onLevel=ids=>welsh(p)?ids:ids.filter(id=>teachingYear(id)===p.year&&id!=='table1');
+ const relevant=ids=>pick(onLevel(ids))||pick(ids);
+ const gaps=Object.keys(p.learning||{}).filter(id=>(welsh(p)?plan.past.includes(id):teachingYear(id)<=p.year&&(plan.past.includes(id)||teachingYear(id)<p.year))&&recentDifficulty(p,id,now));
+ const target=patterns(p,now).find(x=>!deferred.has(x.id)&&(welsh(p)?plan.past.includes(x.id):plan.past.includes(x.id)||teachingYear(x.id)<p.year));
  const exam=plan.exam;
  if(i===1&&target)return {id:target.id,label:'Coach practice',why:target.tip};
  if(exam?.limit&&[0,4,7].indexOf(i)>=0&&[0,4,7].indexOf(i)<exam.limit){
@@ -370,17 +381,21 @@ export function schedule(p,rows,now,deferred=new Set()){
 
  if(plan.holiday){
   const known=plan.past.filter(id=>p.learning[id]?.n);
-  const id=pick(known.length?known:plan.past);
+  const topic=onLevel(plan.focus.ids);
+  const fresh=ids=>pick(ids.filter(id=>!rows.some(r=>r.q?.skillId===id)));
+  const id=([0,6].includes(i)&&fresh(topic))||([1,8].includes(i)&&fresh(onLevel(known)))||relevant(plan.past);
   if(id)return {id,label:'Holiday recap',why:'Revisit earlier learning at your own pace.'};
  }
  if([0,2,6,9].includes(i)){
-  const preview=i===9&&p.sessions.length%2===1&&plan.focus.ids.every(id=>competency(p,id,now).ready);
-  const topic=preview?plan.next:plan.focus;
-  return {id:pick(topic.ids),label:preview?'Coming up':plan.term,why:topic.title};
+  return {id:relevant(plan.focus.ids),label:plan.term,why:plan.focus.title};
  }
  if(i===8&&plan.exam?.finished&&p.year===6)return {id:pick(blocks(6,5)[0].ids),label:'Next steps',why:'Prepare for secondary maths.'};
- if(i===5&&p.year>=4)return null;
- if(i===3||i===5||i===7&&p.year<=3)return {id:pick(plan.past),label:'Mixed practice',why:'Build fluency across earlier topics.'};
+ if(!welsh(p)&&p.year>=4&&[5,7].includes(i)){
+  const methods=plan.past.filter(id=>/^(mul4|divide4|mul5|division5|longMul6|longDiv6)$/.test(id));
+  const id=pick([...new Set(methods.map(id=>methodEntry(p,id,now)))]);
+  if(id)return {id,label:'Written methods',why:'Build up to this year’s calculations.'};
+ }
+ if(p.year>=3||i===3||i===5||i===7)return {id:relevant(plan.past),label:'Mixed practice',why:'Build fluency across earlier topics.'};
  return null;
 }
 function yearOnePool(p,id,now){
@@ -393,6 +408,45 @@ function yearOnePool(p,id,now){
   if(id==='count1'&&max<100)return q.expression.split(', ').slice(0,2).every(x=>+x<=max)&&q.answer<=max;
   return true;
  });
+}
+
+// Only Coach games can preview upcoming work. A supported shot ends the preview.
+function stretchShot(p,s,now,rng){
+ if(s.manual||s.placement||s.tableChallenge)return null;
+ const rows=s.rows||[],seen=s.seen||[],last=rows.at(-1);
+ const tried=rows.filter(r=>r.reason==='stretch');
+ const failed=tried.find(r=>!independent(r));
+ const back=failed&&failed===last;
+ if(failed&&!back)return null;
+ if(!back){
+  const wins=rows.slice(-3);
+  const earned=wins.length===3&&wins.every(r=>r.q&&independent(r))&&new Set(wins.map(r=>r.q.key)).size===3;
+  if(!(s.stretch&&!rows.length)&&!(earned&&[4,8].includes(rows.length)))return null;
+ }
+ const plan=schoolPlan(p,now),focus=plan.focus.ids;
+ const later=welsh(p)?plan.next.ids: Array.from({length:6-plan.index},(_,i)=>blocks(p.year,i+plan.index))
+  .flat().flatMap(b=>b.ids).filter(id=>!plan.past.includes(id)&&teachingYear(id)===p.year);
+ const eligible=ids=>[...new Set(ids)].filter(id=>id!=='table1'&&!recentDifficulty(p,id,now)&&
+  !recentEvidence(p,id,now).slice(-1).some(r=>!independent(r)&&now-r.at<DAY)&&
+  !tried.some(r=>r.q.skillId===id)&&methodEntry(p,id,now)===id);
+ const known=rows.filter(r=>independent(r)&&plan.past.includes(r.q.skillId)).map(r=>r.q.skillId).reverse();
+ const ids=back?[...known,...focus,...plan.past]:[...eligible(later),...eligible(focus),...eligible(plan.past)];
+ for(const id of new Set(ids)){
+  if(back&&id===failed.q.skillId)continue;
+  const pool=(back?practicePool(p,id,now,seen):questionPool(id)).filter(q=>!seen.includes(q.key));
+  if(back&&(p.year===1||welsh(p))&&skillById(id).extra){
+   const allowed=new Set(yearOnePool(p,id,now).map(q=>q.key));
+   for(let i=pool.length-1;i>=0;i--)if(!allowed.has(pool[i].key))pool.splice(i,1);
+  }
+  if(!pool.length)continue;
+  pool.sort((a,b)=>questionDemand(a)-questionDemand(b));
+  const fresh=pool.filter(q=>!(p.facts[q.key]?.lastAt>now-DAY));
+  const available=fresh.length?fresh:pool;
+  const band=back?available:available.slice(Math.floor(available.length*.55));
+  const q=selectQuestion(p,[id],seen,now,rng,band);
+  return {q,reason:back?'return':'stretch',label:back?'Back to practice':'Challenge',detail:back?'Try a familiar skill again.':'Try a harder question. Your level stays the same.'};
+ }
+ return null;
 }
 
 export function nextAdaptive(p,s,now=Date.now(),rng=Math.random){
@@ -415,6 +469,8 @@ export function nextAdaptive(p,s,now=Date.now(),rng=Math.random){
   return null;
  }
  if(s.promotion){const ids=syllabusIds(s.curriculumYear||p.year),domains=[...new Set(ids.map(id=>domainFor(skillById(id))))],domain=domains[rows.length%domains.length],candidates=ids.filter(id=>domainFor(skillById(id))===domain),id=candidates[Math.floor(rows.length/domains.length)%candidates.length],sk=skillById(id),q=sk.category==='tables'?tableQuestion(p,[id],seen,now,rng,'mixed',s):selectQuestion(p,[id],seen,now,rng);return {q,reason:'promotion',label:'Promotion match',detail:'Independent mixed retrieval after practice and practical checks.'};}
+ const stretch=stretchShot(p,s,now,rng);
+ if(stretch)return stretch;
  const check=nextFoundationCheck(p,s,now);
  if(check)return supportSelection(p,check,seen,now,rng);
  const recovery=recoveryStep(p,s,now,rng);
@@ -442,7 +498,7 @@ export function nextAdaptive(p,s,now=Date.now(),rng=Math.random){
  const plan=schoolPlan(p,now);
  const reviewCount=rows.filter(r=>r.reason==='review').length;
  if(!s.tableChallenge&&reviewCount<(plan.holiday?4:2)&&((plan.holiday?[2,3,5,7]:[3,5]).includes(rows.length%10))){
-  const ids=welsh(p)?plan.past:[...new Set([...syllabusIds(p.year||1),...Object.keys(p.learning).filter(id=>teachingYear(id)<=p.year)])];
+  const ids=welsh(p)?plan.past:[...new Set([...plan.past,...Object.keys(p.learning).filter(id=>teachingYear(id)<p.year)])];
   const due=ids.filter(id=>!deferred.has(id)).flatMap(questionPool).filter(q=>{
    const fact=p.facts[q.key];
    return fact&&fact.due<=now&&!seen.includes(q.key)&&!recent.has(q.key)&&!foundationNeeded(p,q.skillId,now,q);

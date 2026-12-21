@@ -1,35 +1,35 @@
-import {weekPlan,fixtureOptions,collection} from './training.mjs?v=8.2.0';
-import {lessonHTML} from './lesson.mjs?v=8.2.0';
-import {worksheet} from './worksheets.mjs?v=8.2.0';
-import {stepFor,pathwayFields} from './wales.mjs?v=8.2.0';
-import {preferences,confirmSchool} from './insights.mjs?v=8.2.0';
-import {responsePattern,tips} from './patterns.mjs?v=8.2.0';
-import {initUsage,recordUsageMatch,recordPlayerActive,recordDemoAnswer} from './usage.mjs?v=8.2.0';
-import {migrateWrittenDraft} from './question-compat.mjs?v=8.2.0';
-import {trainingSeconds as normaliseTrainingSeconds,timerOptions,timerLabel,isUntimedMatch,applyTrainingTimer} from './training-timer.mjs?v=8.2.0';
-import {VERSION,DAY,SKILLS,skillById,questionPool,initialData,newProfile,validateImport,profileSummary,skillStats,factSecure,explain,columnSteps,localDay,uid} from './engine.mjs?v=8.2.0';
-import {DOMAINS,syllabusIds,domainFor,answerMatches,validDrawing,parseNumber} from './curriculum.mjs?v=8.2.0';
-import {initLearning,competency,planSummary,nextAdaptive,recordLearning,probeIds,laneFocus,progressCheckPlan,progressCheckQuestions,nextFoundationCheck,roundRecommendation,coachPathFor} from './adaptive.mjs?v=8.2.0';
-import {esc,icon,kit,stadium,diagram,mathText} from './visuals.mjs?v=8.2.0';
-import {earnedXP,eligibleRecord,newPersonalBest,MATCH_SCHEMA,initRewards,isCoachChallenge,isRewardRound,rewardCandidate,revealFact,bankCareerXP,grantStarterCredits,migrateFirstWarmupXP} from './rewards.mjs?v=8.2.0';
-import {isWrittenSkill,writtenAllowance,writtenTask,writtenSubmission,multiplicationWorkspace,divisionWorkspace} from './written-work.mjs?v=8.2.0';
-import {goalsMarkup,pathMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.2.0';
-import {warmupProgress,matchTimeLeft,tickMatchClock,academyPath} from './progression.mjs?v=8.2.0';
-import {pickerView,firstShots,firstShotView,homeView,lockerView,leagueView,tablesView,syllabusView,syllabusBank,syllabusCards,progressView,reportContent,coachView,appearanceView,clubJourneyView,coachNextCard,drillTitle as shortTitle} from './academy-ui.mjs?v=8.2.0';
-import {initCareer,careerLevel,careerXP,levelProgress,credits,buyItem,equipItem,setAppearanceChoice,owns,chooseClub,careerNews,clubProgress,viewClubOffers,CLUBS,SKIN_TONES,HAIR_COLOURS,POSITIONS,itemById,PLAYER_THEMES,KIT_TRIMS,ITEMS} from './career.mjs?v=8.2.0';
-import {avatarSVG} from './avatar.mjs?v=8.2.0';
-import {AIM_ZONES,matchMission,missionProgress,paintShot,spotlightZone} from './shot.mjs?v=8.2.0';
-import {leagueApi,worldBoardView,worldMatchView,worldClock} from './world.mjs?v=8.2.0';
-import {yearProgress,checkPromotion,initLeague,recordLeague} from './promotion.mjs?v=8.2.0';
-import {focusTables} from './tables.mjs?v=8.2.0';
-import {columnWorkspace} from './column-method.mjs?v=8.2.0';
-import {takesFraction,fractionParts,fractionSubmission,fractionAnswerMarkup} from './fraction-answer.mjs?v=8.2.0';
-import {setMatchDock} from './match-dock.mjs?v=8.2.0';
-import {animatedItem,fullTimeShowcase,cosmeticPreview,playShowcase,levelMoment} from './celebrations.mjs?v=8.2.0';
+import {weekPlan,fixtureOptions,fixtures,collection} from './training.mjs?v=8.2.1';
+import {lessonHTML} from './lesson.mjs?v=8.2.1';
+import {worksheet} from './worksheets.mjs?v=8.2.1';
+import {stepFor,pathwayFields} from './wales.mjs?v=8.2.1';
+import {preferences,confirmSchool} from './insights.mjs?v=8.2.1';
+import {responsePattern,tips} from './patterns.mjs?v=8.2.1';
+import {initUsage,recordUsageMatch,recordPlayerActive,recordDemoAnswer} from './usage.mjs?v=8.2.1';
+import {migrateWrittenDraft} from './question-compat.mjs?v=8.2.1';
+import {trainingSeconds as normaliseTrainingSeconds,timerOptions,timerLabel,isUntimedMatch,applyTrainingTimer} from './training-timer.mjs?v=8.2.1';
+import {VERSION,DAY,SKILLS,skillById,questionPool,initialData,newProfile,validateImport,profileSummary,skillStats,factSecure,explain,columnSteps,localDay,uid} from './engine.mjs?v=8.2.1';
+import {DOMAINS,syllabusIds,domainFor,answerMatches,validDrawing,parseNumber} from './curriculum.mjs?v=8.2.1';
+import {initLearning,competency,planSummary,nextAdaptive,recordLearning,probeIds,laneFocus,progressCheckPlan,progressCheckQuestions,nextFoundationCheck,roundRecommendation,coachPathFor} from './adaptive.mjs?v=8.2.1';
+import {esc,icon,kit,stadium,diagram,mathText} from './visuals.mjs?v=8.2.1';
+import {earnedXP,eligibleRecord,newPersonalBest,MATCH_SCHEMA,initRewards,isCoachChallenge,isRewardRound,rewardCandidate,revealFact,bankCareerXP,grantStarterCredits,migrateFirstWarmupXP} from './rewards.mjs?v=8.2.1';
+import {isWrittenSkill,writtenAllowance,writtenTask,writtenSubmission,multiplicationWorkspace,divisionWorkspace} from './written-work.mjs?v=8.2.1';
+import {goalsMarkup,pathMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.2.1';
+import {warmupProgress,matchTimeLeft,tickMatchClock,academyPath} from './progression.mjs?v=8.2.1';
+import {pickerView,firstShots,firstShotView,homeView,lockerView,leagueView,tablesView,syllabusView,syllabusBank,syllabusCards,progressView,reportContent,coachView,appearanceView,clubJourneyView,coachNextCard,drillTitle as shortTitle} from './academy-ui.mjs?v=8.2.1';
+import {initCareer,careerLevel,careerXP,levelProgress,credits,buyItem,equipItem,setAppearanceChoice,owns,chooseClub,careerNews,clubProgress,viewClubOffers,CLUBS,SKIN_TONES,HAIR_COLOURS,POSITIONS,itemById,PLAYER_THEMES,KIT_TRIMS,ITEMS} from './career.mjs?v=8.2.1';
+import {avatarSVG} from './avatar.mjs?v=8.2.1';
+import {AIM_ZONES,matchMission,missionProgress,paintShot,spotlightZone} from './shot.mjs?v=8.2.1';
+import {leagueApi,worldBoardView,worldMatchView,worldClock} from './world.mjs?v=8.2.1';
+import {yearProgress,checkPromotion,initLeague,recordLeague} from './promotion.mjs?v=8.2.1';
+import {focusTables} from './tables.mjs?v=8.2.1';
+import {columnWorkspace} from './column-method.mjs?v=8.2.1';
+import {takesFraction,fractionParts,fractionSubmission,fractionAnswerMarkup} from './fraction-answer.mjs?v=8.2.1';
+import {setMatchDock} from './match-dock.mjs?v=8.2.1';
+import {animatedItem,fullTimeShowcase,cosmeticPreview,playShowcase,levelMoment} from './celebrations.mjs?v=8.2.1';
 
-import {medals,medalsMarkup,historyMarkup} from './match-records.mjs?v=8.2.0';
-import {receiveProgress} from './tab-sync.mjs?v=8.2.0';
-import {groupBrandMarkup} from './branding.mjs?v=8.2.0';
+import {medals,medalsMarkup,historyMarkup} from './match-records.mjs?v=8.2.1';
+import {receiveProgress} from './tab-sync.mjs?v=8.2.1';
+import {groupBrandMarkup} from './branding.mjs?v=8.2.1';
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const STORAGE='kickmaths.data.v1',DRAFT='kickmaths.round.v1';
@@ -107,13 +107,14 @@ function gameNavigation(activeView=view){
   </button>`;
  }).join('')}</nav>`;
 }
+function parentsButton(){return `<button class="parents-top" data-action="nav" data-view="coach" aria-label="Parents and reports">${icon('book',18)}<span>Parents</span></button>`;}
 function header(hasMenu,isPicker=false){
  const p=player();
  return `<header class="header arcade-topbar ${hasMenu?'has-game-menu':''} ${isPicker?'player-picker-topbar':''}">
   ${brand()}${hasMenu?gameNavigation():''}
   <div class="header-tools">
    ${p&&data.activeId?`<button class="profile-mini" data-action="players" aria-label="Switch player, ${esc(p.name)}">${profileDot(p)}<span>${esc(p.name)}</span></button>`:''}
-   <button class="parents-top" data-action="nav" data-view="coach" aria-label="Parents and reports">${icon('book',18)}<span>Parents</span></button>
+   ${parentsButton()}
   </div>
  </header>`;
 }
@@ -127,6 +128,7 @@ function parkMatch(){
  draftRounds.set(session.profileId,session);session=null;saveRound();
 }
 function navigate(next){
+ familyPlayer=undefined;
  parkMatch();
  if(view==='world'&&next!=='world'){clearTimeout(goalTimer);clearInterval(worldTimer);world.match=null;world.feedback=null;}
  if(next==='world')world.loaded=false;
@@ -175,7 +177,13 @@ function bestFor(key,p=player()){return p.records?.[key]||null;}
 function recordLabel(s){return s.manual?shortTitle(skillById(s.manual)):['football-v2','football-v3','football-v4',MATCH_SCHEMA].includes(s.schema)?`Coach training · League ${s.league||1}`:s.skillIds.length===1?skillById(s.skillIds[0]).title:'Mixed practice';}
 function recordsMarkup(p){const records=Object.values(p.records||{}).sort((a,b)=>b.endedAt-a.endedAt);return records.length?`<div class="records">${records.slice(0,10).map(s=>`<div class="record">${icon('trophy',22)}<div><b>${esc(recordLabel(s))}</b><small>${s.correct}/${s.attempts} goals · ${Math.round(s.elapsed)}s</small></div><strong>${s.points}</strong></div>`).join('')}</div>`:'<div class="empty">'+icon('trophy',33)+'<h3>Your first personal best is waiting.</h3><p>Your warm-up and practice are saved in Match history above.</p><button class="btn soft" data-action="play" style="margin-top:17px">Kick off '+icon('arrow',15)+'</button></div>';}
 function statsPage(){const p=player();return progressView(p,recordsMarkup(p),medalsMarkup(p)+historyMarkup(p));}
-function coachPage(){return coachView(data);}
+let familyPlayer;
+function coachPage(){return coachView(data,familyPlayer);}
+document.addEventListener('change',event=>{
+ if(event.target.id==='family-player'){
+  familyPlayer=event.target.value;render();$('#family-player')?.focus({preventScroll:true});
+ }
+});
 
 function startMatch(manual=null,options={}) {
  const p=player();
@@ -204,7 +212,7 @@ function startMatch(manual=null,options={}) {
  const target=options.promotion?12:progressCheck?Math.min(6,checkQuestions.length):placement?probeIds(p).length-probeStart:coachDrill?3:written?4:options.length||10;
  session={
   ...(Number.isInteger(options.fixture)?{fixture:options.fixture,weekKey:options.weekKey,weekRoute:options.weekRoute,weeklySkills:options.weeklySkills}:{}),
-  schema:MATCH_SCHEMA, curriculumYear:p.year, promotion:!!options.promotion,
+  stretch:!!options.stretch,schema:MATCH_SCHEMA, curriculumYear:p.year, promotion:!!options.promotion,
   progressCheck, checkPlan, checkQuestions, coachDrill, coachTarget:coachDrill?options.coachTarget:null,
   coachPath:coachDrill?coachPathFor(manual,options.coachTarget,options.coachPath):null, tableChallenge:!!options.tableChallenge, tableMode:options.tableMode||'auto',
   focusTable:laneFocus(p,'tables'), clockHour:12,clockMinute:0,id:uid(),profileId:p.id,
@@ -312,7 +320,7 @@ function renderGame() {
  const title=session.manual?shortTitle(skillById(session.manual)):session.progressCheck?'Check your progress':session.placement?`Year ${session.curriculumYear} warm-up`:`Year ${session.curriculumYear} ${session.promotion?'promotion':'match'}`;
  const timer=matchTimer();
  app.innerHTML=`<div class="game-shell">
-  <header class="game-header arcade-topbar match-topbar">${brand()}${gameNavigation('home')}<div class="header-tools"><span class="profile-mini">${profileDot(p)}<span>${esc(p.name)}</span></span><button class="icon-btn" data-action="pause" aria-label="Pause match">${icon('pause',17)}</button></div></header>
+  <header class="game-header arcade-topbar match-topbar">${brand()}${gameNavigation('home')}<div class="header-tools">${parentsButton()}<button class="icon-btn" data-action="pause" aria-label="Pause match">${icon('pause',17)}</button></div></header>
   <main id="main" class="game-main">
    <div class="game-title"><div><div class="eyebrow">${label}</div><h1 id="match-skill-title">${esc(title)}</h1></div><div class="game-metrics"><div class="game-metric"><strong id="live-goals">${session.correct}</strong><small>${isGoalkeeper()?'Saves':'Goals'}</small></div><div class="game-metric"><strong id="live-streak">${session.streak}</strong><small>Streak</small></div><div class="game-metric" id="timer-box"><strong id="live-time">${timer.display}</strong><small id="timer-caption">${timer.caption}</small></div></div></div>
    <div class="shot-track" id="shot-track" aria-label="Match progress">${shotTrack()}</div>
@@ -480,7 +488,7 @@ function submit(value=null,askedCoach=false) {
   if(session.probeIndex>=probeIds(p).length)p.placementComplete=true;
  }
  if(!session.placement&&!session.progressCheck&&!session.promotion){
-  const replayOf=row.reason==='support'?(correct&&!assisted?session.selection.coachSource:null):row.reason!=='repair'&&(!correct||assisted)?q:null;
+  const replayOf=row.reason==='stretch'?null:row.reason==='support'?(correct&&!assisted?session.selection.coachSource:null):row.reason!=='repair'&&(!correct||assisted)?q:null;
   if(replayOf&&!session.retries.some(retry=>retry.q.key===replayOf.key))session.retries.push({q:{...replayOf},at:session.attempts+2});
  }
  session.phase='feedback';save();saveRound();renderQuestion();updateLive();paintPitch(!unknown);
@@ -600,11 +608,22 @@ function finishMatch(complete,showResult=true) {
 
 function renderResult(){const r=result,p=player(),mission=missionProgress(r.mission,r.rows,r.bestStreak),accuracy=r.attempts?Math.round(r.correct/r.attempts*100):0,stars=r.complete&&r.attempts>=3?(accuracy>=95?3:accuracy>=80?2:accuracy>=60?1:0):0,errors=[...new Map(r.rows.filter(x=>!x.correct||x.assisted).map(x=>[x.q.key,x])).values()];
  const next=(r.curriculumYear||p.year)===p.year&&!r.promotionResult?.promoted?roundRecommendation(p,r):null;
- app.innerHTML=`<div class="game-shell">${header(true)}<main id="main" class="results"><div class="eyebrow">${r.fixture===5?'Weekly cup':r.progressCheck?'Progress check':r.coachDrill?'Coach drill':r.mode==='check'?(r.complete?'Warm-up complete':'Warm-up saved'):'Match report'}</div><h1>${Number.isInteger(r.fixture)&&r.complete?(r.rows.filter(x=>x.correct&&!x.assisted&&!x.unknown).length>=(r.fixture===5?4:2)?r.fixture===5?'Cup winners!':'Drill complete!':'Try again when ready'):r.promotionResult?.promoted?r.promotionResult.graduated?'Academy graduate!':`Promoted to Year ${r.promotionResult.to}!`:r.newRecord?'New record!':r.complete?'Full time.':'Match saved.'}</h1><p>${r.progressCheck?`${r.rows.filter(row=>row.correct&&!row.assisted).length} on your own · ${r.rows.filter(row=>!row.correct||row.assisted).length} to practise`:r.mode==='check'?(r.complete?'Coach now has a starting point.':'Your warm-up is saved. Keep going next time.'):r.attempts&&r.correct/r.attempts>=.8?'Great play, '+esc(p.name)+'.':'Every shot is training.'}</p>${levelMoment(p,r)}${fullTimeShowcase(p,r.complete)}${r.complete&&mission?.complete?`<div class="mission-won">${icon('star',17)} ${mission.name} complete</div>`:''}${r.creditsEarned?`<div class="credits-earned">● +${r.creditsEarned} credits${r.starterCredits?' · first-game bonus included':' earned'}</div>`:''}${r.newClubs?.length?`<button class="club-offer-banner" data-action="result-clubs">${icon('book',18)}New club offer: ${esc(r.newClubs.map(c=>c.name).join(' / '))}${icon('arrow',15)}</button>`:''}${r.newRecord?`<div class="record-banner">${icon('trophy',17)} ${r.points} pts · ${r.previousBest?(r.points===r.previousBest?`${(r.previousTime-r.elapsed).toFixed(1)}s FASTER`:`+${r.points-r.previousBest} ON YOUR BEST`):'FIRST PERSONAL BEST'}</div>`:''}<div class="stars" aria-label="${stars} out of 3 accuracy stars">${[1,2,3].map(n=>`<span class="${n<=stars?'':'off'}">${icon('star',31).replace('fill="none"',n<=stars?'fill="currentColor"':'fill="none"')}</span>`).join('')}</div><div class="result-metrics"><div><strong>${r.correct}/${r.attempts}</strong><small>${isGoalkeeper()?'saves':'goals'}</small></div><div><strong>${r.careerXP||0}</strong><small>career XP</small></div><div><strong>${accuracy}%</strong><small>accuracy</small></div><div><strong>${r.bestStreak}</strong><small>best streak</small></div></div><div class="level-line" style="max-width:380px;margin:22px auto 0"><strong>LEVEL ${level(p)}</strong><span>${Math.floor(levelProgress(p).current)}/${levelProgress(p).needed} XP</span></div><div class="xp" style="max-width:380px;margin:9px auto"><i style="width:${levelProgress(p).percent}%"></i></div><div class="result-buttons"><button class="btn lime big" data-action="next-match">${r.progressCheck?'Coach match':r.mode==='check'?(p.placementComplete?'Start training':'Continue warm-up'):'Next match'} ${icon('arrow',18)}</button><button class="btn white big" data-action="result-locker">${icon('shop',18)} Shop</button><button class="btn white big" data-action="nav" data-view="stats">${icon('trophy',18)} Trophy room</button><button class="btn white big" data-action="result-home">Dashboard</button></div>${goalsMarkup(p,true)}${r.coachDrill?'<p class="muted reward-explanation">Coach drills earn XP for new or due independent answers. Asking for help, repeating a recently revealed answer or replaying a fact before its review is due earns no XP. 10 XP = 1 credit.</p>':r.manual?'<p class="muted">Free practice saves goals and recall. Your first completed game gives 10 starter credits. Your first warm-up also earns independent-answer XP. Earn more in Coach matches and 3-shot Coach drills.</p>':!r.complete&&r.careerPending?'<p class="muted">Progress saved. Finish every shot in a Coach match to bank XP.</p>':''}${r.medals?.length?`<section class="panel"><h3>New medals</h3><div class="badge-grid">${r.medals.map(m=>`<div class="badge"><span class="badge-icon">${icon(m.symbol,24)}</span><b>${esc(m.name)}</b></div>`).join('')}</div></section>`:''}${errors.length?`<section class="panel"><h3>Back on the training ground</h3><div class="result-review">${errors.slice(0,5).map(x=>`<button data-action="review-example" data-key="${esc(x.q.key)}"><span>${mathText(equationLabel(x.q,false))}</span><span>${icon('whistle',18)}</span></button>`).join('')}</div></section>`:''}${coachNextCard(p,next)||`<section class="panel"><h3>Keep your match fitness</h3><p>Facts you know return on later days.</p><button class="text-btn" data-action="how" style="margin-top:10px">How Coach picks ${icon('arrow',13)}</button></section>`}</main></div>`;scrollTo({top:0});}
+ app.innerHTML=`<div class="game-shell">${header(false)}<main id="main" class="results"><div class="eyebrow">${r.fixture===5?'Weekly cup':r.progressCheck?'Progress check':r.coachDrill?'Coach drill':r.mode==='check'?(r.complete?'Warm-up complete':'Warm-up saved'):'Match report'}</div><h1>${Number.isInteger(r.fixture)&&r.complete?(r.rows.filter(x=>x.correct&&!x.assisted&&!x.unknown).length>=(r.fixture===5?4:2)?r.fixture===5?'Cup winners!':'Drill complete!':'Try again when ready'):r.promotionResult?.promoted?r.promotionResult.graduated?'Academy graduate!':`Promoted to Year ${r.promotionResult.to}!`:r.newRecord?'New record!':r.complete?'Full time.':'Match saved.'}</h1>
+ <div class="quick-score">${r.correct}/${r.attempts} ${isGoalkeeper()?'saves':'goals'} · ${accuracy}% accuracy</div>
+ <div class="quick-game">
+  <button class="btn lime big" data-action="next-match">Next game ${icon('arrow',22)}</button>
+  ${p.placementComplete?'<button class="harder-game" data-action="harder-game">Try harder questions</button>':''}
+ </div>
+ <p>${r.progressCheck?`${r.rows.filter(row=>row.correct&&!row.assisted).length} on your own · ${r.rows.filter(row=>!row.correct||row.assisted).length} to practise`:r.mode==='check'?(r.complete?'Coach now has a starting point.':'Your warm-up is saved. Keep going next time.'):r.attempts&&r.correct/r.attempts>=.8?'Great play, '+esc(p.name)+'.':'Every shot is training.'}</p>${levelMoment(p,r)}${fullTimeShowcase(p,r.complete)}${r.complete&&mission?.complete?`<div class="mission-won">${icon('star',17)} ${mission.name} complete</div>`:''}${r.creditsEarned?`<div class="credits-earned">● +${r.creditsEarned} credits${r.starterCredits?' · first-game bonus included':' earned'}</div>`:''}${r.newClubs?.length?`<button class="club-offer-banner" data-action="result-clubs">${icon('book',18)}New club offer: ${esc(r.newClubs.map(c=>c.name).join(' / '))}${icon('arrow',15)}</button>`:''}${r.newRecord?`<div class="record-banner">${icon('trophy',17)} ${r.points} pts · ${r.previousBest?(r.points===r.previousBest?`${(r.previousTime-r.elapsed).toFixed(1)}s FASTER`:`+${r.points-r.previousBest} ON YOUR BEST`):'FIRST PERSONAL BEST'}</div>`:''}<div class="stars" aria-label="${stars} out of 3 accuracy stars">${[1,2,3].map(n=>`<span class="${n<=stars?'':'off'}">${icon('star',31).replace('fill="none"',n<=stars?'fill="currentColor"':'fill="none"')}</span>`).join('')}</div><div class="result-metrics"><div><strong>${r.correct}/${r.attempts}</strong><small>${isGoalkeeper()?'saves':'goals'}</small></div><div><strong>${r.careerXP||0}</strong><small>career XP</small></div><div><strong>${accuracy}%</strong><small>accuracy</small></div><div><strong>${r.bestStreak}</strong><small>best streak</small></div></div><div class="level-line" style="max-width:380px;margin:22px auto 0"><strong>LEVEL ${level(p)}</strong><span>${Math.floor(levelProgress(p).current)}/${levelProgress(p).needed} XP</span></div><div class="xp" style="max-width:380px;margin:9px auto"><i style="width:${levelProgress(p).percent}%"></i></div><div class="result-buttons"><button class="btn white big" data-action="result-locker">${icon('shop',18)} Shop</button><button class="btn white big" data-action="nav" data-view="stats">${icon('trophy',18)} Trophy room</button><button class="btn white big" data-action="result-home">Dashboard</button></div>${goalsMarkup(p,true)}${r.coachDrill?'<p class="muted reward-explanation">Coach drills earn XP for new or due independent answers. Asking for help, repeating a recently revealed answer or replaying a fact before its review is due earns no XP. 10 XP = 1 credit.</p>':r.manual?'<p class="muted">Free practice saves goals and recall. Your first completed game gives 10 starter credits. Your first warm-up also earns independent-answer XP. Earn more in Coach matches and 3-shot Coach drills.</p>':!r.complete&&r.careerPending?'<p class="muted">Progress saved. Finish every shot in a Coach match to bank XP.</p>':''}${r.medals?.length?`<section class="panel"><h3>New medals</h3><div class="badge-grid">${r.medals.map(m=>`<div class="badge"><span class="badge-icon">${icon(m.symbol,24)}</span><b>${esc(m.name)}</b></div>`).join('')}</div></section>`:''}${errors.length?`<section class="panel"><h3>Back on the training ground</h3><div class="result-review">${errors.slice(0,5).map(x=>`<button data-action="review-example" data-key="${esc(x.q.key)}"><span>${mathText(equationLabel(x.q,false))}</span><span>${icon('whistle',18)}</span></button>`).join('')}</div></section>`:''}${coachNextCard(p,next)||`<section class="panel"><h3>Keep your match fitness</h3><p>Facts you know return on later days.</p><button class="text-btn" data-action="how" style="margin-top:10px">How Coach picks ${icon('arrow',13)}</button></section>`}</main></div>`;
+ scrollTo({top:0,behavior:'instant'});
+ $('[data-action="next-match"]',app)?.focus({preventScroll:true});
+}
 function confetti(){const e=document.createElement('div');e.className='confetti';e.setAttribute('aria-hidden','true');e.innerHTML=Array.from({length:32},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#d4f36a','#739e5e','#d6b76b','#7a9bdc'][i%4]};animation-delay:${Math.random()*.4}s;--drift:${Math.random()*180-90}px"></i>`).join('');document.body.append(e);setTimeout(()=>e.remove(),2700);}
 
 function openDialog(content,{wide=false,focus=null}={}){returnFocus=document.activeElement;modalRoot.innerHTML=`<div class="dialog-backdrop"><section class="dialog ${wide?'wide':''}" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"><button class="icon-btn close-dialog" data-action="close-dialog" aria-label="Close">${icon('close',17)}</button>${content}</section></div>`;app.inert=true;requestAnimationFrame(()=>$(focus||'.dialog button,.dialog input,.dialog select,.dialog',modalRoot)?.focus());}
-function closeDialog(){if(!modalRoot.firstChild)return;shownExample=null;modalRoot.innerHTML='';app.inert=false;if(returnFocus?.isConnected)returnFocus.focus();}
+function closeDialog(refresh=true){if(!modalRoot.firstChild)return;
+ if(refresh&&view==='world'&&$('[data-action="world-again"]',modalRoot)){world.loaded=false;queueMicrotask(loadWorldBoard);}
+ shownExample=null;modalRoot.innerHTML='';app.inert=false;if(returnFocus?.isConnected)returnFocus.focus();}
 function showCosmeticPreview(item,justEquipped=false){
  const p=player();
  if(!p||!animatedItem(item))return;
@@ -739,6 +758,7 @@ function handleClick(event){const b=event.target.closest('[data-action]');if(!b|
  case 'world-refresh':if(!world.busy){world.loaded=false;render();}break;
  case 'world-leave':openDialog(`<h2 id="dialog-title">Leave the World League?</h2><p>Your ranked alias and scores will be removed. You can rejoin with a new alias.</p><div class="dialog-actions"><button class="btn white" data-action="close-dialog">Back</button><button class="btn danger" data-action="world-confirm-leave">Leave league</button></div>`);break;
  case 'world-confirm-leave':closeDialog();leaveWorld();break;
+ case 'world-again':closeDialog(false);startWorld();break;
  case 'world-start':startWorld();break;
  case 'world-next':nextWorld();break;
  case 'world-board':clearTimeout(goalTimer);clearInterval(worldTimer);world.match=null;world.feedback=null;world.loaded=false;render();scrollTo({top:0});break;
@@ -828,7 +848,18 @@ function handleClick(event){const b=event.target.closest('[data-action]');if(!b|
  case 'resume':resume();break;
  case 'finish':finishMatch(false);break;
  case 'result-home':result=null;navigate('home');break;
- case 'next-match':{const manual=result?.manual||null,options=manual?{tableMode:result.tableMode,length:result.target,coachDrill:result.coachDrill,coachTarget:result.coachTarget,coachPath:result.coachPath}:{tableChallenge:result?.tableChallenge};startMatch(manual,options);break;}
+ case 'harder-game':startMatch(null,{stretch:true});break;
+ case 'next-match':{
+  if(Number.isInteger(result?.fixture)){
+   const p=player(),{list,plan}=fixtures(p);
+   const next=list.find(x=>x.i===result.fixture&&!x.done&&x.i<5)||list.find(x=>!x.done);
+   if(next){
+    const opts=fixtureOptions(p,next.i);
+    if(opts){p.trainingWeek=plan;save();startMatch(plan.skills[next.i]||null,opts);break;}
+   }
+   startMatch();break;
+  }
+  const manual=result?.manual||null,options=manual?{tableMode:result.tableMode,length:result.target,coachDrill:result.coachDrill,coachTarget:result.coachTarget,coachPath:result.coachPath}:{tableChallenge:result?.tableChallenge};startMatch(manual,options);break;}
  case 'review-example':{const q=result.rows.find(r=>r.q.key===b.dataset.key).q;modalRoot.dataset.question=(q.hint||explain(q).steps).join('. ');openDialog(`<h2 id="dialog-title">COACH’S REPLAY</h2><div class="q-prompt" style="margin-top:25px">${esc(questionPrompt(q))}</div><div class="q-equation compact">${mathText(equationLabel(q,true))}</div>${q.visual?diagram(q.visual):''}${helpMarkup(q)}<div class="dialog-actions"><button class="btn" data-action="close-dialog">Got it ${icon('check',15)}</button></div>`);break;}
  case 'how':showHow();break;
  case 'report':showReport(b.dataset.id);break;
@@ -968,11 +999,11 @@ function nextWorld(){
  const completed=world.feedback.complete;
  if(completed){
   world.report=world.feedback;world.tier=world.match.tier;
-  world.match=null;world.feedback=null;world.loaded=false;clearInterval(worldTimer);
+  world.match=null;world.feedback=null;world.loaded=true;clearInterval(worldTimer);
  }else{world.feedback=null;world.scratch='';}
  render();
  if(completed){
-  openDialog(`<span class="eyebrow">World League</span><h2 id="dialog-title">Full time</h2><p>${world.report.correct}/10 goals</p>${fullTimeShowcase(player())}<div class="dialog-actions"><button class="btn lime" data-action="close-dialog">See standings</button></div>`);
+  openDialog(`<span class="eyebrow">World League</span><h2 id="dialog-title">Full time</h2><div class="quick-game"><button class="btn lime big" data-action="world-again">Next game ${icon('arrow',22)}</button></div><p>${world.report.correct}/10 goals</p>${fullTimeShowcase(player())}<div class="dialog-actions"><button class="btn white" data-action="close-dialog">See standings</button></div>`,{focus:'[data-action="world-again"]'});
   playShowcase($('[data-showcase]',modalRoot));
  }else if(world.match)keepQuestionInView();
 }
