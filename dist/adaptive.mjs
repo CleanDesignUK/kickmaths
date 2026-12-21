@@ -1,16 +1,16 @@
-import {sameTask,followUps} from './transfer.mjs?v=8.4.0';
-import {welsh,routeIds,groupsFor} from './wales.mjs?v=8.4.0';
-import {schoolPlan,blocks} from './school.mjs?v=8.4.0';
-import {patterns} from './patterns.mjs?v=8.4.0';
-import {skillById,questionPool,selectQuestion,recordFact,localDay,DAY,skillStats} from './engine.mjs?v=8.4.0';
-import {syllabusIds,domainFor} from './curriculum.mjs?v=8.4.0';
-import {focusTables,tableEvidence,tableQuestion} from './tables.mjs?v=8.4.0';
+import {sameTask,followUps} from './transfer.mjs?v=8.5.0';
+import {welsh,routeIds,groupsFor} from './wales.mjs?v=8.5.0';
+import {schoolPlan,blocks} from './school.mjs?v=8.5.0';
+import {patterns} from './patterns.mjs?v=8.5.0';
+import {skillById,questionPool,selectQuestion,recordFact,localDay,DAY,skillStats} from './engine.mjs?v=8.5.0';
+import {syllabusIds,domainFor} from './curriculum.mjs?v=8.5.0';
+import {focusTables,tableEvidence,tableQuestion} from './tables.mjs?v=8.5.0';
 
-import {writtenTask} from './written-work.mjs?v=8.4.0';
-import {methodEntry,questionDemand,practicePool,practiceQuestion,recoveryStep,methodVariant} from './difficulty.mjs?v=8.4.0';
+import {writtenTask} from './written-work.mjs?v=8.5.0';
+import {METHOD_LADDERS,methodEntry,questionDemand,practicePool,practiceQuestion,recoveryStep,methodVariant} from './difficulty.mjs?v=8.5.0';
 
-import {requirements,validateTeachingOrder,teachingYear} from './teaching-order.mjs?v=8.4.0';
-export {requirements,REQUIREMENTS} from './teaching-order.mjs?v=8.4.0';
+import {requirements,validateTeachingOrder,teachingYear} from './teaching-order.mjs?v=8.5.0';
+export {requirements,REQUIREMENTS} from './teaching-order.mjs?v=8.5.0';
 export const validateLearningGraph=validateTeachingOrder;
 
 export function initLearning(p){
@@ -299,6 +299,26 @@ export function coachPathFor(skill,target,path){
  return target!==skill&&skillById(target)?[target,skill]:[skill];
 }
 
+// In open practice only, leave space for a pupil to think about something
+// else before another attempt. A matched pair may still be useful.
+function needsBreak(rows,id){
+ const same=r=>r.q?.skillId===id;
+ return rows.filter(same).length>=3||rows.length>=2&&rows.slice(-2).every(same);
+}
+function informative(pool){
+ const meaningful=pool.filter(q=>{
+  if(q.op==='place'||q.visual?.type==='placeBoard')return (q.power||q.visual.power)>1&&q.answer!==0;
+  if(q.visual?.type==='smallCalculation')return Math.min(q.visual.a,q.visual.b)>=2&&q.answer>=2;
+  if(q.skillId==='ratio6'||q.skillId==='share6'){
+   const [a,b]=q.expression.match(/(\d+)\s*:\s*(\d+)/).slice(1).map(Number);
+   return a!==b&&a>1&&b>1;
+  }
+  if(q.skillId==='divWritten3')return q.answer>=5&&q.b!==1;
+  return true;
+ });
+ return meaningful.length?meaningful:pool;
+}
+
 function samplePool(id) {
  const pool=questionPool(id);
  if(id==='add10')return pool.filter(q=>q.a>=3&&q.b>=2&&q.answer>=7);
@@ -317,7 +337,8 @@ export function nextFoundationCheck(p,s,now=Date.now(),planned=null) {
  const build=source=>{
   const step=coachRecommendation(p,source.skillId,now,source);
   if(welsh(p)&&!routeIds(p).includes(step.id))return null;
-  if(step.kind==='retry'||checks.some(row=>row.coachFor===step.target||row.q.skillId===step.id))return null;
+  if(!welsh(p)&&p.year===1&&!schoolPlan(p,now).past.includes(step.id))return null;
+  if(needsBreak(rows,step.id)||step.kind==='retry'||checks.some(row=>row.coachFor===step.target||row.q.skillId===step.id))return null;
   const pool=samplePool(step.id).filter(q=>familyKey(q)!==familyKey(source)&&!seen.includes(q.key));
   return pool.length?{...step,pool,source}:null;
  };
@@ -362,11 +383,26 @@ function replayQuestion(p,s,retry,seen,now,rng){
  return selectQuestion(p,[id],seen,now,rng,fresh.length?fresh:choices);
 }
 
+// A successful diagnostic can justify trying the next step. It never
+// certifies a skill or changes the evidence required by methodChecked.
+export function coachEntry(p,target,rows,now){
+ const entry=methodEntry(p,target,now);
+ if(entry===target||welsh(p)||p.year<3||rows.length<4||!rows.slice(-4).every(independent))return entry;
+ const ladder=METHOD_LADDERS.find(ids=>ids.includes(entry));
+ if(!ladder)return entry;
+ const last=recentEvidence(p,entry,now).at(-1);
+ const next=ladder[ladder.indexOf(entry)+1];
+ if(!last||!independent(last)||!next||recentDifficulty(p,entry,now))return entry;
+ const higher=recentEvidence(p,next,now).at(-1);
+ if(higher&&!independent(higher)||needsBreak(rows,next))return entry;
+ return next;
+}
+
 function pickSkill(p,ids,now,deferred,rows){
  // Count what the pupil will actually receive. Several later methods can
  // all lead to the same entry exercise, which must not look unattempted.
  const ranked=ids.filter(id=>!deferred.has(id)).map(id=>{
-  const entry=methodEntry(p,id,now);
+  const entry=coachEntry(p,id,rows,now);
   const actual=welsh(p)&&!routeIds(p).includes(entry)?id:entry;
   return {id,actual,used:rows.filter(r=>r.q?.skillId===actual).length,
    secure:!!p.learning[actual]?.n&&competency(p,actual,now).secure,n:p.learning[actual]?.n||0};
@@ -398,6 +434,11 @@ export function schedule(p,rows,now,deferred=new Set()){
   if(id)return {id,label:'Coach practice',why:'Two recent questions needed support.'};
  }
 
+ // Keep written arithmetic in the holiday mix when a child is coping.
+ if(plan.holiday&&!welsh(p)&&p.year>=3&&i===5&&rows.filter(independent).length>=3){
+  const id=pick(plan.past.filter(id=>/^(colAdd|colSub|longMul|longDiv|mulWritten|divWritten|mul4|mul5|divide4|division5)/.test(id)));
+  if(id)return {id,label:'Written practice',why:'Check a written method from an earlier block.'};
+ }
  if(plan.holiday){
   const known=plan.past.filter(id=>p.learning[id]?.n);
   const topic=onLevel(plan.focus.ids);
@@ -465,7 +506,8 @@ function stretchShot(p,s,now,rng){
   pool.sort((a,b)=>questionDemand(a)-questionDemand(b));
   const fresh=pool.filter(q=>!(p.facts[q.key]?.lastAt>now-DAY)&&!previews.some(r=>r.key===q.key));
   const available=fresh.length?fresh:pool;
-  const band=back?available:available.slice(Math.floor(available.length*.55));
+  const richer=informative(available);
+  const band=back?available:richer.slice(Math.floor(richer.length*.55));
   const q=selectQuestion(p,[id],seen,now,rng,band);
   return {q,reason:back?'return':'stretch',label:back?'Back to practice':'Challenge',detail:back?'Try a familiar skill again.':'Try a harder question. Your level stays the same.'};
  }
@@ -481,14 +523,14 @@ function confidenceStep(p,s,now,rng){
  const pair=rows.slice(-2);
  if(!pair.every(r=>r.q&&!independent(r))&&!(last.reason==='bridge'&&independent(last)))return null;
  if(pair.every(independent))return null;
- const seen=s.seen||[],allowed=welsh(p)?routeIds(p):null;
+ const seen=s.seen||[],allowed=welsh(p)?routeIds(p):p.year===1?schoolPlan(p,now).past:null;
  const target=last.q.skillId;
  const ids=independent(last)?[target]:[...requirements(target),target];
  // A known successful skill is a fallback when there is no suitable new example.
  ids.push(...rows.filter(r=>r.q&&independent(r)).reverse().map(r=>r.q.skillId));
  for(const id of new Set(ids)){
   if(allowed&&!allowed.includes(id))continue;
-  if(rows.slice(-3).every(r=>r.q?.skillId===id)&&rows.length>=3)continue;
+  if(needsBreak(rows,id))continue;
   const pool=(p.year===1||allowed)&&skillById(id).extra?yearOnePool(p,id,now):questionPool(id);
   const available=pool.filter(q=>!seen.includes(q.key)&&!rows.some(r=>r.q&&familyKey(r.q)===familyKey(q)))
     .sort((a,b)=>questionDemand(a)-questionDemand(b));
@@ -528,11 +570,15 @@ export function nextAdaptive(p,s,now=Date.now(),rng=Math.random){
  const bridge=confidenceStep(p,s,now,rng);
  if(bridge)return bridge;
  const recovery=recoveryStep(p,s,now,rng);
- if(recovery&&(!welsh(p)||s.manual||routeIds(p).includes(recovery.q.skillId)))return recovery;
+ if(recovery&&(s.manual||!needsBreak(rows,recovery.q.skillId))&&(!welsh(p)||s.manual||routeIds(p).includes(recovery.q.skillId)))return recovery;
  const deferred=new Set(rows.filter(row=>row.reason==='support'&&row.coachFor&&!independent(row)).map(row=>row.coachFor));
+ if(!s.placement&&!s.manual&&!s.tableChallenge){
+  for(const row of rows)if(row.q&&needsBreak(rows,row.q.skillId))deferred.add(row.q.skillId);
+ }
  if(!s.placement&&rows.filter(row=>row.reason==='repair').length<2){
   for(const retry of s.retries||[]){
    if(retry.at>rows.length||deferred.has(retry.q.skillId))continue;
+   if(!s.manual&&rows.slice(-2).some(row=>row.q?.skillId===retry.q.skillId))continue;
    const q=replayQuestion(p,s,retry,seen,now,rng);
    if(q)return {q,reason:'repair',label:'Second chance',detail:'A fresh question on the same skill, after a few other shots.',retryKey:retry.q.key};
   }
@@ -543,9 +589,12 @@ export function nextAdaptive(p,s,now=Date.now(),rng=Math.random){
   if(index<ids.length){
    const id=ids[index];let pool=(p.year===1||welsh(p))&&skillById(id).extra?yearOnePool(p,id,now):samplePool(id);
    const unseen=pool.filter(q=>!seen.includes(q.key));if(unseen.length)pool=unseen;
+   pool=informative(pool);
    const samples=new Set(pool.map(q=>q.key));
    const band=practicePool(p,id,now,seen).filter(q=>samples.has(q.key));
-   const q=selectQuestion(p,[id],seen,now,rng,band.length?band:pool);
+   const fluent=rows.length>=2&&rows.slice(-2).every(independent);
+   const range=fluent?pool.slice().sort((a,b)=>questionDemand(a)-questionDemand(b)).slice(Math.floor(pool.length*.4)):band.length?band:pool;
+   const q=selectQuestion(p,[id],seen,now,rng,range);
    return {q,reason:'probe',label:'Warm-up',detail:'Start with number facts and smaller methods. The chosen year sets the learning destination.',advanceProbe:true};
   }
  }
@@ -590,10 +639,15 @@ export function nextAdaptive(p,s,now=Date.now(),rng=Math.random){
  }
  const scheduled=!s.tableChallenge&&schedule(p,rows,now,deferred);
  if(scheduled?.id)id=scheduled.id;
- else if(!s.tableChallenge&&!plan.past.includes(id))id=pickSkill(p,plan.past,now,deferred,rows)||id;
- const requested=id;id=methodEntry(p,id,now);
+ else if(!s.tableChallenge&&(!plan.past.includes(id)||deferred.has(id))){
+  // In September there may be only three covered skills. Relax the variety
+  // cap before considering any unintroduced block.
+  const other=plan.past.filter(candidate=>candidate!==rows.at(-1)?.q?.skillId);
+  id=pickSkill(p,plan.past,now,deferred,rows)||pickSkill(p,other,now,new Set(),rows)||plan.past[0];
+ }
+ const requested=id;id=s.tableChallenge?methodEntry(p,id,now):coachEntry(p,id,rows,now);
  if(welsh(p)&&!s.tableChallenge&&!plan.past.includes(id))id=requested;
- const targeted=skillById(id),reason=competency(p,id,now).n?'weakness':'new';
+ const targeted=skillById(id),reason=recentDifficulty(p,id,now)?'weakness':competency(p,id,now).n?'practice':'new';
  let q=targeted.category==='tables'?tableQuestion(p,[id],seen,now,rng,scheduled?.direct?'multiply':s.tableMode||'auto',s):
   (year===1||welsh(p))&&targeted.extra?selectQuestion(p,[id],seen,now,rng,yearOnePool(p,id,now)):practiceQuestion(p,id,seen,now,rng);
  if(!s.tableChallenge&&seen.includes(q.key)&&!q.factFamily){

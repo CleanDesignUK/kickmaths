@@ -1,6 +1,6 @@
-import {DAY,skillById} from './engine.mjs?v=8.4.0';
-import {methodVariant} from './difficulty.mjs?v=8.4.0';
-import {esc} from './visuals.mjs?v=8.4.0';
+import {DAY,skillById} from './engine.mjs?v=8.5.0';
+import {methodVariant} from './difficulty.mjs?v=8.5.0';
+import {esc} from './visuals.mjs?v=8.5.0';
 
 // A new set of operands is evidence only when the mathematical task still
 // matches. Keep division with remainders separate from exact division, etc.

@@ -147,3 +147,4 @@ body .dot-btn:focus-visible,body .plot-point:focus-visible {outline:3px solid #0
 body .fraction-strip.upright{display:flex;flex-direction:column;width:96px;height:144px;margin:8px auto}
 body .fraction-strip.upright i{width:100%;height:auto;flex:1;border:1px solid #154a48}
 body .fraction-strip .filled{background-color:#116956;background-image:repeating-linear-gradient(45deg,transparent 0 6px,#fff5 6px 8px)}
+.count-proof{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:244px;margin:8px auto}.count-proof b{display:grid;place-items:center;background:#dcf5ee;color:#064f48;border-radius:50%;aspect-ratio:1;font:700 16px system-ui}
