@@ -3,10 +3,11 @@ import {symbols,enquiryView} from './enquiries.mjs?v=8.6.0';
 import {enquiries} from './enquiry-bank.mjs?v=8.6.0';
 import {reasoningButton,reasoningView,reasoningTask,recordReason} from './reasoning.mjs?v=8.6.0';
 import {fractionFormMessage} from './curriculum.mjs?v=8.6.0';
+import {contextDivision,divisionPaper,guidedDivision,stepHelp} from './context-division.mjs?v=8.6.3';
 import {hintPanel} from './scaffold.mjs?v=8.6.0';
 import {weekPlan,fixtureOptions,fixtures,collection} from './training.mjs?v=8.6.0';
-import {lessonHTML} from './lesson.mjs?v=8.6.0';
-import {worksheet} from './worksheets.mjs?v=8.6.0';
+import {lessonHTML} from './lesson.mjs?v=8.6.3';
+import {worksheet} from './worksheets.mjs?v=8.6.3';
 import {stepFor,pathwayFields} from './wales.mjs?v=8.6.0';
 import {preferences,confirmSchool} from './insights.mjs?v=8.6.0';
 import {responsePattern,tips} from './patterns.mjs?v=8.6.0';
@@ -18,7 +19,7 @@ import {DOMAINS,syllabusIds,domainFor,answerMatches,validDrawing,parseNumber} fr
 import {initLearning,competency,planSummary,nextAdaptive,recordAttempt,probeIds,laneFocus,progressCheckPlan,progressCheckQuestions,nextFoundationCheck,roundRecommendation,coachPathFor} from './adaptive.mjs?v=8.6.0';
 import {esc,icon,kit,stadium,diagram,mathText} from './visuals.mjs?v=8.6.0';
 import {earnedXP,eligibleRecord,newPersonalBest,MATCH_SCHEMA,initRewards,isCoachChallenge,isRewardRound,rewardCandidate,revealFact,bankCareerXP,grantStarterCredits,migrateFirstWarmupXP} from './rewards.mjs?v=8.6.0';
-import {isWrittenSkill,writtenAllowance,writtenTask,writtenSubmission,multiplicationWorkspace,divisionWorkspace} from './written-work.mjs?v=8.6.0';
+import {isWrittenSkill,writtenAllowance,writtenTask,writtenSubmission,multiplicationWorkspace,divisionWorkspace} from './written-work.mjs?v=8.6.3';
 import {goalsMarkup,pathMarkup,factMapMarkup,penaltyArena} from './experience.mjs?v=8.6.0';
 import {warmupProgress,matchTimeLeft,tickMatchClock,academyPath} from './progression.mjs?v=8.6.0';
 import {pickerView,firstShots,firstShotView,homeView,lockerView,leagueView,tablesView,syllabusView,syllabusBank,syllabusCards,progressView,reportContent,coachView,appearanceView,clubJourneyView,coachNextCard,drillTitle as shortTitle} from './academy-ui.mjs?v=8.6.1';
@@ -445,6 +446,11 @@ function renderQuestion(){
   session.fractionParts??=fractionParts(session.answer,{mixed,completed:done});
   input=fractionAnswerMarkup(session.fractionParts,{mixed,done,correct:session.rows.at(-1)?.correct});
  }else if(!['drawing','plot','clock'].includes(q.format)&&!column&&!written)input=`<div class="answer-line">${q.unit==='£'?'<span class="unit">£</span>':''}<input class="answer-input ${q.format==='pair'||Number(q.answer)>9999?'wide':''} ${done?(session.rows.at(-1).correct?'correct':'incorrect'):''}" id="answer" aria-label="Your answer" inputmode="${q.format==='pair'||Number(q.answer)<0||String(q.answer).includes(':')?'text':q.format==='decimal'?'decimal':'numeric'}" autocomplete="off" maxlength="24" value="${esc(session.answer)}" placeholder="${q.format==='pair'?'(x, y)':'?'}" ${done?'disabled':''}>${q.unit&&q.unit!=='£'?`<span class="unit">${esc(q.unit)}</span>`:''}</div>`;
+ const story=contextDivision(q);
+ if(story){
+  if(!done)content+=divisionPaper(story,session.work);
+  else content+=`<p class="story-answer">${story.kind==='full'?'Full boxes only':story.kind==='needed'?'Boxes needed':story.kind==='vans'?'Vans needed':'Fraction'}</p>`;
+ }
  const coachButton=done||session.hintOpen?'':`<button class="coach-assist" type="button" data-action="ask-coach">${icon('whistle',17)} Ask Coach for help</button>`;
  const scratch=`<details class="scratch-paper" ${scratchOpen?'open':''}><summary>${icon('edit',16)} Working paper</summary><textarea id="scratch-work" maxlength="1000" aria-label="Working paper" placeholder="Write your working here…" ${done?'readonly':''}>${esc(session.scratch||'')}</textarea>${done?'':symbols('scratch-work',player().year)}</details>`;
  let tail='',dockCaption='',dockResult='',dockNext='Next shot',dockAnnouncement='';
@@ -467,7 +473,7 @@ function renderQuestion(){
  const coachLabel=isCheck?'Skill check':reason==='review'?'Recall':reason==='repair'?'Second chance':session.selection.label;
  const checkTarget=skillById(session.selection.coachFor);
  const coachLine=reason==='transfer'?session.selection.detail:checkTarget?`Helps with ${shortTitle(checkTarget).toLowerCase()}`:reason==='repair'?'New question, same skill':`Coach picked ${skill.title.toLowerCase()}`;
- host.innerHTML=`<div class="q-toolbar"><span class="q-label ${isCheck?'skill-check':reason==='repair'?'replay':''}">${icon('whistle',13)}${esc(coachLabel)}</span><div class="q-toolbar-actions">${coachButton}</div></div><form id="answer-form" novalidate>${reason==='ease'?'<p class="adapt-note">A smaller step first. Build confidence, then try the original skill again.</p>':''}${content}${!done&&session.hintOpen?hintPanel(q,player(),session.cueChoice):''}${input}<div id="answer-error" class="field-error" role="alert"></div>${tail}</form>${!session.manual?`<p class="coach-selection" title="${esc(session.selection.detail||'')}">${icon('whistle',14)} ${esc(coachLine)}</p>`:''}`;
+ host.innerHTML=`<div class="q-toolbar"><span class="q-label ${isCheck?'skill-check':reason==='repair'?'replay':''}">${icon('whistle',13)}${esc(coachLabel)}</span><div class="q-toolbar-actions">${coachButton}</div></div><form id="answer-form" novalidate>${reason==='ease'?'<p class="adapt-note">A smaller step first. Build confidence, then try the original skill again.</p>':''}${content}${!done&&session.hintOpen?(story?guidedDivision(story,session.work):hintPanel(q,player(),session.cueChoice)):''}${input}<div id="answer-error" class="field-error" role="alert"></div>${tail}</form>${!session.manual?`<p class="coach-selection" title="${esc(session.selection.detail||'')}">${icon('whistle',14)} ${esc(coachLine)}</p>`:''}`;
  const typed=!options&&!['drawing','angle','plot','clock'].includes(q.format);
  updateKeypad({typed,done,choices:!!options,symbols:questionPadSymbols(q),caption:dockCaption,resultLabel:dockResult,nextLabel:dockNext,working:done&&!last.correct,announce:touchMatch.matches?dockAnnouncement:''});
  applyAccessPreferences();
@@ -772,6 +778,11 @@ function editPadField(field,key,roll=false){
  field.dispatchEvent(new Event('input',{bubbles:true}));
 }
 function pressKeypad(key){
+ if(key==='shoot'&&session?.phase==='question'&&lastPadField?.isConnected&&lastPadField.closest('.division-practice')){
+  if(session?.hintOpen)document.querySelector('[data-action=check-division]')?.click();
+  else ($('#answer')||$('#fraction-numerator'))?.focus();
+  return;
+ }
  if(key==='shoot'){($('#answer-form')||$('#world-answer-form'))?.requestSubmit();return;}
  if(!session){
   const field=$('#world-answer-form input');
@@ -780,6 +791,9 @@ function pressKeypad(key){
  }
  if(session.paused||session.phase!=='question')return;
  const selected=lastPadField?.isConnected&&!lastPadField.disabled?lastPadField:null;
+ if(selected?.matches('.division-practice .work-note')){
+  editPadField(selected,key,true);return;
+ }
  if(session.fractionParts){
   const field=selected?.matches('[data-fraction-part]')?selected:$('#fraction-whole')||$('#fraction-numerator');
   if(field)editPadField(field,key);
@@ -947,6 +961,16 @@ function handleClick(event){const b=event.target.closest('[data-action]');if(!b|
  case 'result-clubs':{result=null;navigate('locker');viewClubOffers(player());save();openDialog(clubJourneyView(player()));break;}
  case 'news-locker':closeDialog();navigate('locker');break;
  case 'plot-point':if(session&&session.phase==='question'){const point=[Number(b.dataset.x),Number(b.dataset.y)],index=session.drawing.findIndex(p=>p[0]===point[0]&&p[1]===point[1]);if(index>=0)session.drawing.splice(index,1);else if(session.drawing.length<session.q.answer.length)session.drawing.push(point);saveRound();renderQuestion();$(`[data-action="${b.dataset.action}"][data-x="${point[0]}"][data-y="${point[1]}"]`)?.focus({preventScroll:true});}break;
+ case 'check-division':{
+  const task=session&&contextDivision(session.q);
+  if(!task||!session.hintOpen||session.phase!=='question')break;
+  const next=stepHelp(task,session.work);
+  $('#division-tip').textContent=next.text;
+  const target=next.key?document.querySelector('[data-work="'+next.key+'"]'):$('#answer')||$('#fraction-numerator');
+  target?.focus({preventScroll:true});target?.select();
+  target?.scrollIntoView({block:'nearest'});
+  break;
+ }
  case 'ask-coach':coachHint();break;
  case 'cue-choice':coachHint(Number(b.dataset.choice));break;
  case 'reveal-working':submit(null,true);break;
@@ -1059,7 +1083,11 @@ function handleClick(event){const b=event.target.closest('[data-action]');if(!b|
    if($('#block-picker'))$('#block-picker').hidden=w;
    return;
   }if(el.matches('[data-training-timer]')){const p=player();if(!p)return;setTrainingTimer(p,Number(el.value));const status=$('[data-timer-status]');if(status)status.textContent=`Match timer saved: ${timerLabel(p.trainingSeconds)}.`;toast(`Match timer: ${timerLabel(p.trainingSeconds)}${draftRounds.has(p.id)?'. Your saved match is updated too.':'.'}`);return;}if(el.dataset.practical){const p=data.profiles.find(p=>p.id===el.dataset.profile);if(p){p.practical[el.dataset.practical]=el.checked;save();}return;}if(['kit-hair','kit-pattern','kit-hair-colour','kit-skin','kit-trim','kit-theme'].includes(el.id)){const p=player();if(!p)return;const value=el.value,slot=({'kit-hair':'hair','kit-pattern':'pattern','kit-hair-colour':'hairColour','kit-skin':'skin','kit-trim':'trim','kit-theme':'theme'})[el.id];if(slot==='skin'&&Object.hasOwn(SKIN_TONES,value))p.look.skin=value;else if(!setAppearanceChoice(p,slot,value)){el.value=p.look[slot];toast('Buy this item in the Shop first.');return;}save();render();if($('#appearance-preview'))$('#appearance-preview').innerHTML=avatarSVG(p,{size:155});}if(el.id==='kit-number'){const n=Number(el.value);if(Number.isInteger(n)&&n>=1&&n<=99){player().look.number=n;save();render();if($('#appearance-preview'))$('#appearance-preview').innerHTML=avatarSVG(player(),{size:155});}else{el.value=player().look.number;toast('Choose a number from 1 to 99.');}}if(el.id==='kit-position'&&POSITIONS.includes(el.value)){player().look.position=el.value;save();render();if($('#appearance-preview'))$('#appearance-preview').innerHTML=avatarSVG(player(),{size:155});}if(el.id==='unit-year'){year=Number(el.value);domain='all';search='';render();$('#unit-year')?.focus({preventScroll:true});return;}if(el.id==='league-year'){leagueYear=Number(el.value);render();}if(el.id==='dyslexia-setting'){data.settings.dyslexia=el.checked;save();applyAccessPreferences();}if(['player-position','player-skin'].includes(el.id))profilePreview();if(session&&['clock-hour','clock-minute'].includes(el.id)){session.clockHour=Number($('#clock-hour').value);session.clockMinute=Number($('#clock-minute').value);const current=$('.math-visual',$('#question-host'));if(current){const holder=document.createElement('div');holder.innerHTML=diagram(session.q.visual,{hour:session.clockHour,minute:session.clockMinute});current.replaceWith(holder.firstElementChild);}saveRound();}if(event.target.id==='reduce-motion'){data.settings.reduceMotion=event.target.checked;document.body.classList.toggle('reduce-motion',event.target.checked);save();}if(event.target.id==='import-file'){const file=event.target.files?.[0];if(file)restoreFile(file);event.target.value='';}});
- document.addEventListener('keydown',event=>{const container=modalRoot.firstChild?modalRoot:session?.paused?$('.paused'):null;if(container){if(event.key==='Escape'&&container===modalRoot){event.preventDefault();closeDialog();return;}if(event.key==='Tab'){const controls=$$('button:not([disabled]),input:not([hidden]):not([disabled]),select,textarea,summary,a[href],[tabindex="0"]',container).filter(e=>e.offsetParent!==null);const first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}return;}if(handleTouchAnswerKey(event))return;if(session&&!session.paused){if(event.key==='Escape'){event.preventDefault();pause();return;}if(event.key==='Enter'&&event.repeat){event.preventDefault();return;}if(event.key==='Enter'&&session.phase==='feedback'&&!event.target.closest('button,summary,a,input,textarea,select')){event.preventDefault();nextQuestion();return;}if(event.target.classList?.contains('column-digit')){const i=Number(event.target.dataset.digit);if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();$(`#digit-${i+(event.key==='ArrowLeft'?-1:1)}`)?.focus();}if(event.key==='Backspace'&&event.target.value===''){event.preventDefault();$(`#digit-${i+1}`)?.focus();}}}});
+ document.addEventListener('keydown',event=>{
+ if(event.key==='Enter'&&event.target.closest('.division-practice')&&event.target.matches('.work-note')){
+  event.preventDefault();pressKeypad('shoot');return;
+ }
+ const container=modalRoot.firstChild?modalRoot:session?.paused?$('.paused'):null;if(container){if(event.key==='Escape'&&container===modalRoot){event.preventDefault();closeDialog();return;}if(event.key==='Tab'){const controls=$$('button:not([disabled]),input:not([hidden]):not([disabled]),select,textarea,summary,a[href],[tabindex="0"]',container).filter(e=>e.offsetParent!==null);const first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}return;}if(handleTouchAnswerKey(event))return;if(session&&!session.paused){if(event.key==='Escape'){event.preventDefault();pause();return;}if(event.key==='Enter'&&event.repeat){event.preventDefault();return;}if(event.key==='Enter'&&session.phase==='feedback'&&!event.target.closest('button,summary,a,input,textarea,select')){event.preventDefault();nextQuestion();return;}if(event.target.classList?.contains('column-digit')){const i=Number(event.target.dataset.digit);if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();$(`#digit-${i+(event.key==='ArrowLeft'?-1:1)}`)?.focus();}if(event.key==='Backspace'&&event.target.value===''){event.preventDefault();$(`#digit-${i+1}`)?.focus();}}}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&session&&!session.paused)pause();});
  touchMatch.addEventListener('change',()=>{
   if(session&&!session.paused){renderQuestion();updateLive();}

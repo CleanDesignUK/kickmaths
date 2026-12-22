@@ -1,3 +1,4 @@
+import {contextDivision,contextLesson} from './context-division.mjs?v=8.6.3';
 import {explainQuantity} from "./explanations.mjs?v=8.6.0";
 import {esc,mathText} from './visuals.mjs?v=8.6.0';
 import {workedMarkup} from './experience.mjs?v=8.6.0';
@@ -77,6 +78,7 @@ export function lesson(q,p={}){
    `Each circle has ${q.answer}. Take one circle.`
   ],Array(parts).fill(q.answer).join(' + ')+' = '+total,counterGroups(parts,q.answer));
  }
+ const story=contextDivision(q);if(story)return contextLesson(story);
  const quantity=explainQuantity(q,year);if(quantity)return quantity;
  const expr=String(q.expression||'').replaceAll(',',''),ans=q.answer;
  const nums=(expr.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
@@ -233,18 +235,6 @@ export function lesson(q,p={}){
  if(id==='share6'||id==='ratio6'){
   const share=id==='share6',red=share?b:a,blue=share?c:b,parts=red+blue,unit=share?a/parts:c/red;
   return model('Find the value of one part',[share?`${red} + ${blue} = ${parts} equal parts.`:`${red} red ${red===1?'part is':'parts are'} worth ${c}.`,`One part is ${share?a:c} ÷ ${share?parts:red} = ${unit}.`,`${share?red:blue} × ${unit} = ${ans}.`],`${red*unit} + ${blue*unit} = ${parts*unit}`,strip(parts,red,unit));
- }
- if(id==='division5'&&q.prompt.includes('Vans')){
-  const full=Math.floor(a/b),left=a%b;
-  return model('Do all the players have a seat?',[
-   `${full} full vans seat ${full} × ${b} = ${full*b} players.`,
-   `${a} − ${full*b} = ${left} still waiting.`,
-   left?`Take one more van. ${full} + 1 = ${ans}.`:`Everyone fits into ${full} vans.`
-  ],`${ans} vans have ${ans*b} seats, enough for ${a} players.`);
- }
- if(id==='contextDiv5'||id==='remainder6'&&q.prompt.includes('boxes')){
-  const quotient=Math.floor(a/b),remainder=a%b;
-  return model('What happens to the leftover balls?',[`${quotient} × ${b} = ${quotient*b} balls in full boxes.`,`${a} − ${quotient*b} = ${remainder} left over.`,q.prompt.includes('full')?`Only count filled boxes. There are ${quotient}.`:`The remaining ${remainder} need one extra box. ${quotient} + 1 = ${ans}.`]);
  }
  if(id==='area6')return model('Use the perpendicular height',[`The base is ${a} cm. The height meets the base at a right angle.`,`${a} × ${b} = ${a*b} cm²`,q.visual.triangle?`Two identical triangles make a parallelogram. Halve the area: ${a*b} ÷ 2 = ${ans} cm².`:`Sliding the end across gives a rectangle of area ${ans} cm².`]);
  if(id==='decimalCalc5')return model('Line up the decimal points',['Write both amounts in hundredths.',...q.hint,`Divide the result by 100 to give ${Number(ans).toFixed(2)}.`]);

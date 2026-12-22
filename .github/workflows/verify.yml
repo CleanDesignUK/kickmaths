@@ -26,5 +26,11 @@ jobs:
         run: npm run build:worker
       - name: Verify learning, scoring, reports and site
         run: npm test
+      - name: Replay division as a pupil on mobile and desktop
+        run: |
+          python3 -m venv "$RUNNER_TEMP/coach-qc"
+          "$RUNNER_TEMP/coach-qc/bin/pip" install playwright==1.55.0
+          export CHROMIUM="$(command -v google-chrome)"
+          "$RUNNER_TEMP/coach-qc/bin/python" scripts/check-division.py
       - name: Check generated pages match committed source
         run: git diff --exit-code -- dist
