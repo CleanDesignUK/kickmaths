@@ -30,7 +30,7 @@ test('every public page describes the free beta without advertising paid access 
  for(const page of pages){
   const html=read(`dist/${page.slug?`${page.slug}/`:''}index.html`);
   assert.match(html,/aria-label="Free beta"/,page.slug);
-  assert.match(html,/A paid version is coming soon\./,page.slug);
+  assert.match(html,/<strong>Free beta<\/strong> No card needed\./,page.slug);
   assert.doesNotMatch(html,/£\d|per pupil per year|priceCurrency|price-card|href="[^"]*pricing\//,page.slug);
   const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   for(const resource of data.filter(x=>x['@type']==='LearningResource'))assert.equal(resource.isAccessibleForFree,true,page.slug);

@@ -55,3 +55,33 @@ body.reading-mode{background:#fff4df;font-family:Arial,Verdana,sans-serif;letter
 .free-kick .fk-feedback{color:white;line-height:1.5;font-size:17px;margin:12px 0 6px}
 .free-kick .fk-next{width:100%;margin-top:6px}
 @media(prefers-reduced-motion:reduce){.fk-pitch.taken .fk-ball{transition:none}}
+
+/* Keep the visual alongside the current question even on small phones. */
+.free-kick{scroll-margin-top:1rem}
+.free-kick select{max-width:100%;font-size:1rem}
+.free-kick .fk-hint{margin-top:10px;color:#fff;border:1px solid #8ebca5;background:transparent}
+.free-kick .fk-review{width:100%;margin-top:10px;background:#ffe292}
+.free-kick .fk-model{padding:.6rem 0;line-height:1.4;color:#fff}
+.fk-dots{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px;width:min(85%,calc(var(--cols) * 16px));margin:0 auto 10px}
+.fk-dots i{aspect-ratio:1;border-radius:50%;box-sizing:border-box}
+.fk-dots .light{background:#dbfb78}
+.fk-dots .blue{background:#89deff;border-radius:3px}
+.fk-dots .empty{border:2px dashed white}
+.practice-links{display:flex;flex-wrap:wrap;gap:10px;margin:1rem 0}
+.practice-links a{display:flex;align-items:center;justify-content:center;border-radius:14px;background:#163e30;color:white;min-height:48px;padding:8px 16px;font-weight:750;text-decoration:none}
+.practice-links a:hover,.practice-links a:focus-visible{background:#dcf57c;color:#153d2d}
+.practice-links a:focus-visible{outline:3px solid currentColor}
+.practice-links a:first-child{background:#daf470;color:#173d2b}
+.fk-dots,.fk-dots i{flex:none}
+@media(max-width:510px){.practice-links a{width:100%}.free-kick .fk-pitch{height:157px}.free-kick .fk-targets{height:67px}.free-kick .fk-wall{bottom:41px}.free-kick label{display:grid;gap:.2rem}.free-kick .fk-question{font-size:1.5rem}}
+@media(max-width:740px){
+ .m-beta-banner{font-size:.9rem;padding:8px 12px;gap:2px 10px;margin:8px 0}
+ .m-beta-banner p{line-height:1.4}
+ .m-hero{padding:24px 0;gap:16px}
+ .m-hero h1{margin:12px 0}
+ .m-hero>div>p{margin:8px 0;line-height:1.5}
+ .m-hero .hero-tagline{display:none}
+ .m-hero-actions{gap:9px;margin-top:14px}
+ .m-section#free-kick{padding-top:12px}
+ #free-kick .m-prose{line-height:1.5}
+}

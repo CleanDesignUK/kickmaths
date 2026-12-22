@@ -3,9 +3,9 @@ export const MEASUREMENT_ID='G-5226JP5Y9R';
 export const PRIVACY_KEY='kickmaths.cookies.v2';
 export const USAGE_VERSION='8.6.0';
 const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',personalization_storage:'denied'};
-const events=new Set(['tutor_whatsapp_click','tutor_enquiry_click','game_open','game_start','game_resume','game_complete','game_save','player_active','demo_answer']);
+const events=new Set(['free_kick_start','free_kick_complete','tutor_whatsapp_click','tutor_enquiry_click','game_open','game_start','game_resume','game_complete','game_save','player_active','demo_answer']);
 const types=new Set(['warmup','coach','practice','tables','written','promotion','progress_check','coach_drill']);
-const paths=new Set(['primary-maths-tutors','','play','parents','teachers','beta','about','contact','privacy','accessibility','curriculum','how-it-works','times-tables','number-bonds','column-addition','column-subtraction','fractions','dyslexia-friendly-maths']);
+const paths=new Set(['primary-maths-wales','primary-maths-tutors','','play','parents','teachers','beta','about','contact','privacy','accessibility','curriculum','how-it-works','times-tables','number-bonds','column-addition','column-subtraction','fractions','dyslexia-friendly-maths']);
 
 export function readPrivacyChoice(storage){
  try{
@@ -135,6 +135,10 @@ export const privacyChoice=()=>current()?.getChoice()||null;
 export const setPrivacyChoice=value=>current()?.setChoice(value)||null;
 export const recordUsageMatch=(name,round)=>current()?.match(name,round);
 export const recordPlayerActive=()=>current()?.answered();
+export function recordFreeKick(name){
+ if(name==='free_kick_start'||name==='free_kick_complete')return current()?.track(name);
+ return false;
+}
 export function recordDemoAnswer(){current()?.track('demo_answer');current()?.answered();}
 
 export function usageSettingsMarkup(){
