@@ -26,11 +26,11 @@ test('the launch website has valid routes, KickMaths metadata and no old brand a
  for(const slug of ['about','contact','beta','dyslexia-friendly-maths'])assert.ok(pages.some(p=>p.slug===slug));
 });
 
-test('every public page describes the free beta without advertising paid access or old prices',()=>{
+test('every public page describes free access without advertising old prices',()=>{
  for(const page of pages){
   const html=read(`dist/${page.slug?`${page.slug}/`:''}index.html`);
-  assert.match(html,/aria-label="Free beta"/,page.slug);
-  assert.match(html,/<strong>Free beta<\/strong> No card needed\./,page.slug);
+  assert.match(html,/aria-label="Free practice"/,page.slug);
+  assert.match(html,/<strong>Free to play\.<\/strong> No card needed\./,page.slug);
   assert.doesNotMatch(html,/£\d|per pupil per year|priceCurrency|price-card|href="[^"]*pricing\//,page.slug);
   const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   for(const resource of data.filter(x=>x['@type']==='LearningResource'))assert.equal(resource.isAccessibleForFree,true,page.slug);
@@ -43,7 +43,7 @@ test('every public page describes the free beta without advertising paid access 
  assert.match(beta,/No payment or activation code is needed/);
  assert.ok(beta.includes(FEEDBACK_FORM_URL));
  const social=read('dist/assets/kickmaths-beta-social.svg');
- assert.match(social,/Free beta/);assert.doesNotMatch(social,/£\d/);
+ assert.match(social,/Free for families and schools/);assert.doesNotMatch(social,/£\d/);
 });
 
 test('old pricing links lead to free beta information and do not remain in the sitemap',()=>{
@@ -78,4 +78,11 @@ test('audio is removed from game controls and old sound settings cannot re-enabl
  const restored=validateImport(structuredClone(backup));
  assert.deepEqual(restored.settings,{dyslexia:true,reduceMotion:true});
  assert.equal(restored.profiles[0].name,'Legacy reader');
+});
+
+test('no future pricing claims in public copy, structured data, game or share artwork',()=>{
+ const files=pages.map(({slug})=>'dist/'+(slug?slug+'/':'')+'index.html');
+ files.push('dist/play/index.html','dist/app.mjs','dist/pricing/index.html','dist/marketing-pages.json','dist/assets/kickmaths-social.svg','dist/assets/kickmaths-beta-social.svg');
+ for(const path of files)assert.doesNotMatch(read(path),/paid (?:version|tier|plan|access)|during beta|pricing and launch|free forever|always (?:be )?free/i,path);
+ for(const route of ['teachers','parents','beta'])assert.match(read('dist/'+route+'/index.html'),/href="\.\.\/(?:number-bonds|times-tables)\/#shots"/);
 });

@@ -2,14 +2,14 @@
 
 22 November 2026
 
-## Current product decision
+## Access policy updated 22 December 2026
 
-Launch the current game as a free beta for families and schools. A paid version is coming soon. Payment work is paused; no purchase, annual subscription, activation code or published future price is part of this release.
+The game is free for families and schools. Describe current access without predicting future pricing.
 
 ## Public changes
 
 - Replace Pricing navigation with Free beta and publish /beta/ with getting-started, local-progress and feedback information.
-- Replace all public annual prices in the homepage, parent, school, about and contact copy. Shared headers, footers and calls to action describe the free beta and upcoming paid version.
+- Replace all public annual prices in the homepage, parent, school, about and contact copy. Shared headers, footers and calls to action describe free access.
 - Remove paid Offers metadata and mark learning resources and the app accessible for free. Use beta copy in relevant descriptions and FAQs.
 - Redirect /pricing/ to /beta/, with a usable fallback link and noindex metadata. Only /beta/ is included in the sitemap.
 - Update editable and JPEG social sharing artwork. A new beta image filename avoids requesting an old cached price image; the original image URL also serves the updated artwork.

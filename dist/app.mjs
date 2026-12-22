@@ -169,7 +169,7 @@ function header(hasMenu,isPicker=false){
  </header>`;
 }
 function footer(){
- return `<footer class="footer arcade-footer"><span>${icon('shield',13)} Saved on this device</span>${groupBrandMarkup()}<div><a href="../beta/">Free beta</a><a href="../parents/">Parents</a><a href="../teachers/">Teachers</a><button class="text-btn" data-action="nav" data-view="coach">Settings ${icon('settings',16)}</button></div></footer>`;
+ return `<footer class="footer arcade-footer"><span>${icon('shield',13)} Saved on this device</span>${groupBrandMarkup()}<div><a href="../beta/">Getting started</a><a href="../parents/">Parents</a><a href="../teachers/">Teachers</a><button class="text-btn" data-action="nav" data-view="coach">Settings ${icon('settings',16)}</button></div></footer>`;
 }
 function parkMatch(){
  if(!session||conflict)return;
@@ -195,7 +195,7 @@ function render(){
  const pages={players:playersPage,home:homePage,tables:()=>tablesView(player(),gym),syllabus:syllabusPage,written:writtenPage,world:worldPage,stats:statsPage,coach:coachPage,locker:()=>lockerView(player(),shopSlot),league:()=>leagueView(data,player(),leaguePeriod,leagueYear)};
  const resume=savedRound();
  const ribbon=resume&&hasMenu?`<aside class="resume-ribbon"><div>${icon('ball',20)} <b>Match saved</b><small>${resume.attempts}/${resume.target} played</small></div><button class="btn lime" data-action="resume-saved">Resume ${icon('play',17)}</button></aside>`:'';
- app.innerHTML=`<div class="shell arcade-shell">${header(hasMenu,content==='players')}<main id="main" class="${content==='players'?'welcome':'page'} arcade-page" tabindex="-1">${storageWarning?`<div class="storage-warning" role="alert">${esc(storageWarning)}${protectedData?'<button type="button" class="btn white" data-action="raw-backup">Download original</button><button type="button" class="btn white" data-action="import">Restore backup</button>':''}</div>`:''}${['players','home'].includes(content)?`<aside class="game-beta-notice" aria-label="Free beta"><p><strong>Free beta</strong> No payment or activation code needed.</p><a href="../beta/">About the beta</a></aside>`:''}${ribbon}${(pages[content]||playersPage)()}</main>${footer()}</div>`;
+ app.innerHTML=`<div class="shell arcade-shell">${header(hasMenu,content==='players')}<main id="main" class="${content==='players'?'welcome':'page'} arcade-page" tabindex="-1">${storageWarning?`<div class="storage-warning" role="alert">${esc(storageWarning)}${protectedData?'<button type="button" class="btn white" data-action="raw-backup">Download original</button><button type="button" class="btn white" data-action="import">Restore backup</button>':''}</div>`:''}${['players','home'].includes(content)?`<aside class="game-beta-notice" aria-label="Free practice"><p><strong>Free to play.</strong> No payment or activation code needed.</p><a href="../beta/">How to start</a></aside>`:''}${ribbon}${(pages[content]||playersPage)()}</main>${footer()}</div>`;
  applyAccessPreferences();
 }
 function playersPage(){return pickerView(data,firstShot);}
