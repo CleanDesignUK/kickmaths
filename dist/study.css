@@ -168,3 +168,8 @@ body:has(#scratch-work:focus) #keypad{display:none}
 .counter-groups{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .counter-groups span{display:grid;grid-template-columns:repeat(3,12px);gap:4px;padding:10px;border-radius:18px;border:2px solid #33816f;background:#effaf6}
 .counter-groups i{width:12px;height:12px;background:#195a77;border-radius:50%}
+.division-practice{max-width:100%;margin:10px auto;padding:10px 4px;background:#f3f8f5;border-radius:14px;color:#173a35;text-align:center}
+.division-practice .worksheet-caption{max-width:36ch;margin:6px auto;line-height:1.4}
+.division-practice .method-board{margin:8px auto}
+.story-answer{font-weight:700;text-align:center;color:#214136;margin:12px 0 5px}
+#division-tip{font-size:17px;line-height:1.45}

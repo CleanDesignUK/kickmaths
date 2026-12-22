@@ -11,6 +11,8 @@ export function writtenAllowance(question) {
   if (question.key?.startsWith('column')) {
     return Math.max(String(question.a).length, String(question.b).length) > 3 ? 45 : 30;
   }
+  if(question.skillId==='contextDiv5'||question.skillId==='division5'&&question.prompt?.includes('Vans'))return 45;
+  if(question.skillId==='remainder6')return 60;
   const task = writtenTask(question);
   if (!task) return 0;
   return task.type === 'long-division' || task.type === 'multiply' && task.b >= 10 ? 60 : 45;
@@ -178,14 +180,17 @@ function divisionRows(model, notes, done) {
   }).join('');
 }
 
-export function divisionWorkspace(task, {entered = [], notes = {}, done = false, remainder = ''} = {}) {
+export function divisionWorkspace(task, {entered = [], notes = {}, done = false, remainder = '', practice = false} = {}) {
   const model = divisionWorking(task.a, task.b, task.decimalPlaces || 0);
   const width = model.digitText.length, dp = model.decimalPlaces;
   const short = task.type === 'short-division';
-  const quotient = row(width, answerDigits(width, entered, done, 'Quotient', model.rawQuotient, model.steps[0].index, dp), 'quotient-row', '', dp);
+  const fields=practice?Array.from({length:width},(_,i)=>i<model.steps[0].index?'<span></span>':
+    noteField('story-'+i,'Quotient '+placeName(width-i-1)+' column',notes['story-'+i],done)):
+    answerDigits(width, entered, done, 'Quotient', model.rawQuotient, model.steps[0].index, dp);
+  const quotient = row(width,fields,'quotient-row','',dp);
   const dividend = short ? shortDividend(model, notes, done) : row(width, digits(model.digitText,width), 'dividend-row', String(task.b), dp);
-  const remainderField = !dp ? `<label class="remainder-field">Remainder <input class="work-note" id="division-remainder" data-remainder inputmode="numeric" maxlength="2" placeholder="0" aria-label="Remainder" value="${esc(remainder)}" ${done?'disabled':''}></label>` : '';
-  return `<div class="method-board arithmetic-paper division-board ${task.type}" style="--board-places:${width};--decimal-slots:${dp?1:0}" aria-label="${model.title} workspace"><div class="quotient-line">${quotient}</div>${dividend}${short?'':divisionRows(model, notes, done)}${remainderField}</div><p class="worksheet-caption">${dp?'Keep the decimal point above the decimal point.':short?'Work left to right. Carry small remainders beside the next digit; put any leftover in Remainder.':'Divide, multiply, subtract, bring down. Put any leftover in Remainder.'}</p>`;
+  const remainderField = practice?`<label class="remainder-field">Remainder ${noteField('story-rem','Division remainder',notes['story-rem'],done,short?1:2)}</label>`:!dp ? `<label class="remainder-field">Remainder <input class="work-note" id="division-remainder" data-remainder inputmode="numeric" maxlength="2" placeholder="0" aria-label="Remainder" value="${esc(remainder)}" ${done?'disabled':''}></label>` : '';
+  return `<div class="method-board arithmetic-paper division-board ${task.type}" style="--board-places:${width};--decimal-slots:${dp?1:0}" aria-label="${model.title} workspace"><div class="quotient-line">${quotient}</div>${dividend}${short?'':divisionRows(model, notes, done)}${remainderField}</div><p class="worksheet-caption">${practice?'Work from left to right. Write the result above the line, then answer the question below.':dp?'Keep the decimal point above the decimal point.':short?'Work left to right. Carry small remainders beside the next digit; put any leftover in Remainder.':'Divide, multiply, subtract, bring down. Put any leftover in Remainder.'}</p>`;
 }
 
 export function multiplicationSolution(model) {
