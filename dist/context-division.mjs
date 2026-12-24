@@ -1,4 +1,4 @@
-import {divisionWorking,divisionSolution,divisionWorkspace} from './written-work.mjs?v=8.6.3';
+import {divisionWorking,divisionSolution,divisionWorkspace} from './written-work.mjs?v=8.6.4';
 import {esc} from './visuals.mjs?v=8.6.0';
 
 // Keep the computed quotient separate from the answer to the story.
@@ -18,19 +18,24 @@ function start({a,b,model}){
  return (prefix?`${prefix} is smaller than ${b}, so start with ${current}. `:'')+`How many groups of ${b} fit into ${current}?`;
 }
 function transition({remainder,bring},short){
+ if(!remainder)return `Nothing is left over. Move to the next digit, ${bring}.`;
  if(short)return `Exchange ${remainder} for ${10*remainder} in the next column. Add the ${bring} to make ${10*remainder+bring}.`;
  return `Bring down ${bring} beside the remainder ${remainder} to make ${10*remainder+bring}.`;
 }
+export function integerDivisionLesson(a,b){
+ return contextLesson({a,b,model:divisionWorking(a,b),kind:'calculation'});
+}
 export function contextLesson(task){
  const {model,a,b,kind}=task,{quotient:n,remainder:r}=model;
- const steps=[kind==='fraction'?`Divide ${a} by ${b} to find the whole part.`:
+ const steps=[kind==='calculation'?`Work out ${a} ÷ ${b}. Start on the left.`:kind==='fraction'?`Divide ${a} by ${b} to find the whole part.`:
   `There are ${a} ${kind==='vans'?'players':'balls'} and ${b} per ${kind==='vans'?'van':'box'}. Work out ${a} ÷ ${b}.`];
  for(const [i,s] of model.steps.entries()){
   const place=['ones','tens','hundreds','thousands'][model.digitText.length-s.index-1];
-  steps.push(`${i?transition(model.steps[i-1],b<10):start(task)} ${s.current} ÷ ${b} = ${s.digit} remainder ${s.remainder}. Write ${s.digit} in the ${place} column. ${s.digit} × ${b} = ${s.product}, so ${s.current} − ${s.product} = ${s.remainder}.`);
+  steps.push(`${i?transition(model.steps[i-1],b<10):start(task)} ${s.current} ÷ ${b} = ${s.digit} remainder ${s.remainder}. Write ${s.digit} in the ${place} column.${s.digit===0?' No whole group fits here. Keep the zero as a placeholder.':''} ${s.digit} × ${b} = ${s.product}, so ${s.current} − ${s.product} = ${s.remainder}.`);
  }
  steps.push(`Read the top row. ${a} ÷ ${b} = ${n} remainder ${r}.`);
  let check=`${n} × ${b} + ${r} = ${a}`;
+ if(kind==='calculation')return {title:model.title,steps,check,visual:divisionSolution(model,{showCheck:false})};
  if(kind==='fraction')steps.push(`The remaining ${r} make ${r}/${b} of another group. Write ${n} as ${n*b}/${b}. Add ${r}/${b} to get ${a}/${b}.`);
  else if(kind==='full')steps.push(`There are ${n} full boxes. ${r?('The remaining '+r+(r===1?' ball cannot':' balls cannot')+' fill another box.'):'Nothing is left over.'}`);
  else {
@@ -38,7 +43,7 @@ export function contextLesson(task){
   steps.push(r?`The remaining ${r} ${vans?(r===1?'player needs':'players need'):(r===1?'ball needs':'balls need')} one more ${vans?'van':'box'}. ${n} + 1 = ${total} ${vans?'vans':'boxes'}.`:`Nothing is left over. Use ${n} ${vans?'vans':'boxes'}.`);
   if(vans)check+=`. ${total} vans have ${total*b} seats.`;
  }
- return {title:model.title+' · '+a+' ÷ '+b,steps,check,visual:divisionSolution(model)};
+ return {title:model.title+' · '+a+' ÷ '+b,steps,check,visual:divisionSolution(model,{showCheck:false})};
 }
 export function divisionPaper(task,work={},done=false){
  const {model,a,b,kind}=task;

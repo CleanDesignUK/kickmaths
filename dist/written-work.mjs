@@ -201,14 +201,15 @@ export function multiplicationSolution(model) {
   return `<div class="method-board arithmetic-paper multiply-board worked-board" style="--board-places:${width};--decimal-slots:${dp?1:0}" aria-label="Worked multiplication">${row(width,digits(String(model.a).padStart(dp+1,'0'),width),'','',dp)}${row(width,digits(model.b,width),'','×',dp).replace('method-decimal','method-decimal decimal-spacer')}${long?'<div class="method-rule"></div>'+partials:''}${row(width,digits(model.rawTotal,width),'method-answer','',dp)}${carries(long?model.sumCarries:model.partials[0].carries)}</div><p class="worksheet-caption">${long?'Multiply by the ones, then the tens. Add the two rows.':'Multiply from the right. Carry to the next column.'}</p>`;
 }
 
-export function divisionSolution(model) {
+export function divisionSolution(model, {showCheck = true} = {}) {
   const width = model.digitText.length;
   const dp = model.decimalPlaces || 0;
   const short = model.divisor < 10;
   const quotient = row(width, digits(String(model.rawQuotient).padStart(dp+1,'0'),width), 'quotient-row', '', dp);
   const remainder = model.remainder ? `<span class="remainder-field" aria-label="Remainder ${model.remainder}">r ${model.remainder}</span>` : '';
   const dividend = short ? shortDividend(model) : row(width, digits(model.digitText,width), 'dividend-row', String(model.divisor), dp);
-  return `<div class="method-board arithmetic-paper division-board worked-board ${short?'short-division':'long-division'}" style="--board-places:${width};--decimal-slots:${dp?1:0}" aria-label="Worked ${model.title.toLowerCase()}"><div class="quotient-line">${quotient}${remainder}</div>${dividend}${short?'':divisionRows(model)}</div><p class="worksheet-caption">${mathText(`${model.quotient} × ${model.divisor}${model.remainder?` + ${model.remainder}`:''} = ${model.originalDividend}`)}</p>`;
+  const check = showCheck ? `<p class="worksheet-caption">${mathText(`${model.quotient} × ${model.divisor}${model.remainder?` + ${model.remainder}`:''} = ${model.originalDividend}`)}</p>` : '';
+  return `<div class="method-board arithmetic-paper division-board worked-board ${short?'short-division':'long-division'}" style="--board-places:${width};--decimal-slots:${dp?1:0}" aria-label="Worked ${model.title.toLowerCase()}"><div class="quotient-line">${quotient}${remainder}</div>${dividend}${short?'':divisionRows(model)}</div>${check}`;
 }
 
 // Shared by the match and its regression checks: working notes never form the answer.

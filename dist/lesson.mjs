@@ -1,4 +1,4 @@
-import {contextDivision,contextLesson} from './context-division.mjs?v=8.6.3';
+import {contextDivision,contextLesson,integerDivisionLesson} from './context-division.mjs?v=8.6.4';
 import {explainQuantity} from "./explanations.mjs?v=8.6.0";
 import {esc,mathText} from './visuals.mjs?v=8.6.0';
 import {workedMarkup} from './experience.mjs?v=8.6.0';
@@ -105,10 +105,11 @@ export function lesson(q,p={}){
     `Each group gets ${tens} + ${left/b} = ${ans}`
    ],`${ans} × ${b} = ${a}`,`<div class="split-board"><span>${first} ÷ ${b}</span><span>${left} ÷ ${b}</span></div>`);
   }
+  if(id==='division5'||id==='longDiv6')return integerDivisionLesson(a,b);
   if(id==='divide4'){
    const quotient=Math.floor(a/b),r=a%b,tens=quotient-quotient%10,ones=quotient%10;
    return model('Make groups by place value',[
-    ...(tens?[`${tens} groups take ${tens} × ${b} = ${tens*b}. That leaves ${a-tens*b}.`]:[]),
+    ...(tens?[`10 groups of ${b} use ${10*b}. Count in ${10*b}s without passing ${a}. ${Array.from({length:tens/10},(_,i)=>(i+1)*10*b).join(', ')}. That makes ${tens} groups.`,`${tens} groups take ${tens} × ${b} = ${tens*b}. That leaves ${a-tens*b}.`]:[]),
     `${a-tens*b} gives ${ones} ${ones===1?"group":"groups"} of ${b} with ${r} left.`,
     `In total there are ${quotient} full groups${r?' and '+r+' left over':''}.`
    ],`${quotient} × ${b} + ${r} = ${a}`,workedMarkup(q));

@@ -1,5 +1,5 @@
 import {explain,questionPool,skillById} from './engine.mjs?v=8.6.0';
-import {lesson} from './lesson.mjs?v=8.6.3';
+import {lesson} from './lesson.mjs?v=8.6.4';
 import {parentReport} from './parent-report.mjs?v=8.6.0';
 import {schoolPlan} from './school.mjs?v=8.6.0';
 import {stepFor,welsh} from './wales.mjs?v=8.6.0';
@@ -58,10 +58,10 @@ export function sheetItems(p,now=Date.now(),sample=false){
   const coach=lesson(q,p);
   let steps=q.key.startsWith('column')?columnSteps(q).map(s=>s.text):coach.steps.length?coach.steps:q.hint||[];
   const task=writtenTask(q);
-  if(task&&task.type!=='multiply'){
+  if(task&&task.type!=='multiply'&&!['division5','longDiv6'].includes(id)){
    const work=divisionWorking(task.a,task.b,task.decimalPlaces||0);
    steps=[...coach.steps,...work.steps.map(s=>`${s.current} ÷ ${task.b} = ${s.digit} remainder ${s.remainder}.`)];
-  }else if(task)steps=[...coach.steps,...(q.hint||[])];
+  }else if(task?.type==='multiply')steps=[...coach.steps,...(q.hint||[])];
   if(!steps.length&&q.op)steps=explain(q).steps;
   if(coach.visual.includes('ten-frame')){
    steps=steps.map(s=>s.replace('Add the blue counters','Count on '+(q.b??q.expression.split(' ')[2])).replace('Take away the crossed counters','Count back '+(q.b??q.expression.split(' ')[2])));

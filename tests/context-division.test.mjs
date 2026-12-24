@@ -70,3 +70,47 @@ test('zero quotient digits stay visible and exact fits need no extra box',()=>{
   assert.ok(m.steps.at(-1).includes(total+' boxes'));
  }
 });
+
+test('ordinary short and long division derive every digit before the inverse check',()=>{
+ for(const id of ['division5','longDiv6']){
+  const tasks=questionPool(id).filter(q=>q.expression.includes('÷'));
+  assert.ok(tasks.length);
+  for(const q of tasks){
+   const [a,b]=q.expression.split(' ÷ ').map(Number);
+   const m=lesson(q),n=Math.floor(a/b),r=a%b;
+   let left=a;
+   for(const [i,digit] of [...String(n)].entries()){
+    const scale=10**(String(n).length-i-1),current=Math.floor(left/scale);
+    left-=Number(digit)*b*scale;
+    const step=m.steps[i+1];
+    assert.ok(step?.includes(current+' ÷ '+b+' = '+digit+' remainder '+Math.floor(left/scale)),q.expression);
+    if(digit==='0')assert.match(step,/place holder|placeholder/);
+   }
+   assert.equal(left,r);
+   assert.equal(m.check,n+' × '+b+' + '+r+' = '+a);
+  }
+ }
+});
+test('6367 ÷ 9 explains why the zero belongs in the tens column',()=>{
+ const q=questionPool('division5').find(q=>q.expression==='6367 ÷ 9');
+ const m=lesson(q,{year:5});
+ assert.match(m.steps.join(' '),/63 ÷ 9 = 7 remainder 0.*6 ÷ 9 = 0 remainder 6.*0 in the tens column.*67 ÷ 9 = 7 remainder 4/);
+ assert.match(m.steps.at(-1),/707 remainder 4/);
+ assert.doesNotMatch(m.steps.join(" "),/Exchange 0 for 0/);
+});
+test('Coach counts groups of ten in Year 4 and saves the inverse check until after division',()=>{
+ const q=questionPool('divide4').find(q=>q.expression==='255 ÷ 9');
+ assert.match(lesson(q).steps.join(' '),/10 groups of 9 use 90.*90, 180.*20 groups.*75.*8 groups.*3 left/);
+ for(const q of [example,questionPool('division5').find(q=>q.expression==='6367 ÷ 9')]){
+  const m=lesson(q);
+  assert.ok(!m.visual.includes('worksheet-caption'));
+  assert.ok(m.check.includes('×'));
+ }
+});
+test('printed division solutions do not append a second copy of each step',async()=>{
+ const {sheetItems}=await import('../dist/worksheets.mjs');
+ for(const year of [5,6]){
+  const item=sheetItems({year},0,true).find(x=>['division5','longDiv6'].includes(x.id));
+  assert.match(item.steps.at(-1),/^Read the top row/);
+ }
+});
