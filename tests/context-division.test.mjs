@@ -107,3 +107,10 @@ test('Coach counts groups of ten in Year 4 and saves the inverse check until aft
   assert.ok(m.check.includes('×'));
  }
 });
+test('printed division solutions do not append a second copy of each step',async()=>{
+ const {sheetItems}=await import('../dist/worksheets.mjs');
+ for(const year of [5,6]){
+  const item=sheetItems({year},0,true).find(x=>['division5','longDiv6'].includes(x.id));
+  assert.match(item.steps.at(-1),/^Read the top row/);
+ }
+});
