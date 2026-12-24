@@ -1,5 +1,5 @@
 import {explain,questionPool,skillById} from './engine.mjs?v=8.6.0';
-import {lesson} from './lesson.mjs?v=8.6.3';
+import {lesson} from './lesson.mjs?v=8.6.4';
 import {parentReport} from './parent-report.mjs?v=8.6.0';
 import {schoolPlan} from './school.mjs?v=8.6.0';
 import {stepFor,welsh} from './wales.mjs?v=8.6.0';
