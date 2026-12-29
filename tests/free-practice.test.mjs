@@ -14,7 +14,11 @@ test('Five unique questions with three distinct valid choices, a correct model a
     assert.ok(q.options.every(n=>n>=0&&Number.isInteger(n)));
     assert.ok(q.options.includes(q.right));
     const size=q.rows*q.cols;
-    if(mode==='ten')assert.equal(q.right+q.filled,10);
+    if(mode==='ten'){
+     assert.equal(q.right+q.filled,10);
+     if(q.right===1)assert.match(q.method,/last gap\./);
+     if(q.filled>5 && q.right>1)assert.ok(q.method.includes(q.right+' gaps.'));
+    }
     else if(['half','quarter'].includes(mode))assert.equal(q.right*(mode==='half'?2:4),size);
     else assert.equal(q.right,size);
     assert.ok(q.method&&q.hint&&q.check);seen.add(q.n);

@@ -31,7 +31,7 @@ export function practiceSet(mode,r=Math.random){
    question:bond?n+' + ? = 10':(half?'½':'¼')+' of '+total+' = ?',
    rows:bond?2:d,cols:bond?5:n,split:1,filled:bond?n:undefined,
    hint:bond?'Count the empty spaces in the two rows of five.':'Share '+total+' equally between '+d+' rows. Count one row.',
-   method:bond?(n<5?'Fill the first row with '+(5-n)+' more. Add the second row of 5.':n===5?'One row of five is full. Fill the other row.':'The top row is full. There are '+(n-5)+' in the bottom row. Fill the '+right+' gaps.'):'Each of the '+d+' equal rows has '+right+'. One '+(half?'half':'quarter')+' of '+total+' is '+right+'.',
+   method:bond?(n<5?'Fill the first row with '+(5-n)+' more. Add the second row of 5.':n===5?'One row of five is full. Fill the other row.':'The top row is full. Count '+(n-5)+' in the bottom row. '+(right===1?'Fill the last gap.':'Fill the '+right+' gaps.')):'Each of the '+d+' equal rows has '+right+'. One '+(half?'half':'quarter')+' of '+total+' is '+right+'.',
    check:bond?'10 − '+n+' = '+right+'.':right+' × '+d+' = '+total+'.'};
  });
 }
