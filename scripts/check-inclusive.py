@@ -89,10 +89,15 @@ assert draft()['answer']=='3' and draft()['duration']==0 and not draft()['rows']
 print('Timeout retained unfinished work',flush=True)
 
 training('add10')
+# Keep the old tab's timer from autosaving while the new tab loads.
+# Otherwise the new tab can become stale before it even enters its answer.
+click('pause')
 tab=page.context.new_page()
 tab.goto(url)
 tab.locator('[data-action="resume"]').first.click()
 tab.locator('#answer').evaluate("e=>{e.value='7';e.dispatchEvent(new Event('input',{bubbles:true}))}")
+assert draft()['answer']=='7' and not tab.locator('#save-alert').count()
+# Simulate a late input event from the old draft.
 field('#answer','2')
 assert draft()['answer']=='7'
 page.locator('#save-alert').wait_for()
