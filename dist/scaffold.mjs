@@ -16,7 +16,7 @@ cue('odd2','Try making pairs. Is there one left over?');
 cue('threeAdd2','Can two of the numbers make a full ten? Add that pair first.');
 cue('stories1 stories2 calcProblem4','Draw the starting amount. Show what joins or leaves, one change at a time.');
 cue('related2','Use a fact you know with ones. What happens if each one becomes a ten?');
-cue('inverse2 inverse3 missing20','Try putting the gap back into the calculation. Both sides of the equals sign must have the same value.');
+cue('inverse2 inverse3','Try putting the gap back into the calculation. Both sides of the equals sign must have the same value.');
 cue('groups1 groups2 share1','Draw equal groups. Are you finding the total, the number of groups or the size of one group?');
 cue('fraction1 frac2 fracRead3','Count all the equal parts first. Then count just the coloured parts.');
 cue('fracAmount1 fracOf3 fracOf4 fracProblem3','Share the total into as many equal groups as the bottom number. How many groups does the top number ask for?');
@@ -98,6 +98,7 @@ export function promptFor(q,p={}){
   return 'Split the second number into its place values. Change one place at a time, starting with the largest part.';
  }
  if(/^count[34]$/.test(id)&&!e.includes('?'))return 'Which place changes by one? Check whether the question asks for more or less.';
+ if(id==='missing20')return firstStep(q,p).why;
  if(op==='missing−')return 'How far is it from the smaller number to the starting number? Count up to find the missing part.';
  if(op==='bond'||op==='missing+')return 'The two parts make one whole. Which part do you know? Count on from that part to the whole.';
  if(op==='place')return 'Start at the ones on the right. What is one unit worth in the green digit’s column?';
@@ -171,7 +172,13 @@ export function firstStep(q,p={}){
  }
  if(op==='×'&&q.a>1&&q.b>1)return make(`Start with ${q.b-1} groups of ${q.a}. What makes one more group?`,`Add ${q.a}`,'Add 1',`Each group contains ${q.a}. Adding one whole group changes the total by ${q.a}.`);
  if(op==='÷')return make('What calculation checks your answer?',`Answer × ${q.b}`,`Answer + ${q.b}`,'The number of groups times the group size gives the starting total.');
- if(op==='bond'||op==='missing+'||id==='missing20')return make('Which number is the whole?','The total','The missing part','The two parts together give the total. Count from the known part up to the total.');
+ if(id==='missing20'){
+  const ask='What does the question mark stand for?';
+  if(e.startsWith('? −'))return make(ask,'The start','What was taken away','Start with what is left. Add back what was taken away to find the start.');
+  if(e.includes('−'))return make(ask,'What was taken away','The start','Count up from what is left to the starting number. Count the jumps.');
+  return make(ask,'One part','The whole','Count on from the part you know to the total. Count the jumps.');
+ }
+ if(op==='bond'||op==='missing+')return make('Which number is the whole?','The total','The missing part','The two parts together give the total. Count from the known part up to the total.');
  if(/^fracCalc/.test(id)){
   const ds=[...e.matchAll(/\/(\d+)/g)].map(m=>m[1]);
   if(ds.length!==2)return;

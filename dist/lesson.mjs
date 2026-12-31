@@ -46,6 +46,14 @@ function partition(a,b,op,answer){
    return model('Bridge through a multiple of ten',[`Split ${b} into ${gap} and ${b-gap}.`,`${fmt(a)} ${op} ${gap} = ${fmt(mid)}`,`${fmt(mid)} ${op} ${b-gap} = ${fmt(answer)}`],check);
   }
   const ones=a%10;
+  if(add&&ones+b===10){
+   const tens=Math.floor(a/10);
+   return model('Make a new ten',[
+    `${ones} + ${b} = 10. Exchange 10 ones for 1 ten.`,
+    `You had ${tens} ${tens===1?'ten':'tens'}. Now you have ${tens+1} tens.`+(tens===9?' Exchange 10 tens for 1 hundred.':''),
+    `${fmt(a)} + ${b} = ${fmt(answer)}`
+   ],check);
+  }
   const tip=!add&&!ones?`Exchange one ten for 10 ones. 10 − ${b} = ${10-b}.`:
    `Start with the ones. ${ones} ${op} ${b} = ${add?ones+b:ones-b}.`;
   return model('Work with the ones',[tip,`${fmt(a)} ${op} ${b} = ${fmt(answer)}`],check);
@@ -70,6 +78,16 @@ export function lesson(q,p={}){
    share?`Each player has ${n} balls.`:count,
    ...(formal?[share?`${total} ÷ ${g} = ${n}`:`${g} × ${n} = ${total}`]:[])
   ],share?count:'Count each dot once.',counterGroups(g,n));
+ }
+ if(id==='missing20'){
+  const [left,op,right,,end]=q.expression.split(' ');
+  const start=op==='−'&&left==='?',take=op==='−'&&!start;
+  const a=Number(take?left:end),b=Number(take?end:left==='?'?right:left);
+  const sum=smallSum(a,b,start?'+':'−',q.answer,year);
+  const why=start?`There are ${a} left. To undo the subtraction, add back ${b}.`:
+   take?`You started with ${a}. Subtract the ${b} left to find how many were taken away.`:
+   `The whole is ${a}. Subtract the part you know, ${b}, to find the other part.`;
+  return model(start?'Find the starting number':'Find the missing part',[why,...sum.steps],q.expression.replace('?',String(q.answer)),sum.visual);
  }
  if(id==='fracAmount1'){
   const [,parts,total]=q.expression.match(/1\/(\d+) of (\d+)/).map(Number);
@@ -259,5 +277,7 @@ export function lesson(q,p={}){
 }
 export function lessonHTML(q,p){
  const m=lesson(q,p);
+ // The worked board already explains each exchange and ends with its own check.
+ if(q.key.startsWith('column'))return `<div class="lesson-guide"><h4>${esc(m.title)}</h4><p>${mathText(m.steps[0])}</p>${m.visual}</div>`;
  return `<div class="lesson-guide"><h4>${esc(m.title)}</h4>${m.visual}<ol>${m.steps.map(s=>`<li>${mathText(s)}</li>`).join('')}</ol>${m.check?`<p><b>Check</b> ${mathText(m.check)}</p>`:''}</div>`;
 }

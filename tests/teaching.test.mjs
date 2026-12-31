@@ -172,3 +172,40 @@ test('successful Year 6 Coach matches vary the challenge and do not loop on earl
  }
  assert.ok(prior<24,prior);assert.ok(challenges.size>=4);
 });
+
+test('missing numbers distinguish the starting whole from a missing part in every layout',()=>{
+ const layouts=new Set();
+ for(const q of pool('missing20')){
+  const [left,op,right,,end]=q.expression.split(' ');
+  const start=left==='?'&&op==='−',subtract=op==='−';
+  layouts.add(op+left.startsWith('?'));
+  const step=firstStep(q,{year:1}),m=lesson(q,{year:1});
+  assert.equal(step.choices[step.correct],start?'The start':subtract?'What was taken away':'One part',q.expression);
+  assert.match(step.why,start?/add back/i:/count|subtract/i);
+  assert.equal(m.check,q.expression.replace('?',String(q.answer)));
+  const part=Number(left==='?'?right:left);
+  const expected=start?Number(end)+part:subtract?part-Number(end):Number(end)-part;
+  assert.equal(q.answer,expected);
+  assert.ok(m.steps.at(-1).endsWith('= '+expected));
+  assert.ok(!answerMatches(q,String(expected+1)));
+ }
+ assert.equal(layouts.size,4);
+});
+
+test('undoing subtraction starts with the amount left and shows how to cross ten',()=>{
+ const q=pool('missing20').find(q=>q.expression==='? − 6 = 13'),p={year:1};
+ assert.doesNotMatch(hintPanel(q,p)+promptFor(q,p),/19|up to the total/);
+ assert.match(lesson(q,p).steps.join(' '),/13.*add back 6.*13 \+ 6 = 19/i);
+ const bridge=pool('missing20').find(q=>q.expression==='? − 6 = 5');
+ assert.match(lesson(bridge,p).steps.join(' '),/5 \+ 5 = 10.*10 \+ 1 = 11/);
+});
+
+test('Coach regroups the new ten and explains each exchange only once',async()=>{
+ const {lessonHTML}=await import('../dist/lesson.mjs');
+ const q=pool('mental2').find(q=>q.expression==='98 + 2');
+ assert.match(lesson(q,{year:2}).steps.join(' '),/8 \+ 2 = 10.*10 ones for 1 ten.*10 tens for 1 hundred.*98 \+ 2 = 100/);
+ const zero=pool('colSub3').find(q=>q.a===1000&&q.b===27);
+ const html=lessonHTML(zero,{year:4});
+ assert.equal(html.split('Exchange 1 thousand for 10 hundreds').length,2);
+ assert.match(html,/0 is smaller than 7.*10 − 7 = 3.*9 − 2 = 7.*973 \+ 27 = 1000/);
+});
